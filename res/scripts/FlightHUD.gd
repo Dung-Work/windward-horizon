@@ -1,5 +1,5 @@
 extends CanvasLayer
-## FlightHUD.gd - Gắn bảng đồng hồ (HudCanvas) + hiệu ứng tối màn hình khi G cao.
+## FlightHUD.gd - Quản lý bảng đồng hồ bay (HudCanvas) + hiệu ứng G / dưới nước.
 
 const HudCanvas := preload("res://res/scripts/HudCanvas.gd")
 
@@ -12,6 +12,11 @@ var show_hud: bool = true:
 		show_hud = v
 		if canvas != null:
 			canvas.visible = v
+var hud_minimal: bool = true:
+	set(v):
+		hud_minimal = v
+		if canvas != null:
+			canvas.hud_minimal = v
 var show_minimap: bool = true:
 	set(v):
 		show_minimap = v
@@ -38,6 +43,7 @@ func _ready() -> void:
 	canvas.name = "HudCanvas"
 	canvas.plane = _plane as RigidBody3D
 	canvas.terrain = get_node_or_null(terrain_path)
+	canvas.hud_minimal = hud_minimal
 	canvas.show_minimap = show_minimap
 	canvas.units = units
 	canvas.visible = show_hud
@@ -54,7 +60,6 @@ func _process(_delta: float) -> void:
 		return
 	var g_alpha: float = clampf((absf(_plane.g_force) - 5.2) / 4.0, 0.0, 0.78)
 	if _plane.wrecked and _plane.wreck_reason == "water":
-		# dưới nước: phủ xanh thẫm dần
 		var w: float = clampf(_plane.wreck_time / 1.5, 0.0, 1.0)
 		_blackout.color = Color(0.0, 0.10, 0.18, 0.55 * w)
 	else:
