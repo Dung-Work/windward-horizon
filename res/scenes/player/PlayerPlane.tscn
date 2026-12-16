@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://res/scripts/FlightController.gd" id="1_flight"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_trail"]
+size = Vector3(2, 2, 2)
+
+[node name="PlayerPlane" type="RigidBody3D"]
+mass = 500.0
+linear_damp = 0.1
+angular_damp = 0.5
+script = ExtResource("1_flight")
+
+[node name="Fuselage" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.5, 0)
+size = Vector3(8, 1, 40)
+
+[node name="WingMain" type="CSGBox3D" parent="."]
+position = Vector3(0, 2, 0)
+size = Vector3(80, 2, 4)
+
+[node name="WingTipLeft" type="CSGBox3D" parent="."]
+position = Vector3(-35, 2.5, 0)
+size = Vector3(6, 2, 4)
+
+[node name="WingTipRight" type="CSGBox3D" parent="."]
+position = Vector3(35, 2.5, 0)
+size = Vector3(6, 2, 4)
+
+[node name="TailFin" type="CSGBox3D" parent="."]
+position = Vector3(0, 3, 20)
+size = Vector3(4, 5, 8)
+
+[node name="HorizontalTail" type="CSGBox3D" parent="."]
+position = Vector3(0, 2.5, 32)
+size = Vector3(12, 2, 4)
+
+[node name="Propeller" type="CSGSphere3D" parent="."]
+position = Vector3(0, 0, 42)
+radius = 3.0
+
+[node name="PropBladeLeft" type="CSGCone3D" parent="."]
+position = Vector3(0, -1, 45)
+rotation = Vector3(0, 0, 1.5708)
+radius = 1.0
+height = 15.0
+
+[node name="PropBladeRight" type="CSGCone3D" parent="."]
+position = Vector3(0, 1, 45)
+rotation = Vector3(0, 0, 1.5708)
+radius = 1.0
+height = 15.0
+
+[node name="Cockpit" type="CSGBox3D" parent="."]
+position = Vector3(0, 2, 15)
+size = Vector3(5, 3, 5)
+
+[node name="WingTipLeftTrail" type="MeshInstance3D" parent="."]
+position = Vector3(-35, 2.5, 0)
+scale = Vector3(1, 0.5, 8)
+mesh = SubResource("BoxMesh_trail")
+
+[node name="WingTipRightTrail" type="MeshInstance3D" parent="."]
+position = Vector3(35, 2.5, 0)
+scale = Vector3(1, 0.5, 8)
+mesh = SubResource("BoxMesh_trail")
+
+[node name="ThirdPersonCamera" type="Camera3D" parent="."]
+position = Vector3(0, 15, -20)
+rotation = Vector3(-0.349066, 0, 0)
+current = true
+fov = 75.0
+far = 12000.0

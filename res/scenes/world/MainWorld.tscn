@@ -1,0 +1,223 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://res/scripts/OceanWave.gd" id="1_ocean"]
+[ext_resource type="Script" path="res://res/scripts/FlightController.gd" id="2_flight"]
+[ext_resource type="Shader" path="res://res/assets/shaders/sky_clouds.gdshader" id="3_sky_shader"]
+[ext_resource type="Script" path="res://res/scripts/IslandTerrain.gd" id="7_island"]
+[ext_resource type="Shader" path="res://res/assets/shaders/toon_cel.gdshader" id="4_toon_shader"]
+[ext_resource type="Shader" path="res://res/assets/shaders/trail.gdshader" id="5_trail_shader"]
+[ext_resource type="Script" path="res://res/scripts/FlightHUD.gd" id="6_hud"]
+[ext_resource type="Script" path="res://res/scripts/PlaneModel.gd" id="9_planemodel"]
+[ext_resource type="Script" path="res://res/scripts/AircraftAudio.gd" id="10_audio"]
+[ext_resource type="Script" path="res://res/scripts/PauseMenu.gd" id="8_pause"]
+
+[sub_resource type="ShaderMaterial" id="SkyMat_world"]
+shader = ExtResource("3_sky_shader")
+
+[sub_resource type="Sky" id="Sky_world"]
+sky_material = SubResource("SkyMat_world")
+
+[sub_resource type="Environment" id="Environment_world"]
+background_mode = 2
+sky = SubResource("Sky_world")
+ambient_light_source = 3
+ambient_light_sky_contribution = 1.0
+ambient_light_energy = 0.9
+reflected_light_source = 2
+tonemap_mode = 3
+tonemap_exposure = 1.0
+tonemap_white = 6.0
+ssao_enabled = true
+ssao_radius = 3.0
+ssao_intensity = 1.6
+glow_enabled = true
+glow_intensity = 0.7
+glow_bloom = 0.04
+glow_hdr_threshold = 1.1
+fog_enabled = true
+fog_light_color = Color(0.66, 0.79, 0.92, 1)
+fog_light_energy = 1.0
+fog_sun_scatter = 0.25
+fog_density = 0.00022
+fog_aerial_perspective = 0.5
+fog_sky_affect = 0.35
+adjustment_enabled = true
+adjustment_contrast = 1.06
+adjustment_saturation = 1.12
+
+[sub_resource type="PhysicsMaterial" id="PhysMat_runway"]
+friction = 0.015
+rough = true
+
+[sub_resource type="StandardMaterial3D" id="Mat_asphalt"]
+albedo_color = Color(0.16, 0.17, 0.19, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_stripe"]
+albedo_color = Color(0.95, 0.95, 0.92, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_hangar"]
+albedo_color = Color(0.75, 0.78, 0.82, 1)
+roughness = 0.6
+
+[sub_resource type="PhysicsMaterial" id="PhysMat_plane"]
+friction = 0.015
+
+[sub_resource type="BoxShape3D" id="BoxShape_plane"]
+size = Vector3(11, 2.2, 8.4)
+
+[sub_resource type="ShaderMaterial" id="Mat_toon_red"]
+shader = ExtResource("4_toon_shader")
+shader_parameter/albedo_color = Color(0.85, 0.25, 0.18, 1)
+
+[sub_resource type="ShaderMaterial" id="Mat_toon_white"]
+shader = ExtResource("4_toon_shader")
+shader_parameter/albedo_color = Color(0.95, 0.95, 0.95, 1)
+
+[sub_resource type="ShaderMaterial" id="Mat_toon_gray"]
+shader = ExtResource("4_toon_shader")
+shader_parameter/albedo_color = Color(0.28, 0.3, 0.35, 1)
+
+[sub_resource type="ShaderMaterial" id="Mat_trail"]
+shader = ExtResource("5_trail_shader")
+
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_left"]
+
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_right"]
+
+[node name="World" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_world")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.55, 1.25, 0)
+light_color = Color(1, 0.93, 0.80, 1)
+light_energy = 1.35
+light_angular_distance = 0.4
+shadow_enabled = true
+shadow_blur = 1.2
+directional_shadow_max_distance = 1600.0
+
+[node name="Ocean" type="Node3D" parent="."]
+position = Vector3(0, -1, 0)
+script = ExtResource("1_ocean")
+
+[node name="Island" type="StaticBody3D" parent="."]
+physics_material_override = SubResource("PhysMat_runway")
+script = ExtResource("7_island")
+
+[node name="Runway" type="CSGBox3D" parent="Island"]
+position = Vector3(0, 4.02, -80)
+size = Vector3(36, 0.12, 740)
+material_override = SubResource("Mat_asphalt")
+
+[node name="CenterStripe1" type="CSGBox3D" parent="Island"]
+position = Vector3(0, 4.09, 220)
+size = Vector3(1.2, 0.04, 40)
+material_override = SubResource("Mat_stripe")
+
+[node name="CenterStripe2" type="CSGBox3D" parent="Island"]
+position = Vector3(0, 4.09, 120)
+size = Vector3(1.2, 0.04, 40)
+material_override = SubResource("Mat_stripe")
+
+[node name="CenterStripe3" type="CSGBox3D" parent="Island"]
+position = Vector3(0, 4.09, 20)
+size = Vector3(1.2, 0.04, 40)
+material_override = SubResource("Mat_stripe")
+
+[node name="CenterStripe4" type="CSGBox3D" parent="Island"]
+position = Vector3(0, 4.09, -80)
+size = Vector3(1.2, 0.04, 40)
+material_override = SubResource("Mat_stripe")
+
+[node name="CenterStripe5" type="CSGBox3D" parent="Island"]
+position = Vector3(0, 4.09, -180)
+size = Vector3(1.2, 0.04, 40)
+material_override = SubResource("Mat_stripe")
+
+[node name="CenterStripe6" type="CSGBox3D" parent="Island"]
+position = Vector3(0, 4.09, -280)
+size = Vector3(1.2, 0.04, 40)
+material_override = SubResource("Mat_stripe")
+
+[node name="CenterStripe7" type="CSGBox3D" parent="Island"]
+position = Vector3(0, 4.09, -380)
+size = Vector3(1.2, 0.04, 40)
+material_override = SubResource("Mat_stripe")
+
+[node name="ThresholdStart" type="CSGBox3D" parent="Island"]
+position = Vector3(0, 4.09, 280)
+size = Vector3(28, 0.04, 6)
+material_override = SubResource("Mat_stripe")
+
+[node name="ThresholdEnd" type="CSGBox3D" parent="Island"]
+position = Vector3(0, 4.09, -440)
+size = Vector3(28, 0.04, 6)
+material_override = SubResource("Mat_stripe")
+
+[node name="ControlTower" type="CSGBox3D" parent="Island"]
+position = Vector3(48, 16, 150)
+size = Vector3(12, 24, 12)
+material_override = SubResource("Mat_hangar")
+
+[node name="Hangar1" type="CSGBox3D" parent="Island"]
+position = Vector3(56, 10, 210)
+size = Vector3(26, 12, 42)
+material_override = SubResource("Mat_hangar")
+
+[node name="ChaseCamera" type="Camera3D" parent="."]
+position = Vector3(0, 8, 252)
+current = true
+fov = 72.0
+near = 0.4
+far = 30000.0
+
+[node name="PlayerPlane" type="RigidBody3D" parent="."]
+position = Vector3(0, 5.4, 240)
+mass = 350.0
+physics_material_override = SubResource("PhysMat_plane")
+contact_monitor = true
+max_contacts_reported = 4
+linear_damp = 0.05
+angular_damp = 0.4
+script = ExtResource("2_flight")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerPlane"]
+position = Vector3(0, 0, 0.4)
+shape = SubResource("BoxShape_plane")
+
+[node name="Model" type="Node3D" parent="PlayerPlane"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0.22, -1.6)
+script = ExtResource("9_planemodel")
+
+[node name="LeftTrail" type="MeshInstance3D" parent="PlayerPlane"]
+top_level = true
+mesh = SubResource("ImmediateMesh_left")
+material_override = SubResource("Mat_trail")
+
+[node name="RightTrail" type="MeshInstance3D" parent="PlayerPlane"]
+top_level = true
+mesh = SubResource("ImmediateMesh_right")
+material_override = SubResource("Mat_trail")
+
+[node name="FlightHUD" type="CanvasLayer" parent="."]
+script = ExtResource("6_hud")
+
+[node name="BlackoutRect" type="ColorRect" parent="FlightHUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="PauseMenu" type="CanvasLayer" parent="."]
+layer = 100
+process_mode = 3
+script = ExtResource("8_pause")
+
+[node name="AircraftAudio" type="Node" parent="."]
+script = ExtResource("10_audio")
