@@ -558,19 +558,17 @@ func _draw_wreck(sz: Vector2) -> void:
 	var a: float = clampf((plane.wreck_time - 2.0) / 0.7, 0.0, 1.0)
 	if a <= 0.0:
 		return
-	var w: float = 580.0
-	var h: float = 140.0
+	var w: float = 480.0
+	var h: float = 84.0
 	var rect := Rect2(sz.x * 0.5 - w * 0.5, sz.y * 0.36 - h * 0.5, w, h)
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(0.04, 0.05, 0.07, 0.88 * a)
 	sb.set_corner_radius_all(2)
-	sb.border_width_left = 4
-	sb.border_color = Color(COL_WARN.r, COL_WARN.g, COL_WARN.b, a)
+	sb.border_width_left = 3
+	sb.border_color = Color(COL_ACC.r, COL_ACC.g, COL_ACC.b, a)
 	draw_style_box(sb, rect)
-	var title: String = "MÁY BAY ĐÃ CHÌM XUỐNG NƯỚC" if plane.wreck_reason == "water" else "MÁY BAY BỊ LẬT ÚP"
-	_txt(title, Vector2(rect.position.x, rect.position.y + 46.0), 26, Color(COL_WARN.r, COL_WARN.g, COL_WARN.b, a), HORIZONTAL_ALIGNMENT_CENTER, w)
-	_txt("NHẤN [ %s ] ĐỂ QUAY LẠI ĐƯỜNG BĂNG" % _reset_key_text(), Vector2(rect.position.x, rect.position.y + 92.0), 20, Color(1, 1, 1, a), HORIZONTAL_ALIGNMENT_CENTER, w)
-	_txt("ESC: MENU / CÀI ĐẶT", Vector2(rect.position.x, rect.position.y + 122.0), 13, Color(1, 1, 1, 0.55 * a), HORIZONTAL_ALIGNMENT_CENTER, w)
+	_txt("NHẤN [ %s ] ĐỂ QUAY LẠI ĐƯỜNG BĂNG" % _reset_key_text(), Vector2(rect.position.x, rect.position.y + 38.0), 19, Color(1, 1, 1, a), HORIZONTAL_ALIGNMENT_CENTER, w)
+	_txt("ESC: MENU / CÀI ĐẶT", Vector2(rect.position.x, rect.position.y + 66.0), 13, Color(1, 1, 1, 0.55 * a), HORIZONTAL_ALIGNMENT_CENTER, w)
 
 
 func _draw_debug() -> void:
