@@ -11,6 +11,12 @@
 [ext_resource type="Script" path="res://res/scripts/AircraftAudio.gd" id="10_audio"]
 [ext_resource type="Script" path="res://res/scripts/PauseMenu.gd" id="8_pause"]
 
+[ext_resource type="Script" path="res://res/scripts/SkyWeather.gd" id="11_weather"]
+
+[ext_resource type="Script" path="res://res/scripts/RegionWorld.gd" id="12_regions"]
+
+[ext_resource type="Script" path="res://res/scripts/GrassField.gd" id="13_grass"]
+
 [sub_resource type="ShaderMaterial" id="SkyMat_world"]
 shader = ExtResource("3_sky_shader")
 
@@ -221,3 +227,12 @@ script = ExtResource("8_pause")
 
 [node name="AircraftAudio" type="Node" parent="."]
 script = ExtResource("10_audio")
+
+[node name="SkyWeather" type="Node3D" parent="."]
+script = ExtResource("11_weather")
+
+[node name="Regions" type="Node3D" parent="."]
+script = ExtResource("12_regions")
+
+[node name="Grass" type="Node3D" parent="."]
+script = ExtResource("13_grass")

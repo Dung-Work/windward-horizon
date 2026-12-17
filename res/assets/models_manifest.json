@@ -1,0 +1,3212 @@
+[
+  {
+    "folder": "common",
+    "code": "c01",
+    "name": "Khinh khí cầu (đổi màu theo khu)",
+    "file": "res/assets/models/world/common/common_c01_khinh_khi_cau_oi_mau_theo_khu.glb",
+    "collision": "res/assets/models/world/common/common_c01_khinh_khi_cau_oi_mau_theo_khu-colonly.glb",
+    "dimensions_m": [
+      30.0,
+      40.0,
+      30.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "common",
+    "code": "c02",
+    "name": "Phao chuông",
+    "file": "res/assets/models/world/common/common_c02_phao_chuong.glb",
+    "collision": "res/assets/models/world/common/common_c02_phao_chuong-colonly.glb",
+    "dimensions_m": [
+      2.0,
+      3.0,
+      2.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "common",
+    "code": "c03",
+    "name": "Cờ đuôi nheo, dây cờ",
+    "file": "res/assets/models/world/common/common_c03_co_uoi_nheo_day_co.glb",
+    "collision": "res/assets/models/world/common/common_c03_co_uoi_nheo_day_co-colonly.glb",
+    "dimensions_m": [
+      20.0,
+      4.0,
+      1.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "common",
+    "code": "c04",
+    "name": "Ống gió",
+    "file": "res/assets/models/world/common/common_c04_ong_gio.glb",
+    "collision": "res/assets/models/world/common/common_c04_ong_gio-colonly.glb",
+    "dimensions_m": [
+      2.0,
+      7.0,
+      4.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "common",
+    "code": "c05",
+    "name": "Đèn lồng, đèn đường băng",
+    "file": "res/assets/models/world/common/common_c05_en_long_en_uong_bang.glb",
+    "collision": "res/assets/models/world/common/common_c05_en_long_en_uong_bang-colonly.glb",
+    "dimensions_m": [
+      1.0,
+      3.0,
+      1.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "common",
+    "code": "c06",
+    "name": "Cổng Speed Trap",
+    "file": "res/assets/models/world/common/common_c06_cong_speed_trap.glb",
+    "collision": "res/assets/models/world/common/common_c06_cong_speed_trap-colonly.glb",
+    "dimensions_m": [
+      30.0,
+      10.0,
+      2.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "common",
+    "code": "c07",
+    "name": "Vòng slalom",
+    "file": "res/assets/models/world/common/common_c07_vong_slalom.glb",
+    "collision": "res/assets/models/world/common/common_c07_vong_slalom-colonly.glb",
+    "dimensions_m": [
+      20.0,
+      20.0,
+      2.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "common",
+    "code": "c08",
+    "name": "Đá, 3 biến thể",
+    "file": "res/assets/models/world/common/common_c08_a_3_bien_the_v1.glb",
+    "collision": "res/assets/models/world/common/common_c08_a_3_bien_the_v1-colonly.glb",
+    "dimensions_m": [
+      8.5,
+      8.5,
+      8.5
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "common",
+    "code": "c08",
+    "name": "Đá, 3 biến thể",
+    "file": "res/assets/models/world/common/common_c08_a_3_bien_the_v2.glb",
+    "collision": "res/assets/models/world/common/common_c08_a_3_bien_the_v2-colonly.glb",
+    "dimensions_m": [
+      8.5,
+      8.5,
+      8.5
+    ],
+    "variant": 2,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "common",
+    "code": "c08",
+    "name": "Đá, 3 biến thể",
+    "file": "res/assets/models/world/common/common_c08_a_3_bien_the_v3.glb",
+    "collision": "res/assets/models/world/common/common_c08_a_3_bien_the_v3-colonly.glb",
+    "dimensions_m": [
+      8.5,
+      8.5,
+      8.5
+    ],
+    "variant": 3,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "common",
+    "code": "c09",
+    "name": "Bụi cỏ, sậy, 3 biến thể",
+    "file": "res/assets/models/world/common/common_c09_bui_co_say_3_bien_the_v1.glb",
+    "collision": "res/assets/models/world/common/common_c09_bui_co_say_3_bien_the_v1-colonly.glb",
+    "dimensions_m": [
+      2.0,
+      2.0,
+      2.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "common",
+    "code": "c09",
+    "name": "Bụi cỏ, sậy, 3 biến thể",
+    "file": "res/assets/models/world/common/common_c09_bui_co_say_3_bien_the_v2.glb",
+    "collision": "res/assets/models/world/common/common_c09_bui_co_say_3_bien_the_v2-colonly.glb",
+    "dimensions_m": [
+      2.0,
+      2.0,
+      2.0
+    ],
+    "variant": 2,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "common",
+    "code": "c09",
+    "name": "Bụi cỏ, sậy, 3 biến thể",
+    "file": "res/assets/models/world/common/common_c09_bui_co_say_3_bien_the_v3.glb",
+    "collision": "res/assets/models/world/common/common_c09_bui_co_say_3_bien_the_v3-colonly.glb",
+    "dimensions_m": [
+      2.0,
+      2.0,
+      2.0
+    ],
+    "variant": 3,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "common",
+    "code": "c10",
+    "name": "Chim bay (có animation)",
+    "file": "res/assets/models/world/common/common_c10_chim_bay_co_animation.glb",
+    "collision": "res/assets/models/world/common/common_c10_chim_bay_co_animation-colonly.glb",
+    "dimensions_m": [
+      1.1,
+      2.0,
+      1.1
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": true
+  },
+  {
+    "folder": "common",
+    "code": "c11",
+    "name": "Cầu treo, đoạn lặp",
+    "file": "res/assets/models/world/common/common_c11_cau_treo_oan_lap.glb",
+    "collision": "res/assets/models/world/common/common_c11_cau_treo_oan_lap-colonly.glb",
+    "dimensions_m": [
+      20.0,
+      4.0,
+      4.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "common",
+    "code": "c12",
+    "name": "Lửa trại và đuốc",
+    "file": "res/assets/models/world/common/common_c12_lua_trai_va_uoc.glb",
+    "collision": "res/assets/models/world/common/common_c12_lua_trai_va_uoc-colonly.glb",
+    "dimensions_m": [
+      2.0,
+      3.0,
+      2.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r01",
+    "code": "01",
+    "name": "Đại thụ trung tâm",
+    "file": "res/assets/models/world/r01/r01_01_ai_thu_trung_tam.glb",
+    "collision": "res/assets/models/world/r01/r01_01_ai_thu_trung_tam-colonly.glb",
+    "dimensions_m": [
+      180.0,
+      300.0,
+      180.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r01",
+    "code": "02",
+    "name": "Cây tán rộng, 3 biến thể",
+    "file": "res/assets/models/world/r01/r01_02_cay_tan_rong_3_bien_the_v1.glb",
+    "collision": "res/assets/models/world/r01/r01_02_cay_tan_rong_3_bien_the_v1-colonly.glb",
+    "dimensions_m": [
+      49.50000000000001,
+      90.0,
+      49.50000000000001
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r01",
+    "code": "02",
+    "name": "Cây tán rộng, 3 biến thể",
+    "file": "res/assets/models/world/r01/r01_02_cay_tan_rong_3_bien_the_v2.glb",
+    "collision": "res/assets/models/world/r01/r01_02_cay_tan_rong_3_bien_the_v2-colonly.glb",
+    "dimensions_m": [
+      49.50000000000001,
+      90.0,
+      49.50000000000001
+    ],
+    "variant": 2,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r01",
+    "code": "02",
+    "name": "Cây tán rộng, 3 biến thể",
+    "file": "res/assets/models/world/r01/r01_02_cay_tan_rong_3_bien_the_v3.glb",
+    "collision": "res/assets/models/world/r01/r01_02_cay_tan_rong_3_bien_the_v3-colonly.glb",
+    "dimensions_m": [
+      49.50000000000001,
+      90.0,
+      49.50000000000001
+    ],
+    "variant": 3,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r01",
+    "code": "03",
+    "name": "Vòm rễ",
+    "file": "res/assets/models/world/r01/r01_03_vom_re.glb",
+    "collision": "res/assets/models/world/r01/r01_03_vom_re-colonly.glb",
+    "dimensions_m": [
+      50.0,
+      30.0,
+      10.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r01",
+    "code": "04",
+    "name": "Cành lớn bắc ngang",
+    "file": "res/assets/models/world/r01/r01_04_canh_lon_bac_ngang.glb",
+    "collision": "res/assets/models/world/r01/r01_04_canh_lon_bac_ngang-colonly.glb",
+    "dimensions_m": [
+      80.0,
+      10.0,
+      10.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r01",
+    "code": "05",
+    "name": "Cây dây liễu phát sáng",
+    "file": "res/assets/models/world/r01/r01_05_cay_day_lieu_phat_sang.glb",
+    "collision": "res/assets/models/world/r01/r01_05_cay_day_lieu_phat_sang-colonly.glb",
+    "dimensions_m": [
+      30.0,
+      35.0,
+      30.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r01",
+    "code": "06",
+    "name": "Nấm phát quang, 3 biến thể",
+    "file": "res/assets/models/world/r01/r01_06_nam_phat_quang_3_bien_the_v1.glb",
+    "collision": "res/assets/models/world/r01/r01_06_nam_phat_quang_3_bien_the_v1-colonly.glb",
+    "dimensions_m": [
+      3.8500000000000005,
+      7.0,
+      3.8500000000000005
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r01",
+    "code": "06",
+    "name": "Nấm phát quang, 3 biến thể",
+    "file": "res/assets/models/world/r01/r01_06_nam_phat_quang_3_bien_the_v2.glb",
+    "collision": "res/assets/models/world/r01/r01_06_nam_phat_quang_3_bien_the_v2-colonly.glb",
+    "dimensions_m": [
+      3.8500000000000005,
+      7.0,
+      3.8500000000000005
+    ],
+    "variant": 2,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r01",
+    "code": "06",
+    "name": "Nấm phát quang, 3 biến thể",
+    "file": "res/assets/models/world/r01/r01_06_nam_phat_quang_3_bien_the_v3.glb",
+    "collision": "res/assets/models/world/r01/r01_06_nam_phat_quang_3_bien_the_v3-colonly.glb",
+    "dimensions_m": [
+      3.8500000000000005,
+      7.0,
+      3.8500000000000005
+    ],
+    "variant": 3,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r01",
+    "code": "07",
+    "name": "Dương xỉ khổng lồ",
+    "file": "res/assets/models/world/r01/r01_07_duong_xi_khong_lo.glb",
+    "collision": "res/assets/models/world/r01/r01_07_duong_xi_khong_lo-colonly.glb",
+    "dimensions_m": [
+      6.0,
+      5.0,
+      6.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r01",
+    "code": "08",
+    "name": "Dây leo rủ",
+    "file": "res/assets/models/world/r01/r01_08_day_leo_ru.glb",
+    "collision": "res/assets/models/world/r01/r01_08_day_leo_ru-colonly.glb",
+    "dimensions_m": [
+      3.0,
+      40.0,
+      3.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r01",
+    "code": "09",
+    "name": "Làng treo trên cây",
+    "file": "res/assets/models/world/r01/r01_09_lang_treo_tren_cay.glb",
+    "collision": "res/assets/models/world/r01/r01_09_lang_treo_tren_cay-colonly.glb",
+    "dimensions_m": [
+      30.0,
+      20.0,
+      30.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r01",
+    "code": "10",
+    "name": "Bãi xương cổ",
+    "file": "res/assets/models/world/r01/r01_10_bai_xuong_co.glb",
+    "collision": "res/assets/models/world/r01/r01_10_bai_xuong_co-colonly.glb",
+    "dimensions_m": [
+      60.0,
+      25.0,
+      30.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r01",
+    "code": "11",
+    "name": "Đàn thú rừng",
+    "file": "res/assets/models/world/r01/r01_11_an_thu_rung.glb",
+    "collision": "res/assets/models/world/r01/r01_11_an_thu_rung-colonly.glb",
+    "dimensions_m": [
+      3.0,
+      2.0,
+      4.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": true
+  },
+  {
+    "folder": "r01",
+    "code": "12",
+    "name": "Sân đáp gỗ STOL",
+    "file": "res/assets/models/world/r01/r01_12_san_ap_go_stol.glb",
+    "collision": "res/assets/models/world/r01/r01_12_san_ap_go_stol-colonly.glb",
+    "dimensions_m": [
+      200.0,
+      5.0,
+      28.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r01",
+    "code": "13",
+    "name": "Hốc cây chứa di vật",
+    "file": "res/assets/models/world/r01/r01_13_hoc_cay_chua_di_vat.glb",
+    "collision": "res/assets/models/world/r01/r01_13_hoc_cay_chua_di_vat-colonly.glb",
+    "dimensions_m": [
+      20.0,
+      18.0,
+      15.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r02",
+    "code": "01",
+    "name": "Đảo đá bay lớn, 3 biến thể",
+    "file": "res/assets/models/world/r02/r02_01_ao_a_bay_lon_3_bien_the_v1.glb",
+    "collision": "res/assets/models/world/r02/r02_01_ao_a_bay_lon_3_bien_the_v1-colonly.glb",
+    "dimensions_m": [
+      200.0,
+      260.0,
+      200.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r02",
+    "code": "01",
+    "name": "Đảo đá bay lớn, 3 biến thể",
+    "file": "res/assets/models/world/r02/r02_01_ao_a_bay_lon_3_bien_the_v2.glb",
+    "collision": "res/assets/models/world/r02/r02_01_ao_a_bay_lon_3_bien_the_v2-colonly.glb",
+    "dimensions_m": [
+      200.0,
+      260.0,
+      200.0
+    ],
+    "variant": 2,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r02",
+    "code": "01",
+    "name": "Đảo đá bay lớn, 3 biến thể",
+    "file": "res/assets/models/world/r02/r02_01_ao_a_bay_lon_3_bien_the_v3.glb",
+    "collision": "res/assets/models/world/r02/r02_01_ao_a_bay_lon_3_bien_the_v3-colonly.glb",
+    "dimensions_m": [
+      200.0,
+      260.0,
+      200.0
+    ],
+    "variant": 3,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r02",
+    "code": "02",
+    "name": "Đảo đá nhỏ, 3 biến thể",
+    "file": "res/assets/models/world/r02/r02_02_ao_a_nho_3_bien_the_v1.glb",
+    "collision": "res/assets/models/world/r02/r02_02_ao_a_nho_3_bien_the_v1-colonly.glb",
+    "dimensions_m": [
+      40.0,
+      60.0,
+      40.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r02",
+    "code": "02",
+    "name": "Đảo đá nhỏ, 3 biến thể",
+    "file": "res/assets/models/world/r02/r02_02_ao_a_nho_3_bien_the_v2.glb",
+    "collision": "res/assets/models/world/r02/r02_02_ao_a_nho_3_bien_the_v2-colonly.glb",
+    "dimensions_m": [
+      40.0,
+      60.0,
+      40.0
+    ],
+    "variant": 2,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r02",
+    "code": "02",
+    "name": "Đảo đá nhỏ, 3 biến thể",
+    "file": "res/assets/models/world/r02/r02_02_ao_a_nho_3_bien_the_v3.glb",
+    "collision": "res/assets/models/world/r02/r02_02_ao_a_nho_3_bien_the_v3-colonly.glb",
+    "dimensions_m": [
+      40.0,
+      60.0,
+      40.0
+    ],
+    "variant": 3,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r02",
+    "code": "03",
+    "name": "Rễ và dây leo nối đảo",
+    "file": "res/assets/models/world/r02/r02_03_re_va_day_leo_noi_ao.glb",
+    "collision": "res/assets/models/world/r02/r02_03_re_va_day_leo_noi_ao-colonly.glb",
+    "dimensions_m": [
+      120.0,
+      30.0,
+      5.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r02",
+    "code": "04",
+    "name": "Vòm đá trên không",
+    "file": "res/assets/models/world/r02/r02_04_vom_a_tren_khong.glb",
+    "collision": "res/assets/models/world/r02/r02_04_vom_a_tren_khong-colonly.glb",
+    "dimensions_m": [
+      90.0,
+      60.0,
+      20.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r02",
+    "code": "05",
+    "name": "Cây cong bám vách",
+    "file": "res/assets/models/world/r02/r02_05_cay_cong_bam_vach.glb",
+    "collision": "res/assets/models/world/r02/r02_05_cay_cong_bam_vach-colonly.glb",
+    "dimensions_m": [
+      12.0,
+      14.0,
+      12.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r02",
+    "code": "06",
+    "name": "Đá gãy trôi",
+    "file": "res/assets/models/world/r02/r02_06_a_gay_troi.glb",
+    "collision": "res/assets/models/world/r02/r02_06_a_gay_troi-colonly.glb",
+    "dimensions_m": [
+      10.0,
+      8.0,
+      10.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r02",
+    "code": "07",
+    "name": "Tổ sinh vật bay",
+    "file": "res/assets/models/world/r02/r02_07_to_sinh_vat_bay.glb",
+    "collision": "res/assets/models/world/r02/r02_07_to_sinh_vat_bay-colonly.glb",
+    "dimensions_m": [
+      15.0,
+      8.0,
+      15.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": true
+  },
+  {
+    "folder": "r02",
+    "code": "08",
+    "name": "Sinh vật bay lớn",
+    "file": "res/assets/models/world/r02/r02_08_sinh_vat_bay_lon.glb",
+    "collision": "res/assets/models/world/r02/r02_08_sinh_vat_bay_lon-colonly.glb",
+    "dimensions_m": [
+      7.700000000000001,
+      14.0,
+      7.700000000000001
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": true
+  },
+  {
+    "folder": "r02",
+    "code": "09",
+    "name": "Đường băng đá STOL",
+    "file": "res/assets/models/world/r02/r02_09_uong_bang_a_stol.glb",
+    "collision": "res/assets/models/world/r02/r02_09_uong_bang_a_stol-colonly.glb",
+    "dimensions_m": [
+      190.0,
+      6.0,
+      24.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r02",
+    "code": "10",
+    "name": "Đền đá treo",
+    "file": "res/assets/models/world/r02/r02_10_en_a_treo.glb",
+    "collision": "res/assets/models/world/r02/r02_10_en_a_treo-colonly.glb",
+    "dimensions_m": [
+      40.0,
+      30.0,
+      40.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r02",
+    "code": "11",
+    "name": "Hang di vật trong đảo",
+    "file": "res/assets/models/world/r02/r02_11_hang_di_vat_trong_ao.glb",
+    "collision": "res/assets/models/world/r02/r02_11_hang_di_vat_trong_ao-colonly.glb",
+    "dimensions_m": [
+      30.0,
+      20.0,
+      20.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r03",
+    "code": "01",
+    "name": "Vòm đá biển, 3 biến thể",
+    "file": "res/assets/models/world/r03/r03_01_vom_a_bien_3_bien_the_v1.glb",
+    "collision": "res/assets/models/world/r03/r03_01_vom_a_bien_3_bien_the_v1-colonly.glb",
+    "dimensions_m": [
+      80.0,
+      60.0,
+      20.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r03",
+    "code": "01",
+    "name": "Vòm đá biển, 3 biến thể",
+    "file": "res/assets/models/world/r03/r03_01_vom_a_bien_3_bien_the_v2.glb",
+    "collision": "res/assets/models/world/r03/r03_01_vom_a_bien_3_bien_the_v2-colonly.glb",
+    "dimensions_m": [
+      80.0,
+      60.0,
+      20.0
+    ],
+    "variant": 2,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r03",
+    "code": "01",
+    "name": "Vòm đá biển, 3 biến thể",
+    "file": "res/assets/models/world/r03/r03_01_vom_a_bien_3_bien_the_v3.glb",
+    "collision": "res/assets/models/world/r03/r03_01_vom_a_bien_3_bien_the_v3-colonly.glb",
+    "dimensions_m": [
+      80.0,
+      60.0,
+      20.0
+    ],
+    "variant": 3,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r03",
+    "code": "02",
+    "name": "Rễ đước biển",
+    "file": "res/assets/models/world/r03/r03_02_re_uoc_bien.glb",
+    "collision": "res/assets/models/world/r03/r03_02_re_uoc_bien-colonly.glb",
+    "dimensions_m": [
+      50.0,
+      25.0,
+      30.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r03",
+    "code": "03",
+    "name": "Nhà nổi đan lưới",
+    "file": "res/assets/models/world/r03/r03_03_nha_noi_an_luoi.glb",
+    "collision": "res/assets/models/world/r03/r03_03_nha_noi_an_luoi-colonly.glb",
+    "dimensions_m": [
+      14.0,
+      9.0,
+      14.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r03",
+    "code": "04",
+    "name": "Lối đi lưới, đoạn lặp",
+    "file": "res/assets/models/world/r03/r03_04_loi_i_luoi_oan_lap.glb",
+    "collision": "res/assets/models/world/r03/r03_04_loi_i_luoi_oan_lap-colonly.glb",
+    "dimensions_m": [
+      20.0,
+      2.0,
+      4.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r03",
+    "code": "05",
+    "name": "San hô, 5 biến thể",
+    "file": "res/assets/models/world/r03/r03_05_san_ho_5_bien_the_v1.glb",
+    "collision": "res/assets/models/world/r03/r03_05_san_ho_5_bien_the_v1-colonly.glb",
+    "dimensions_m": [
+      6.0,
+      6.0,
+      6.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r03",
+    "code": "05",
+    "name": "San hô, 5 biến thể",
+    "file": "res/assets/models/world/r03/r03_05_san_ho_5_bien_the_v2.glb",
+    "collision": "res/assets/models/world/r03/r03_05_san_ho_5_bien_the_v2-colonly.glb",
+    "dimensions_m": [
+      6.0,
+      6.0,
+      6.0
+    ],
+    "variant": 2,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r03",
+    "code": "05",
+    "name": "San hô, 5 biến thể",
+    "file": "res/assets/models/world/r03/r03_05_san_ho_5_bien_the_v3.glb",
+    "collision": "res/assets/models/world/r03/r03_05_san_ho_5_bien_the_v3-colonly.glb",
+    "dimensions_m": [
+      6.0,
+      6.0,
+      6.0
+    ],
+    "variant": 3,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r03",
+    "code": "05",
+    "name": "San hô, 5 biến thể",
+    "file": "res/assets/models/world/r03/r03_05_san_ho_5_bien_the_v4.glb",
+    "collision": "res/assets/models/world/r03/r03_05_san_ho_5_bien_the_v4-colonly.glb",
+    "dimensions_m": [
+      6.0,
+      6.0,
+      6.0
+    ],
+    "variant": 4,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r03",
+    "code": "05",
+    "name": "San hô, 5 biến thể",
+    "file": "res/assets/models/world/r03/r03_05_san_ho_5_bien_the_v5.glb",
+    "collision": "res/assets/models/world/r03/r03_05_san_ho_5_bien_the_v5-colonly.glb",
+    "dimensions_m": [
+      6.0,
+      6.0,
+      6.0
+    ],
+    "variant": 5,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r03",
+    "code": "06",
+    "name": "Thuyền buồm",
+    "file": "res/assets/models/world/r03/r03_06_thuyen_buom.glb",
+    "collision": "res/assets/models/world/r03/r03_06_thuyen_buom-colonly.glb",
+    "dimensions_m": [
+      8.0,
+      12.0,
+      14.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r03",
+    "code": "07",
+    "name": "Cây dừa, 3 biến thể",
+    "file": "res/assets/models/world/r03/r03_07_cay_dua_3_bien_the_v1.glb",
+    "collision": "res/assets/models/world/r03/r03_07_cay_dua_3_bien_the_v1-colonly.glb",
+    "dimensions_m": [
+      6.6000000000000005,
+      12.0,
+      6.6000000000000005
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r03",
+    "code": "07",
+    "name": "Cây dừa, 3 biến thể",
+    "file": "res/assets/models/world/r03/r03_07_cay_dua_3_bien_the_v2.glb",
+    "collision": "res/assets/models/world/r03/r03_07_cay_dua_3_bien_the_v2-colonly.glb",
+    "dimensions_m": [
+      6.6000000000000005,
+      12.0,
+      6.6000000000000005
+    ],
+    "variant": 2,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r03",
+    "code": "07",
+    "name": "Cây dừa, 3 biến thể",
+    "file": "res/assets/models/world/r03/r03_07_cay_dua_3_bien_the_v3.glb",
+    "collision": "res/assets/models/world/r03/r03_07_cay_dua_3_bien_the_v3-colonly.glb",
+    "dimensions_m": [
+      6.6000000000000005,
+      12.0,
+      6.6000000000000005
+    ],
+    "variant": 3,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r03",
+    "code": "08",
+    "name": "Sinh vật biển nhảy",
+    "file": "res/assets/models/world/r03/r03_08_sinh_vat_bien_nhay.glb",
+    "collision": "res/assets/models/world/r03/r03_08_sinh_vat_bien_nhay-colonly.glb",
+    "dimensions_m": [
+      16.5,
+      30.0,
+      16.5
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": true
+  },
+  {
+    "folder": "r03",
+    "code": "09",
+    "name": "Đàn cá",
+    "file": "res/assets/models/world/r03/r03_09_an_ca.glb",
+    "collision": "res/assets/models/world/r03/r03_09_an_ca-colonly.glb",
+    "dimensions_m": [
+      1.1,
+      2.0,
+      1.1
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": true
+  },
+  {
+    "folder": "r03",
+    "code": "10",
+    "name": "Xác tàu đắm",
+    "file": "res/assets/models/world/r03/r03_10_xac_tau_am.glb",
+    "collision": "res/assets/models/world/r03/r03_10_xac_tau_am-colonly.glb",
+    "dimensions_m": [
+      10.0,
+      10.0,
+      40.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r03",
+    "code": "11",
+    "name": "Bãi cát STOL",
+    "file": "res/assets/models/world/r03/r03_11_bai_cat_stol.glb",
+    "collision": "res/assets/models/world/r03/r03_11_bai_cat_stol-colonly.glb",
+    "dimensions_m": [
+      260.0,
+      4.0,
+      50.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": true
+  },
+  {
+    "folder": "r03",
+    "code": "12",
+    "name": "Hang ngập nước chứa di vật",
+    "file": "res/assets/models/world/r03/r03_12_hang_ngap_nuoc_chua_di_vat.glb",
+    "collision": "res/assets/models/world/r03/r03_12_hang_ngap_nuoc_chua_di_vat-colonly.glb",
+    "dimensions_m": [
+      40.0,
+      25.0,
+      40.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r04",
+    "code": "01",
+    "name": "Miệng núi lửa",
+    "file": "res/assets/models/world/r04/r04_01_mieng_nui_lua.glb",
+    "collision": "res/assets/models/world/r04/r04_01_mieng_nui_lua-colonly.glb",
+    "dimensions_m": [
+      700.0,
+      300.0,
+      700.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r04",
+    "code": "02",
+    "name": "Cột bazan",
+    "file": "res/assets/models/world/r04/r04_02_cot_bazan.glb",
+    "collision": "res/assets/models/world/r04/r04_02_cot_bazan-colonly.glb",
+    "dimensions_m": [
+      20.0,
+      80.0,
+      20.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r04",
+    "code": "03",
+    "name": "Vòm dung nham nguội",
+    "file": "res/assets/models/world/r04/r04_03_vom_dung_nham_nguoi.glb",
+    "collision": "res/assets/models/world/r04/r04_03_vom_dung_nham_nguoi-colonly.glb",
+    "dimensions_m": [
+      70.0,
+      40.0,
+      20.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r04",
+    "code": "04",
+    "name": "Cây cháy trụi, 3 biến thể",
+    "file": "res/assets/models/world/r04/r04_04_cay_chay_trui_3_bien_the_v1.glb",
+    "collision": "res/assets/models/world/r04/r04_04_cay_chay_trui_3_bien_the_v1-colonly.glb",
+    "dimensions_m": [
+      13.750000000000002,
+      25.0,
+      13.750000000000002
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r04",
+    "code": "04",
+    "name": "Cây cháy trụi, 3 biến thể",
+    "file": "res/assets/models/world/r04/r04_04_cay_chay_trui_3_bien_the_v2.glb",
+    "collision": "res/assets/models/world/r04/r04_04_cay_chay_trui_3_bien_the_v2-colonly.glb",
+    "dimensions_m": [
+      13.750000000000002,
+      25.0,
+      13.750000000000002
+    ],
+    "variant": 2,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r04",
+    "code": "04",
+    "name": "Cây cháy trụi, 3 biến thể",
+    "file": "res/assets/models/world/r04/r04_04_cay_chay_trui_3_bien_the_v3.glb",
+    "collision": "res/assets/models/world/r04/r04_04_cay_chay_trui_3_bien_the_v3-colonly.glb",
+    "dimensions_m": [
+      13.750000000000002,
+      25.0,
+      13.750000000000002
+    ],
+    "variant": 3,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r04",
+    "code": "05",
+    "name": "Gai đá obsidian",
+    "file": "res/assets/models/world/r04/r04_05_gai_a_obsidian.glb",
+    "collision": "res/assets/models/world/r04/r04_05_gai_a_obsidian-colonly.glb",
+    "dimensions_m": [
+      10.0,
+      30.0,
+      10.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r04",
+    "code": "06",
+    "name": "Trại bộ tộc tro",
+    "file": "res/assets/models/world/r04/r04_06_trai_bo_toc_tro.glb",
+    "collision": "res/assets/models/world/r04/r04_06_trai_bo_toc_tro-colonly.glb",
+    "dimensions_m": [
+      40.0,
+      12.0,
+      40.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r04",
+    "code": "07",
+    "name": "Cổng xương",
+    "file": "res/assets/models/world/r04/r04_07_cong_xuong.glb",
+    "collision": "res/assets/models/world/r04/r04_07_cong_xuong-colonly.glb",
+    "dimensions_m": [
+      30.0,
+      35.0,
+      8.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r04",
+    "code": "08",
+    "name": "Cột cờ rách, tháp khói",
+    "file": "res/assets/models/world/r04/r04_08_cot_co_rach_thap_khoi.glb",
+    "collision": "res/assets/models/world/r04/r04_08_cot_co_rach_thap_khoi-colonly.glb",
+    "dimensions_m": [
+      6.0,
+      30.0,
+      6.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r04",
+    "code": "09",
+    "name": "Cầu đá qua sông lửa",
+    "file": "res/assets/models/world/r04/r04_09_cau_a_qua_song_lua.glb",
+    "collision": "res/assets/models/world/r04/r04_09_cau_a_qua_song_lua-colonly.glb",
+    "dimensions_m": [
+      80.0,
+      15.0,
+      10.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r04",
+    "code": "10",
+    "name": "Đường băng tro STOL",
+    "file": "res/assets/models/world/r04/r04_10_uong_bang_tro_stol.glb",
+    "collision": "res/assets/models/world/r04/r04_10_uong_bang_tro_stol-colonly.glb",
+    "dimensions_m": [
+      200.0,
+      3.0,
+      24.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r04",
+    "code": "11",
+    "name": "Đền chôn trong tro",
+    "file": "res/assets/models/world/r04/r04_11_en_chon_trong_tro.glb",
+    "collision": "res/assets/models/world/r04/r04_11_en_chon_trong_tro-colonly.glb",
+    "dimensions_m": [
+      40.0,
+      25.0,
+      40.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r05",
+    "code": "01",
+    "name": "Tàu buồm bay chủ lực",
+    "file": "res/assets/models/world/r05/r05_01_tau_buom_bay_chu_luc.glb",
+    "collision": "res/assets/models/world/r05/r05_01_tau_buom_bay_chu_luc-colonly.glb",
+    "dimensions_m": [
+      40.0,
+      70.0,
+      150.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r05",
+    "code": "02",
+    "name": "Tàu buồm nhỏ, 3 biến thể",
+    "file": "res/assets/models/world/r05/r05_02_tau_buom_nho_3_bien_the_v1.glb",
+    "collision": "res/assets/models/world/r05/r05_02_tau_buom_nho_3_bien_the_v1-colonly.glb",
+    "dimensions_m": [
+      15.0,
+      25.0,
+      40.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r05",
+    "code": "02",
+    "name": "Tàu buồm nhỏ, 3 biến thể",
+    "file": "res/assets/models/world/r05/r05_02_tau_buom_nho_3_bien_the_v2.glb",
+    "collision": "res/assets/models/world/r05/r05_02_tau_buom_nho_3_bien_the_v2-colonly.glb",
+    "dimensions_m": [
+      15.0,
+      25.0,
+      40.0
+    ],
+    "variant": 2,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r05",
+    "code": "02",
+    "name": "Tàu buồm nhỏ, 3 biến thể",
+    "file": "res/assets/models/world/r05/r05_02_tau_buom_nho_3_bien_the_v3.glb",
+    "collision": "res/assets/models/world/r05/r05_02_tau_buom_nho_3_bien_the_v3-colonly.glb",
+    "dimensions_m": [
+      15.0,
+      25.0,
+      40.0
+    ],
+    "variant": 3,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r05",
+    "code": "03",
+    "name": "Sứa khí kéo tàu (animation)",
+    "file": "res/assets/models/world/r05/r05_03_sua_khi_keo_tau.glb",
+    "collision": "res/assets/models/world/r05/r05_03_sua_khi_keo_tau-colonly.glb",
+    "dimensions_m": [
+      30.0,
+      50.0,
+      30.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": true
+  },
+  {
+    "folder": "r05",
+    "code": "04",
+    "name": "Sàn chợ nổi",
+    "file": "res/assets/models/world/r05/r05_04_san_cho_noi.glb",
+    "collision": "res/assets/models/world/r05/r05_04_san_cho_noi-colonly.glb",
+    "dimensions_m": [
+      60.0,
+      8.0,
+      60.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r05",
+    "code": "05",
+    "name": "Gian hàng, thùng hàng",
+    "file": "res/assets/models/world/r05/r05_05_gian_hang_thung_hang.glb",
+    "collision": "res/assets/models/world/r05/r05_05_gian_hang_thung_hang-colonly.glb",
+    "dimensions_m": [
+      4.0,
+      4.0,
+      4.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r05",
+    "code": "06",
+    "name": "Buồm và diều tín hiệu",
+    "file": "res/assets/models/world/r05/r05_06_buom_va_dieu_tin_hieu.glb",
+    "collision": "res/assets/models/world/r05/r05_06_buom_va_dieu_tin_hieu-colonly.glb",
+    "dimensions_m": [
+      10.0,
+      14.0,
+      1.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r05",
+    "code": "07",
+    "name": "Dây neo, thang dây",
+    "file": "res/assets/models/world/r05/r05_07_day_neo_thang_day.glb",
+    "collision": "res/assets/models/world/r05/r05_07_day_neo_thang_day-colonly.glb",
+    "dimensions_m": [
+      2.0,
+      60.0,
+      2.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r05",
+    "code": "08",
+    "name": "Cột neo trên đỉnh đá",
+    "file": "res/assets/models/world/r05/r05_08_cot_neo_tren_inh_a.glb",
+    "collision": "res/assets/models/world/r05/r05_08_cot_neo_tren_inh_a-colonly.glb",
+    "dimensions_m": [
+      20.0,
+      90.0,
+      20.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r05",
+    "code": "09",
+    "name": "Boong đáp STOL",
+    "file": "res/assets/models/world/r05/r05_09_boong_ap_stol.glb",
+    "collision": "res/assets/models/world/r05/r05_09_boong_ap_stol-colonly.glb",
+    "dimensions_m": [
+      180.0,
+      4.0,
+      30.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r05",
+    "code": "10",
+    "name": "Tàu cổ mắc cạn chứa di vật",
+    "file": "res/assets/models/world/r05/r05_10_tau_co_mac_can_chua_di_vat.glb",
+    "collision": "res/assets/models/world/r05/r05_10_tau_co_mac_can_chua_di_vat-colonly.glb",
+    "dimensions_m": [
+      25.0,
+      30.0,
+      80.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r06",
+    "code": "01",
+    "name": "Tường thành, đoạn lặp",
+    "file": "res/assets/models/world/r06/r06_01_tuong_thanh_oan_lap.glb",
+    "collision": "res/assets/models/world/r06/r06_01_tuong_thanh_oan_lap-colonly.glb",
+    "dimensions_m": [
+      40.0,
+      20.0,
+      8.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r06",
+    "code": "02",
+    "name": "Nhà máy, ống khói",
+    "file": "res/assets/models/world/r06/r06_02_nha_may_ong_khoi.glb",
+    "collision": "res/assets/models/world/r06/r06_02_nha_may_ong_khoi-colonly.glb",
+    "dimensions_m": [
+      60.0,
+      90.0,
+      60.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r06",
+    "code": "03",
+    "name": "Bồn chứa",
+    "file": "res/assets/models/world/r06/r06_03_bon_chua.glb",
+    "collision": "res/assets/models/world/r06/r06_03_bon_chua-colonly.glb",
+    "dimensions_m": [
+      24.0,
+      26.0,
+      24.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r06",
+    "code": "04",
+    "name": "Hangar",
+    "file": "res/assets/models/world/r06/r06_04_hangar.glb",
+    "collision": "res/assets/models/world/r06/r06_04_hangar-colonly.glb",
+    "dimensions_m": [
+      50.0,
+      20.0,
+      60.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r06",
+    "code": "05",
+    "name": "Cần cẩu cảng",
+    "file": "res/assets/models/world/r06/r06_05_can_cau_cang.glb",
+    "collision": "res/assets/models/world/r06/r06_05_can_cau_cang-colonly.glb",
+    "dimensions_m": [
+      30.0,
+      70.0,
+      20.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r06",
+    "code": "06",
+    "name": "Tàu hàng",
+    "file": "res/assets/models/world/r06/r06_06_tau_hang.glb",
+    "collision": "res/assets/models/world/r06/r06_06_tau_hang-colonly.glb",
+    "dimensions_m": [
+      30.0,
+      30.0,
+      150.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r06",
+    "code": "07",
+    "name": "Ống dẫn, đoạn lặp",
+    "file": "res/assets/models/world/r06/r06_07_ong_dan_oan_lap.glb",
+    "collision": "res/assets/models/world/r06/r06_07_ong_dan_oan_lap-colonly.glb",
+    "dimensions_m": [
+      20.0,
+      4.0,
+      3.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r06",
+    "code": "08",
+    "name": "Xe tải, máy xúc",
+    "file": "res/assets/models/world/r06/r06_08_xe_tai_may_xuc.glb",
+    "collision": "res/assets/models/world/r06/r06_08_xe_tai_may_xuc-colonly.glb",
+    "dimensions_m": [
+      12.0,
+      6.0,
+      6.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r06",
+    "code": "09",
+    "name": "Cột anten, radar",
+    "file": "res/assets/models/world/r06/r06_09_cot_anten_radar.glb",
+    "collision": "res/assets/models/world/r06/r06_09_cot_anten_radar-colonly.glb",
+    "dimensions_m": [
+      10.0,
+      60.0,
+      10.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r06",
+    "code": "10",
+    "name": "Đàn thú thảo nguyên",
+    "file": "res/assets/models/world/r06/r06_10_an_thu_thao_nguyen.glb",
+    "collision": "res/assets/models/world/r06/r06_10_an_thu_thao_nguyen-colonly.glb",
+    "dimensions_m": [
+      4.0,
+      3.0,
+      6.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": true
+  },
+  {
+    "folder": "r06",
+    "code": "11",
+    "name": "Cây thảo nguyên, 3 biến thể",
+    "file": "res/assets/models/world/r06/r06_11_cay_thao_nguyen_3_bien_the_v1.glb",
+    "collision": "res/assets/models/world/r06/r06_11_cay_thao_nguyen_3_bien_the_v1-colonly.glb",
+    "dimensions_m": [
+      7.700000000000001,
+      14.0,
+      7.700000000000001
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r06",
+    "code": "11",
+    "name": "Cây thảo nguyên, 3 biến thể",
+    "file": "res/assets/models/world/r06/r06_11_cay_thao_nguyen_3_bien_the_v2.glb",
+    "collision": "res/assets/models/world/r06/r06_11_cay_thao_nguyen_3_bien_the_v2-colonly.glb",
+    "dimensions_m": [
+      7.700000000000001,
+      14.0,
+      7.700000000000001
+    ],
+    "variant": 2,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r06",
+    "code": "11",
+    "name": "Cây thảo nguyên, 3 biến thể",
+    "file": "res/assets/models/world/r06/r06_11_cay_thao_nguyen_3_bien_the_v3.glb",
+    "collision": "res/assets/models/world/r06/r06_11_cay_thao_nguyen_3_bien_the_v3-colonly.glb",
+    "dimensions_m": [
+      7.700000000000001,
+      14.0,
+      7.700000000000001
+    ],
+    "variant": 3,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r06",
+    "code": "12",
+    "name": "Boongke chứa di vật",
+    "file": "res/assets/models/world/r06/r06_12_boongke_chua_di_vat.glb",
+    "collision": "res/assets/models/world/r06/r06_12_boongke_chua_di_vat-colonly.glb",
+    "dimensions_m": [
+      20.0,
+      8.0,
+      20.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r07",
+    "code": "01",
+    "name": "Tầng hố mỏ, cung 30°",
+    "file": "res/assets/models/world/r07/r07_01_tang_ho_mo_cung_30.glb",
+    "collision": "res/assets/models/world/r07/r07_01_tang_ho_mo_cung_30-colonly.glb",
+    "dimensions_m": [
+      120.0,
+      40.0,
+      60.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r07",
+    "code": "02",
+    "name": "Cây lá kim bạc, 3 biến thể",
+    "file": "res/assets/models/world/r07/r07_02_cay_la_kim_bac_3_bien_the_v1.glb",
+    "collision": "res/assets/models/world/r07/r07_02_cay_la_kim_bac_3_bien_the_v1-colonly.glb",
+    "dimensions_m": [
+      55.00000000000001,
+      100.0,
+      55.00000000000001
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r07",
+    "code": "02",
+    "name": "Cây lá kim bạc, 3 biến thể",
+    "file": "res/assets/models/world/r07/r07_02_cay_la_kim_bac_3_bien_the_v2.glb",
+    "collision": "res/assets/models/world/r07/r07_02_cay_la_kim_bac_3_bien_the_v2-colonly.glb",
+    "dimensions_m": [
+      55.00000000000001,
+      100.0,
+      55.00000000000001
+    ],
+    "variant": 2,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r07",
+    "code": "02",
+    "name": "Cây lá kim bạc, 3 biến thể",
+    "file": "res/assets/models/world/r07/r07_02_cay_la_kim_bac_3_bien_the_v3.glb",
+    "collision": "res/assets/models/world/r07/r07_02_cay_la_kim_bac_3_bien_the_v3-colonly.glb",
+    "dimensions_m": [
+      55.00000000000001,
+      100.0,
+      55.00000000000001
+    ],
+    "variant": 3,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r07",
+    "code": "04",
+    "name": "Xác máy móc phủ rêu",
+    "file": "res/assets/models/world/r07/r07_04_xac_may_moc_phu_reu.glb",
+    "collision": "res/assets/models/world/r07/r07_04_xac_may_moc_phu_reu-colonly.glb",
+    "dimensions_m": [
+      12.0,
+      5.0,
+      10.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r07",
+    "code": "06",
+    "name": "Chòi đá rêu",
+    "file": "res/assets/models/world/r07/r07_06_choi_a_reu.glb",
+    "collision": "res/assets/models/world/r07/r07_06_choi_a_reu-colonly.glb",
+    "dimensions_m": [
+      8.0,
+      9.0,
+      8.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r07",
+    "code": "07",
+    "name": "Tháp gỗ chuông đá",
+    "file": "res/assets/models/world/r07/r07_07_thap_go_chuong_a.glb",
+    "collision": "res/assets/models/world/r07/r07_07_thap_go_chuong_a-colonly.glb",
+    "dimensions_m": [
+      6.0,
+      28.0,
+      6.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r07",
+    "code": "08",
+    "name": "Đoạn hầm thép",
+    "file": "res/assets/models/world/r07/r07_08_oan_ham_thep.glb",
+    "collision": "res/assets/models/world/r07/r07_08_oan_ham_thep-colonly.glb",
+    "dimensions_m": [
+      28.0,
+      24.0,
+      20.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r07",
+    "code": "09",
+    "name": "Băng chuyền, đoạn lặp",
+    "file": "res/assets/models/world/r07/r07_09_bang_chuyen_oan_lap.glb",
+    "collision": "res/assets/models/world/r07/r07_09_bang_chuyen_oan_lap-colonly.glb",
+    "dimensions_m": [
+      50.0,
+      8.0,
+      6.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r07",
+    "code": "10",
+    "name": "Vòm rễ cổ",
+    "file": "res/assets/models/world/r07/r07_10_vom_re_co.glb",
+    "collision": "res/assets/models/world/r07/r07_10_vom_re_co-colonly.glb",
+    "dimensions_m": [
+      45.0,
+      30.0,
+      10.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r07",
+    "code": "13",
+    "name": "Cần cẩu xúc hỏng",
+    "file": "res/assets/models/world/r07/r07_13_can_cau_xuc_hong.glb",
+    "collision": "res/assets/models/world/r07/r07_13_can_cau_xuc_hong-colonly.glb",
+    "dimensions_m": [
+      30.0,
+      65.0,
+      20.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r07",
+    "code": "14",
+    "name": "Hoa đèn lồng",
+    "file": "res/assets/models/world/r07/r07_14_hoa_en_long.glb",
+    "collision": "res/assets/models/world/r07/r07_14_hoa_en_long-colonly.glb",
+    "dimensions_m": [
+      2.0,
+      2.0,
+      2.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r07",
+    "code": "16",
+    "name": "Sân đáp ván sắt",
+    "file": "res/assets/models/world/r07/r07_16_san_ap_van_sat.glb",
+    "collision": "res/assets/models/world/r07/r07_16_san_ap_van_sat-colonly.glb",
+    "dimensions_m": [
+      210.0,
+      6.0,
+      30.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r07",
+    "code": "17",
+    "name": "Trạm kính vỡ",
+    "file": "res/assets/models/world/r07/r07_17_tram_kinh_vo.glb",
+    "collision": "res/assets/models/world/r07/r07_17_tram_kinh_vo-colonly.glb",
+    "dimensions_m": [
+      30.0,
+      14.0,
+      30.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r07",
+    "code": "18",
+    "name": "Cột thép nghiêng",
+    "file": "res/assets/models/world/r07/r07_18_cot_thep_nghieng.glb",
+    "collision": "res/assets/models/world/r07/r07_18_cot_thep_nghieng-colonly.glb",
+    "dimensions_m": [
+      4.0,
+      30.0,
+      4.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r07",
+    "code": "19",
+    "name": "Xe tải mỏ",
+    "file": "res/assets/models/world/r07/r07_19_xe_tai_mo.glb",
+    "collision": "res/assets/models/world/r07/r07_19_xe_tai_mo-colonly.glb",
+    "dimensions_m": [
+      12.0,
+      6.0,
+      6.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r07",
+    "code": "20",
+    "name": "Cột mốc đá",
+    "file": "res/assets/models/world/r07/r07_20_cot_moc_a.glb",
+    "collision": "res/assets/models/world/r07/r07_20_cot_moc_a-colonly.glb",
+    "dimensions_m": [
+      2.0,
+      5.0,
+      2.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r07",
+    "code": "21",
+    "name": "Nấm phổi trên thân",
+    "file": "res/assets/models/world/r07/r07_21_nam_phoi_tren_than.glb",
+    "collision": "res/assets/models/world/r07/r07_21_nam_phoi_tren_than-colonly.glb",
+    "dimensions_m": [
+      6.0,
+      4.0,
+      6.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r07",
+    "code": "22",
+    "name": "Đường ray đứt",
+    "file": "res/assets/models/world/r07/r07_22_uong_ray_ut.glb",
+    "collision": "res/assets/models/world/r07/r07_22_uong_ray_ut-colonly.glb",
+    "dimensions_m": [
+      30.0,
+      3.0,
+      4.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r07",
+    "code": "23",
+    "name": "Hươu sừng sương",
+    "file": "res/assets/models/world/r07/r07_23_huou_sung_suong.glb",
+    "collision": "res/assets/models/world/r07/r07_23_huou_sung_suong-colonly.glb",
+    "dimensions_m": [
+      2.0,
+      3.0,
+      3.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": true
+  },
+  {
+    "folder": "r07",
+    "code": "25",
+    "name": "Cửa hang kháng chiến",
+    "file": "res/assets/models/world/r07/r07_25_cua_hang_khang_chien.glb",
+    "collision": "res/assets/models/world/r07/r07_25_cua_hang_khang_chien-colonly.glb",
+    "dimensions_m": [
+      60.0,
+      35.0,
+      20.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r07",
+    "code": "26",
+    "name": "Bể lắng",
+    "file": "res/assets/models/world/r07/r07_26_be_lang.glb",
+    "collision": "res/assets/models/world/r07/r07_26_be_lang-colonly.glb",
+    "dimensions_m": [
+      30.0,
+      5.0,
+      30.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r07",
+    "code": "28",
+    "name": "Đống gỗ đổ",
+    "file": "res/assets/models/world/r07/r07_28_ong_go_o.glb",
+    "collision": "res/assets/models/world/r07/r07_28_ong_go_o-colonly.glb",
+    "dimensions_m": [
+      14.0,
+      5.0,
+      8.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r07",
+    "code": "30",
+    "name": "Tháp canh rừng",
+    "file": "res/assets/models/world/r07/r07_30_thap_canh_rung.glb",
+    "collision": "res/assets/models/world/r07/r07_30_thap_canh_rung-colonly.glb",
+    "dimensions_m": [
+      10.0,
+      45.0,
+      10.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r07",
+    "code": "31",
+    "name": "Tượng mặt nạ",
+    "file": "res/assets/models/world/r07/r07_31_tuong_mat_na.glb",
+    "collision": "res/assets/models/world/r07/r07_31_tuong_mat_na-colonly.glb",
+    "dimensions_m": [
+      10.0,
+      18.0,
+      8.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r07",
+    "code": "32",
+    "name": "Cửa hangar ngầm",
+    "file": "res/assets/models/world/r07/r07_32_cua_hangar_ngam.glb",
+    "collision": "res/assets/models/world/r07/r07_32_cua_hangar_ngam-colonly.glb",
+    "dimensions_m": [
+      36.0,
+      14.0,
+      6.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r08",
+    "code": "01",
+    "name": "Đước rễ nổi, 3 biến thể",
+    "file": "res/assets/models/world/r08/r08_01_uoc_re_noi_3_bien_the_v1.glb",
+    "collision": "res/assets/models/world/r08/r08_01_uoc_re_noi_3_bien_the_v1-colonly.glb",
+    "dimensions_m": [
+      30.250000000000004,
+      55.0,
+      30.250000000000004
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r08",
+    "code": "01",
+    "name": "Đước rễ nổi, 3 biến thể",
+    "file": "res/assets/models/world/r08/r08_01_uoc_re_noi_3_bien_the_v2.glb",
+    "collision": "res/assets/models/world/r08/r08_01_uoc_re_noi_3_bien_the_v2-colonly.glb",
+    "dimensions_m": [
+      30.250000000000004,
+      55.0,
+      30.250000000000004
+    ],
+    "variant": 2,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r08",
+    "code": "01",
+    "name": "Đước rễ nổi, 3 biến thể",
+    "file": "res/assets/models/world/r08/r08_01_uoc_re_noi_3_bien_the_v3.glb",
+    "collision": "res/assets/models/world/r08/r08_01_uoc_re_noi_3_bien_the_v3-colonly.glb",
+    "dimensions_m": [
+      30.250000000000004,
+      55.0,
+      30.250000000000004
+    ],
+    "variant": 3,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r08",
+    "code": "03",
+    "name": "Thân cây rỗng",
+    "file": "res/assets/models/world/r08/r08_03_than_cay_rong.glb",
+    "collision": "res/assets/models/world/r08/r08_03_than_cay_rong-colonly.glb",
+    "dimensions_m": [
+      20.0,
+      18.0,
+      70.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r08",
+    "code": "04",
+    "name": "Nhà sàn tre",
+    "file": "res/assets/models/world/r08/r08_04_nha_san_tre.glb",
+    "collision": "res/assets/models/world/r08/r08_04_nha_san_tre-colonly.glb",
+    "dimensions_m": [
+      8.0,
+      10.0,
+      8.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r08",
+    "code": "05",
+    "name": "Lá súng khổng lồ",
+    "file": "res/assets/models/world/r08/r08_05_la_sung_khong_lo.glb",
+    "collision": "res/assets/models/world/r08/r08_05_la_sung_khong_lo-colonly.glb",
+    "dimensions_m": [
+      9.0,
+      9.0,
+      9.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r08",
+    "code": "07",
+    "name": "Tháp bẫy đèn",
+    "file": "res/assets/models/world/r08/r08_07_thap_bay_en.glb",
+    "collision": "res/assets/models/world/r08/r08_07_thap_bay_en-colonly.glb",
+    "dimensions_m": [
+      4.0,
+      15.0,
+      4.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r08",
+    "code": "08",
+    "name": "Xà lan cổ",
+    "file": "res/assets/models/world/r08/r08_08_xa_lan_co.glb",
+    "collision": "res/assets/models/world/r08/r08_08_xa_lan_co-colonly.glb",
+    "dimensions_m": [
+      10.0,
+      6.0,
+      30.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r08",
+    "code": "09",
+    "name": "Đường băng ván nổi",
+    "file": "res/assets/models/world/r08/r08_09_uong_bang_van_noi.glb",
+    "collision": "res/assets/models/world/r08/r08_09_uong_bang_van_noi-colonly.glb",
+    "dimensions_m": [
+      24.0,
+      2.0,
+      230.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r08",
+    "code": "10",
+    "name": "Cầu vòm gỗ leo",
+    "file": "res/assets/models/world/r08/r08_10_cau_vom_go_leo.glb",
+    "collision": "res/assets/models/world/r08/r08_10_cau_vom_go_leo-colonly.glb",
+    "dimensions_m": [
+      30.0,
+      12.0,
+      5.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r08",
+    "code": "12",
+    "name": "Hạc đầm lầy",
+    "file": "res/assets/models/world/r08/r08_12_hac_am_lay.glb",
+    "collision": "res/assets/models/world/r08/r08_12_hac_am_lay-colonly.glb",
+    "dimensions_m": [
+      2.0,
+      3.0,
+      2.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": true
+  },
+  {
+    "folder": "r08",
+    "code": "14",
+    "name": "Rèm rễ thòng",
+    "file": "res/assets/models/world/r08/r08_14_rem_re_thong.glb",
+    "collision": "res/assets/models/world/r08/r08_14_rem_re_thong-colonly.glb",
+    "dimensions_m": [
+      8.0,
+      20.0,
+      1.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r08",
+    "code": "16",
+    "name": "Đền chìm",
+    "file": "res/assets/models/world/r08/r08_16_en_chim.glb",
+    "collision": "res/assets/models/world/r08/r08_16_en_chim-colonly.glb",
+    "dimensions_m": [
+      40.0,
+      20.0,
+      40.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r08",
+    "code": "17",
+    "name": "Xuồng độc mộc, bến lưới",
+    "file": "res/assets/models/world/r08/r08_17_xuong_oc_moc_ben_luoi.glb",
+    "collision": "res/assets/models/world/r08/r08_17_xuong_oc_moc_ben_luoi-colonly.glb",
+    "dimensions_m": [
+      2.0,
+      1.0,
+      9.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r08",
+    "code": "18",
+    "name": "Tổ chim khổng lồ",
+    "file": "res/assets/models/world/r08/r08_18_to_chim_khong_lo.glb",
+    "collision": "res/assets/models/world/r08/r08_18_to_chim_khong_lo-colonly.glb",
+    "dimensions_m": [
+      15.0,
+      6.0,
+      15.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": true
+  },
+  {
+    "folder": "r08",
+    "code": "21",
+    "name": "Guồng nước tre",
+    "file": "res/assets/models/world/r08/r08_21_guong_nuoc_tre.glb",
+    "collision": "res/assets/models/world/r08/r08_21_guong_nuoc_tre-colonly.glb",
+    "dimensions_m": [
+      3.0,
+      14.0,
+      14.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r08",
+    "code": "25",
+    "name": "Gò hoa phát sáng",
+    "file": "res/assets/models/world/r08/r08_25_go_hoa_phat_sang.glb",
+    "collision": "res/assets/models/world/r08/r08_25_go_hoa_phat_sang-colonly.glb",
+    "dimensions_m": [
+      12.0,
+      4.0,
+      12.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r08",
+    "code": "26",
+    "name": "Máy bay cánh quạt chìm",
+    "file": "res/assets/models/world/r08/r08_26_may_bay_canh_quat_chim.glb",
+    "collision": "res/assets/models/world/r08/r08_26_may_bay_canh_quat_chim-colonly.glb",
+    "dimensions_m": [
+      12.0,
+      4.0,
+      9.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": true
+  },
+  {
+    "folder": "r08",
+    "code": "28",
+    "name": "Đập gỗ cũ",
+    "file": "res/assets/models/world/r08/r08_28_ap_go_cu.glb",
+    "collision": "res/assets/models/world/r08/r08_28_ap_go_cu-colonly.glb",
+    "dimensions_m": [
+      60.0,
+      14.0,
+      6.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r08",
+    "code": "30",
+    "name": "Cổng tre lễ hội",
+    "file": "res/assets/models/world/r08/r08_30_cong_tre_le_hoi.glb",
+    "collision": "res/assets/models/world/r08/r08_30_cong_tre_le_hoi-colonly.glb",
+    "dimensions_m": [
+      30.0,
+      30.0,
+      3.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r08",
+    "code": "31",
+    "name": "Tượng thần cá sấu",
+    "file": "res/assets/models/world/r08/r08_31_tuong_than_ca_sau.glb",
+    "collision": "res/assets/models/world/r08/r08_31_tuong_than_ca_sau-colonly.glb",
+    "dimensions_m": [
+      12.0,
+      20.0,
+      16.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": true
+  },
+  {
+    "folder": "r08",
+    "code": "32",
+    "name": "Nhà kho thủy phi cơ",
+    "file": "res/assets/models/world/r08/r08_32_nha_kho_thuy_phi_co.glb",
+    "collision": "res/assets/models/world/r08/r08_32_nha_kho_thuy_phi_co-colonly.glb",
+    "dimensions_m": [
+      30.0,
+      14.0,
+      30.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r09",
+    "code": "01",
+    "name": "Vách hẻm, đoạn lặp",
+    "file": "res/assets/models/world/r09/r09_01_vach_hem_oan_lap.glb",
+    "collision": "res/assets/models/world/r09/r09_01_vach_hem_oan_lap-colonly.glb",
+    "dimensions_m": [
+      120.0,
+      200.0,
+      40.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r09",
+    "code": "03",
+    "name": "Vòm sa thạch, 3 biến thể",
+    "file": "res/assets/models/world/r09/r09_03_vom_sa_thach_3_bien_the_v1.glb",
+    "collision": "res/assets/models/world/r09/r09_03_vom_sa_thach_3_bien_the_v1-colonly.glb",
+    "dimensions_m": [
+      28.325000000000003,
+      51.5,
+      28.325000000000003
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": true
+  },
+  {
+    "folder": "r09",
+    "code": "03",
+    "name": "Vòm sa thạch, 3 biến thể",
+    "file": "res/assets/models/world/r09/r09_03_vom_sa_thach_3_bien_the_v2.glb",
+    "collision": "res/assets/models/world/r09/r09_03_vom_sa_thach_3_bien_the_v2-colonly.glb",
+    "dimensions_m": [
+      28.325000000000003,
+      51.5,
+      28.325000000000003
+    ],
+    "variant": 2,
+    "source": "procedural placeholder low-poly",
+    "animation_required": true
+  },
+  {
+    "folder": "r09",
+    "code": "03",
+    "name": "Vòm sa thạch, 3 biến thể",
+    "file": "res/assets/models/world/r09/r09_03_vom_sa_thach_3_bien_the_v3.glb",
+    "collision": "res/assets/models/world/r09/r09_03_vom_sa_thach_3_bien_the_v3-colonly.glb",
+    "dimensions_m": [
+      28.325000000000003,
+      51.5,
+      28.325000000000003
+    ],
+    "variant": 3,
+    "source": "procedural placeholder low-poly",
+    "animation_required": true
+  },
+  {
+    "folder": "r09",
+    "code": "04",
+    "name": "Cọ ốc đảo",
+    "file": "res/assets/models/world/r09/r09_04_co_oc_ao.glb",
+    "collision": "res/assets/models/world/r09/r09_04_co_oc_ao-colonly.glb",
+    "dimensions_m": [
+      8.25,
+      15.0,
+      8.25
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r09",
+    "code": "05",
+    "name": "Mesa phẳng đỉnh, 3 biến thể",
+    "file": "res/assets/models/world/r09/r09_05_mesa_phang_inh_3_bien_the_v1.glb",
+    "collision": "res/assets/models/world/r09/r09_05_mesa_phang_inh_3_bien_the_v1-colonly.glb",
+    "dimensions_m": [
+      220.0,
+      320.0,
+      220.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r09",
+    "code": "05",
+    "name": "Mesa phẳng đỉnh, 3 biến thể",
+    "file": "res/assets/models/world/r09/r09_05_mesa_phang_inh_3_bien_the_v2.glb",
+    "collision": "res/assets/models/world/r09/r09_05_mesa_phang_inh_3_bien_the_v2-colonly.glb",
+    "dimensions_m": [
+      220.0,
+      320.0,
+      220.0
+    ],
+    "variant": 2,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r09",
+    "code": "05",
+    "name": "Mesa phẳng đỉnh, 3 biến thể",
+    "file": "res/assets/models/world/r09/r09_05_mesa_phang_inh_3_bien_the_v3.glb",
+    "collision": "res/assets/models/world/r09/r09_05_mesa_phang_inh_3_bien_the_v3-colonly.glb",
+    "dimensions_m": [
+      220.0,
+      320.0,
+      220.0
+    ],
+    "variant": 3,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r09",
+    "code": "06",
+    "name": "Xác tàu bay, xe cát",
+    "file": "res/assets/models/world/r09/r09_06_xac_tau_bay_xe_cat.glb",
+    "collision": "res/assets/models/world/r09/r09_06_xac_tau_bay_xe_cat-colonly.glb",
+    "dimensions_m": [
+      15.0,
+      8.0,
+      25.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": true
+  },
+  {
+    "folder": "r09",
+    "code": "07",
+    "name": "Lều du mục",
+    "file": "res/assets/models/world/r09/r09_07_leu_du_muc.glb",
+    "collision": "res/assets/models/world/r09/r09_07_leu_du_muc-colonly.glb",
+    "dimensions_m": [
+      8.0,
+      6.0,
+      8.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r09",
+    "code": "09",
+    "name": "Xương rồng đá, 3 biến thể",
+    "file": "res/assets/models/world/r09/r09_09_xuong_rong_a_3_bien_the_v1.glb",
+    "collision": "res/assets/models/world/r09/r09_09_xuong_rong_a_3_bien_the_v1-colonly.glb",
+    "dimensions_m": [
+      12.375000000000002,
+      22.5,
+      12.375000000000002
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r09",
+    "code": "09",
+    "name": "Xương rồng đá, 3 biến thể",
+    "file": "res/assets/models/world/r09/r09_09_xuong_rong_a_3_bien_the_v2.glb",
+    "collision": "res/assets/models/world/r09/r09_09_xuong_rong_a_3_bien_the_v2-colonly.glb",
+    "dimensions_m": [
+      12.375000000000002,
+      22.5,
+      12.375000000000002
+    ],
+    "variant": 2,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r09",
+    "code": "09",
+    "name": "Xương rồng đá, 3 biến thể",
+    "file": "res/assets/models/world/r09/r09_09_xuong_rong_a_3_bien_the_v3.glb",
+    "collision": "res/assets/models/world/r09/r09_09_xuong_rong_a_3_bien_the_v3-colonly.glb",
+    "dimensions_m": [
+      12.375000000000002,
+      22.5,
+      12.375000000000002
+    ],
+    "variant": 3,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r09",
+    "code": "12",
+    "name": "Cầu đá tự nhiên",
+    "file": "res/assets/models/world/r09/r09_12_cau_a_tu_nhien.glb",
+    "collision": "res/assets/models/world/r09/r09_12_cau_a_tu_nhien-colonly.glb",
+    "dimensions_m": [
+      100.0,
+      25.0,
+      15.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r09",
+    "code": "13",
+    "name": "Khung xương khổng lồ",
+    "file": "res/assets/models/world/r09/r09_13_khung_xuong_khong_lo.glb",
+    "collision": "res/assets/models/world/r09/r09_13_khung_xuong_khong_lo-colonly.glb",
+    "dimensions_m": [
+      40.0,
+      35.0,
+      90.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r09",
+    "code": "14",
+    "name": "Gương và tháp năng lượng",
+    "file": "res/assets/models/world/r09/r09_14_guong_va_thap_nang_luong.glb",
+    "collision": "res/assets/models/world/r09/r09_14_guong_va_thap_nang_luong-colonly.glb",
+    "dimensions_m": [
+      10.0,
+      40.0,
+      10.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r09",
+    "code": "15",
+    "name": "Ống dẫn đá, đoạn lặp",
+    "file": "res/assets/models/world/r09/r09_15_ong_dan_a_oan_lap.glb",
+    "collision": "res/assets/models/world/r09/r09_15_ong_dan_a_oan_lap-colonly.glb",
+    "dimensions_m": [
+      30.0,
+      8.0,
+      3.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r09",
+    "code": "16",
+    "name": "Tháp gió đất nung",
+    "file": "res/assets/models/world/r09/r09_16_thap_gio_at_nung.glb",
+    "collision": "res/assets/models/world/r09/r09_16_thap_gio_at_nung-colonly.glb",
+    "dimensions_m": [
+      10.0,
+      50.0,
+      10.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r09",
+    "code": "17",
+    "name": "Cửa hang xuyên mesa",
+    "file": "res/assets/models/world/r09/r09_17_cua_hang_xuyen_mesa.glb",
+    "collision": "res/assets/models/world/r09/r09_17_cua_hang_xuyen_mesa-colonly.glb",
+    "dimensions_m": [
+      35.0,
+      30.0,
+      20.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r09",
+    "code": "18",
+    "name": "Sạp chợ đêm",
+    "file": "res/assets/models/world/r09/r09_18_sap_cho_em.glb",
+    "collision": "res/assets/models/world/r09/r09_18_sap_cho_em-colonly.glb",
+    "dimensions_m": [
+      4.0,
+      4.0,
+      3.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r09",
+    "code": "20",
+    "name": "Tinh thể thạch anh",
+    "file": "res/assets/models/world/r09/r09_20_tinh_the_thach_anh.glb",
+    "collision": "res/assets/models/world/r09/r09_20_tinh_the_thach_anh-colonly.glb",
+    "dimensions_m": [
+      6.0,
+      10.0,
+      6.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": true
+  },
+  {
+    "folder": "r09",
+    "code": "21",
+    "name": "Thú chạy cát",
+    "file": "res/assets/models/world/r09/r09_21_thu_chay_cat.glb",
+    "collision": "res/assets/models/world/r09/r09_21_thu_chay_cat-colonly.glb",
+    "dimensions_m": [
+      2.0,
+      2.0,
+      4.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": true
+  },
+  {
+    "folder": "r09",
+    "code": "22",
+    "name": "Cối xay bơm nước",
+    "file": "res/assets/models/world/r09/r09_22_coi_xay_bom_nuoc.glb",
+    "collision": "res/assets/models/world/r09/r09_22_coi_xay_bom_nuoc-colonly.glb",
+    "dimensions_m": [
+      6.0,
+      18.0,
+      6.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r09",
+    "code": "25",
+    "name": "Cột buồm, mỏ neo",
+    "file": "res/assets/models/world/r09/r09_25_cot_buom_mo_neo.glb",
+    "collision": "res/assets/models/world/r09/r09_25_cot_buom_mo_neo-colonly.glb",
+    "dimensions_m": [
+      6.0,
+      25.0,
+      6.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r09",
+    "code": "27",
+    "name": "Đá hình nấm, 3 biến thể",
+    "file": "res/assets/models/world/r09/r09_27_a_hinh_nam_3_bien_the_v1.glb",
+    "collision": "res/assets/models/world/r09/r09_27_a_hinh_nam_3_bien_the_v1-colonly.glb",
+    "dimensions_m": [
+      22.0,
+      40.0,
+      22.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r09",
+    "code": "27",
+    "name": "Đá hình nấm, 3 biến thể",
+    "file": "res/assets/models/world/r09/r09_27_a_hinh_nam_3_bien_the_v2.glb",
+    "collision": "res/assets/models/world/r09/r09_27_a_hinh_nam_3_bien_the_v2-colonly.glb",
+    "dimensions_m": [
+      22.0,
+      40.0,
+      22.0
+    ],
+    "variant": 2,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r09",
+    "code": "27",
+    "name": "Đá hình nấm, 3 biến thể",
+    "file": "res/assets/models/world/r09/r09_27_a_hinh_nam_3_bien_the_v3.glb",
+    "collision": "res/assets/models/world/r09/r09_27_a_hinh_nam_3_bien_the_v3-colonly.glb",
+    "dimensions_m": [
+      22.0,
+      40.0,
+      22.0
+    ],
+    "variant": 3,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r09",
+    "code": "28",
+    "name": "Sân phao thủy phi cơ",
+    "file": "res/assets/models/world/r09/r09_28_san_phao_thuy_phi_co.glb",
+    "collision": "res/assets/models/world/r09/r09_28_san_phao_thuy_phi_co-colonly.glb",
+    "dimensions_m": [
+      30.0,
+      2.0,
+      20.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r09",
+    "code": "31",
+    "name": "Tượng mặt trời",
+    "file": "res/assets/models/world/r09/r09_31_tuong_mat_troi.glb",
+    "collision": "res/assets/models/world/r09/r09_31_tuong_mat_troi-colonly.glb",
+    "dimensions_m": [
+      40.0,
+      35.0,
+      20.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r09",
+    "code": "32",
+    "name": "Cửa hangar trong đá",
+    "file": "res/assets/models/world/r09/r09_32_cua_hangar_trong_a.glb",
+    "collision": "res/assets/models/world/r09/r09_32_cua_hangar_trong_a-colonly.glb",
+    "dimensions_m": [
+      36.0,
+      14.0,
+      10.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r10",
+    "code": "02",
+    "name": "Vòm băng, 3 biến thể",
+    "file": "res/assets/models/world/r10/r10_02_vom_bang_3_bien_the_v1.glb",
+    "collision": "res/assets/models/world/r10/r10_02_vom_bang_3_bien_the_v1-colonly.glb",
+    "dimensions_m": [
+      60.0,
+      45.0,
+      15.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r10",
+    "code": "02",
+    "name": "Vòm băng, 3 biến thể",
+    "file": "res/assets/models/world/r10/r10_02_vom_bang_3_bien_the_v2.glb",
+    "collision": "res/assets/models/world/r10/r10_02_vom_bang_3_bien_the_v2-colonly.glb",
+    "dimensions_m": [
+      60.0,
+      45.0,
+      15.0
+    ],
+    "variant": 2,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r10",
+    "code": "02",
+    "name": "Vòm băng, 3 biến thể",
+    "file": "res/assets/models/world/r10/r10_02_vom_bang_3_bien_the_v3.glb",
+    "collision": "res/assets/models/world/r10/r10_02_vom_bang_3_bien_the_v3-colonly.glb",
+    "dimensions_m": [
+      60.0,
+      45.0,
+      15.0
+    ],
+    "variant": 3,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r10",
+    "code": "03",
+    "name": "Tảng băng trôi, 5 biến thể",
+    "file": "res/assets/models/world/r10/r10_03_tang_bang_troi_5_bien_the_v1.glb",
+    "collision": "res/assets/models/world/r10/r10_03_tang_bang_troi_5_bien_the_v1-colonly.glb",
+    "dimensions_m": [
+      47.5,
+      47.5,
+      47.5
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r10",
+    "code": "03",
+    "name": "Tảng băng trôi, 5 biến thể",
+    "file": "res/assets/models/world/r10/r10_03_tang_bang_troi_5_bien_the_v2.glb",
+    "collision": "res/assets/models/world/r10/r10_03_tang_bang_troi_5_bien_the_v2-colonly.glb",
+    "dimensions_m": [
+      47.5,
+      47.5,
+      47.5
+    ],
+    "variant": 2,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r10",
+    "code": "03",
+    "name": "Tảng băng trôi, 5 biến thể",
+    "file": "res/assets/models/world/r10/r10_03_tang_bang_troi_5_bien_the_v3.glb",
+    "collision": "res/assets/models/world/r10/r10_03_tang_bang_troi_5_bien_the_v3-colonly.glb",
+    "dimensions_m": [
+      47.5,
+      47.5,
+      47.5
+    ],
+    "variant": 3,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r10",
+    "code": "03",
+    "name": "Tảng băng trôi, 5 biến thể",
+    "file": "res/assets/models/world/r10/r10_03_tang_bang_troi_5_bien_the_v4.glb",
+    "collision": "res/assets/models/world/r10/r10_03_tang_bang_troi_5_bien_the_v4-colonly.glb",
+    "dimensions_m": [
+      47.5,
+      47.5,
+      47.5
+    ],
+    "variant": 4,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r10",
+    "code": "03",
+    "name": "Tảng băng trôi, 5 biến thể",
+    "file": "res/assets/models/world/r10/r10_03_tang_bang_troi_5_bien_the_v5.glb",
+    "collision": "res/assets/models/world/r10/r10_03_tang_bang_troi_5_bien_the_v5-colonly.glb",
+    "dimensions_m": [
+      47.5,
+      47.5,
+      47.5
+    ],
+    "variant": 5,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r10",
+    "code": "05",
+    "name": "Hang băng, đoạn lặp",
+    "file": "res/assets/models/world/r10/r10_05_hang_bang_oan_lap.glb",
+    "collision": "res/assets/models/world/r10/r10_05_hang_bang_oan_lap-colonly.glb",
+    "dimensions_m": [
+      35.0,
+      30.0,
+      40.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r10",
+    "code": "06",
+    "name": "Lều mái vòm",
+    "file": "res/assets/models/world/r10/r10_06_leu_mai_vom.glb",
+    "collision": "res/assets/models/world/r10/r10_06_leu_mai_vom-colonly.glb",
+    "dimensions_m": [
+      8.0,
+      5.0,
+      8.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r10",
+    "code": "07",
+    "name": "Hải đăng băng",
+    "file": "res/assets/models/world/r10/r10_07_hai_ang_bang.glb",
+    "collision": "res/assets/models/world/r10/r10_07_hai_ang_bang-colonly.glb",
+    "dimensions_m": [
+      12.0,
+      60.0,
+      12.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r10",
+    "code": "09",
+    "name": "Thông tuyết, 3 biến thể",
+    "file": "res/assets/models/world/r10/r10_09_thong_tuyet_3_bien_the_v1.glb",
+    "collision": "res/assets/models/world/r10/r10_09_thong_tuyet_3_bien_the_v1-colonly.glb",
+    "dimensions_m": [
+      12.925,
+      23.5,
+      12.925
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r10",
+    "code": "09",
+    "name": "Thông tuyết, 3 biến thể",
+    "file": "res/assets/models/world/r10/r10_09_thong_tuyet_3_bien_the_v2.glb",
+    "collision": "res/assets/models/world/r10/r10_09_thong_tuyet_3_bien_the_v2-colonly.glb",
+    "dimensions_m": [
+      12.925,
+      23.5,
+      12.925
+    ],
+    "variant": 2,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r10",
+    "code": "09",
+    "name": "Thông tuyết, 3 biến thể",
+    "file": "res/assets/models/world/r10/r10_09_thong_tuyet_3_bien_the_v3.glb",
+    "collision": "res/assets/models/world/r10/r10_09_thong_tuyet_3_bien_the_v3-colonly.glb",
+    "dimensions_m": [
+      12.925,
+      23.5,
+      12.925
+    ],
+    "variant": 3,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r10",
+    "code": "10",
+    "name": "Thác đóng băng",
+    "file": "res/assets/models/world/r10/r10_10_thac_ong_bang.glb",
+    "collision": "res/assets/models/world/r10/r10_10_thac_ong_bang-colonly.glb",
+    "dimensions_m": [
+      30.0,
+      90.0,
+      10.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r10",
+    "code": "11",
+    "name": "Vách khe nứt, đoạn lặp",
+    "file": "res/assets/models/world/r10/r10_11_vach_khe_nut_oan_lap.glb",
+    "collision": "res/assets/models/world/r10/r10_11_vach_khe_nut_oan_lap-colonly.glb",
+    "dimensions_m": [
+      80.0,
+      60.0,
+      20.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r10",
+    "code": "12",
+    "name": "Tàu phá băng",
+    "file": "res/assets/models/world/r10/r10_12_tau_pha_bang.glb",
+    "collision": "res/assets/models/world/r10/r10_12_tau_pha_bang-colonly.glb",
+    "dimensions_m": [
+      18.0,
+      30.0,
+      80.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r10",
+    "code": "13",
+    "name": "Cột đá cờ",
+    "file": "res/assets/models/world/r10/r10_13_cot_a_co.glb",
+    "collision": "res/assets/models/world/r10/r10_13_cot_a_co-colonly.glb",
+    "dimensions_m": [
+      2.0,
+      8.0,
+      2.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r10",
+    "code": "15",
+    "name": "Tinh thể băng",
+    "file": "res/assets/models/world/r10/r10_15_tinh_the_bang.glb",
+    "collision": "res/assets/models/world/r10/r10_15_tinh_the_bang-colonly.glb",
+    "dimensions_m": [
+      8.0,
+      20.0,
+      8.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r10",
+    "code": "19",
+    "name": "Chim cánh băng",
+    "file": "res/assets/models/world/r10/r10_19_chim_canh_bang.glb",
+    "collision": "res/assets/models/world/r10/r10_19_chim_canh_bang-colonly.glb",
+    "dimensions_m": [
+      1.6500000000000001,
+      3.0,
+      1.6500000000000001
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": true
+  },
+  {
+    "folder": "r10",
+    "code": "20",
+    "name": "Hải cẩu",
+    "file": "res/assets/models/world/r10/r10_20_hai_cau.glb",
+    "collision": "res/assets/models/world/r10/r10_20_hai_cau-colonly.glb",
+    "dimensions_m": [
+      2.2,
+      4.0,
+      2.2
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": true
+  },
+  {
+    "folder": "r10",
+    "code": "22",
+    "name": "Trạm thời tiết",
+    "file": "res/assets/models/world/r10/r10_22_tram_thoi_tiet.glb",
+    "collision": "res/assets/models/world/r10/r10_22_tram_thoi_tiet-colonly.glb",
+    "dimensions_m": [
+      20.0,
+      12.0,
+      20.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r10",
+    "code": "23",
+    "name": "Bia đá bọc băng",
+    "file": "res/assets/models/world/r10/r10_23_bia_a_boc_bang.glb",
+    "collision": "res/assets/models/world/r10/r10_23_bia_a_boc_bang-colonly.glb",
+    "dimensions_m": [
+      4.0,
+      7.0,
+      2.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r10",
+    "code": "24",
+    "name": "Cụm nhũ băng",
+    "file": "res/assets/models/world/r10/r10_24_cum_nhu_bang.glb",
+    "collision": "res/assets/models/world/r10/r10_24_cum_nhu_bang-colonly.glb",
+    "dimensions_m": [
+      6.0,
+      10.0,
+      6.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r10",
+    "code": "26",
+    "name": "Chuông băng",
+    "file": "res/assets/models/world/r10/r10_26_chuong_bang.glb",
+    "collision": "res/assets/models/world/r10/r10_26_chuong_bang-colonly.glb",
+    "dimensions_m": [
+      3.0,
+      6.0,
+      3.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r10",
+    "code": "27",
+    "name": "Đá đen nhô tuyết",
+    "file": "res/assets/models/world/r10/r10_27_a_en_nho_tuyet.glb",
+    "collision": "res/assets/models/world/r10/r10_27_a_en_nho_tuyet-colonly.glb",
+    "dimensions_m": [
+      10.0,
+      8.0,
+      10.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  },
+  {
+    "folder": "r10",
+    "code": "28",
+    "name": "Trạm cáp trượt",
+    "file": "res/assets/models/world/r10/r10_28_tram_cap_truot.glb",
+    "collision": "res/assets/models/world/r10/r10_28_tram_cap_truot-colonly.glb",
+    "dimensions_m": [
+      8.0,
+      12.0,
+      8.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": true
+  },
+  {
+    "folder": "r10",
+    "code": "31",
+    "name": "Tượng sinh vật biển",
+    "file": "res/assets/models/world/r10/r10_31_tuong_sinh_vat_bien.glb",
+    "collision": "res/assets/models/world/r10/r10_31_tuong_sinh_vat_bien-colonly.glb",
+    "dimensions_m": [
+      20.0,
+      30.0,
+      40.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": true
+  },
+  {
+    "folder": "r10",
+    "code": "32",
+    "name": "Hangar băng và chiến cơ cổ",
+    "file": "res/assets/models/world/r10/r10_32_hangar_bang_va_chien_co_co.glb",
+    "collision": "res/assets/models/world/r10/r10_32_hangar_bang_va_chien_co_co-colonly.glb",
+    "dimensions_m": [
+      40.0,
+      18.0,
+      30.0
+    ],
+    "variant": 1,
+    "source": "procedural placeholder low-poly",
+    "animation_required": false
+  }
+]

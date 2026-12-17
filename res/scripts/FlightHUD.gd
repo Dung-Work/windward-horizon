@@ -59,8 +59,4 @@ func _process(_delta: float) -> void:
 	if _plane == null or _blackout == null:
 		return
 	var g_alpha: float = clampf((absf(_plane.g_force) - 5.2) / 4.0, 0.0, 0.78)
-	if _plane.wrecked and _plane.wreck_reason == "water":
-		var w: float = clampf(_plane.wreck_time / 1.5, 0.0, 1.0)
-		_blackout.color = Color(0.0, 0.10, 0.18, 0.55 * w)
-	else:
-		_blackout.color = Color(0.0, 0.0, 0.0, g_alpha)
+	_blackout.color = Color(0.0, 0.0, 0.0, 0.0 if _plane.wrecked else g_alpha)

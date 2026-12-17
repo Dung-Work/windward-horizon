@@ -135,7 +135,6 @@ func _draw() -> void:
 	_draw_toast_top_left()
 	if show_debug:
 		_draw_debug()
-	_draw_wreck(sz)
 
 
 # ------------------------------------------------------------------ La bàn tối giản (không khung)

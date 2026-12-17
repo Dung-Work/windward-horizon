@@ -140,7 +140,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("flaps_toggle"):
 		flap_level = (flap_level + 1) % 3
 	elif event.is_action_pressed("reset_plane"):
-		_reset_requested = true
+		_rewind_requested = true
 	elif event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
 		if mb.button_index == MOUSE_BUTTON_WHEEL_UP and mb.pressed:
@@ -162,7 +162,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			assist_enabled = not assist_enabled
 
 
+var _rewind_requested := false
+
 func request_reset() -> void:
+	_history.clear()
 	_reset_requested = true
 
 
@@ -180,7 +183,34 @@ func _smooth_axis(cur: float, target: float, dt: float) -> float:
 	return move_toward(cur, target, rate * dt)
 
 
+## Tua lại kiểu Forza: ghi trạng thái mỗi 0,25 s (giữ 60 s), nhấn R lùi 5 s
+var _history: Array = []
+var _record_t := 0.0
+
+func _rewind(state: PhysicsDirectBodyState3D) -> void:
+	if _history.is_empty():
+		_respawn_to_runway(state)
+		return
+	_history.resize(maxi(_history.size() - 20, 1))
+	var h: Array = _history.back()
+	_respawn_to_runway(state)
+	state.transform = h[0]
+	state.linear_velocity = h[1]
+	state.angular_velocity = Vector3.ZERO
+	throttle = h[2]
+	flap_level = h[3]
+
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
+	if _rewind_requested:
+		_rewind_requested = false
+		_rewind(state)
+		return
+	_record_t += state.step
+	if _record_t >= 0.25 and not wrecked and submerge <= 0.0:
+		_record_t = 0.0
+		_history.append([state.transform, state.linear_velocity, throttle, flap_level])
+		if _history.size() > 240:
+			_history.pop_front()
 	if _reset_requested:
 		_reset_requested = false
 		_respawn_to_runway(state)

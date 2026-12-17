@@ -24,7 +24,7 @@ var s: Dictionary = {
 	"mouse_sens": 1.0, "invert_mouse_y": false, "invert_pitch": false, "assist": true,
 	"cam_dist": 13.0, "fov": 72.0,
 	"show_hud": true, "hud_minimal": true, "show_minimap": true, "units": 0,
-	"preset": 2, "shadows": 2, "ssao": true, "glow": true, "fog": true, "waves": 0.75,
+	"preset": 2, "grass": 2, "shadows": 2, "ssao": true, "glow": true, "fog": true, "waves": 0.75,
 	"scale3d": 1.0, "upscale": 0, "msaa": 1, "ocean_q": 2, "outline": true, "vsync": true, "fullscreen": false,
 	"vol_master": 0.85, "vol_engine": 0.9, "vol_wind": 0.8, "vol_amb": 0.8,
 }
@@ -208,6 +208,9 @@ func _save() -> void:
 # ------------------------------------------------------------------ Áp dụng cài đặt
 
 func _apply() -> void:
+	var grass := get_node_or_null("../Grass")
+	if grass != null and grass.level != int(s["grass"]):
+		grass.set_level(int(s["grass"]))
 	if _plane != null:
 		_plane.mouse_sensitivity = 0.003 * float(s["mouse_sens"])
 		_plane.invert_mouse_y = bool(s["invert_mouse_y"])
@@ -784,6 +787,8 @@ func _build_graphics() -> void:
 		"Thuật toán phóng đại hình ảnh khi Độ phân giải 3D nhỏ hơn 1.0. AMD FSR 1.0 cho độ nét cao hơn.", true)
 	_row_stepper("Khử răng cưa (MSAA)", "msaa", ["Tắt", "2x", "4x", "8x"],
 		"Làm mịn các cạnh răng cưa trên cánh máy bay và đường băng. Mức 2x–4x cân bằng tốt giữa đẹp và FPS.", true)
+	_row_stepper("Mật độ cỏ", "grass", ["Tắt", "Thấp", "Vừa", "Cao", "Cực cao"],
+		"Số cụm cỏ và tầm nhìn cỏ quanh máy bay. Máy yếu nên chọn Thấp hoặc Tắt.", true)
 	_row_stepper("Bóng đổ", "shadows", ["Tắt", "Thấp", "Cao"],
 		"Chất lượng và tầm xa đổ bóng của ánh sáng mặt trời trên đảo và máy bay.", true)
 	_row_stepper("Chất lượng nước", "ocean_q", ["Thấp", "Trung bình", "Cao", "Cực cao"],
@@ -815,7 +820,7 @@ func _build_controls() -> void:
 		["T", "Bật / tắt Assist", "Chuyển nhanh giữa chế độ hỗ trợ cân bằng và chế độ lái tự do."],
 		["Chuột / Cuộn / C", "Nhìn quanh & Zoom", "Rê chuột để quan sát 360°, cuộn để zoom, nhấn C để đưa camera về sau đuôi."],
 		["H / F3", "Ẩn HUD / Debug", "Nhấn H để ẩn toàn bộ giao diện chụp ảnh đẹp; nhấn F3 để xem thông số hiệu năng."],
-		["R / ESC", "Về đường băng / Menu", "Nhấn R để đặt lại máy bay về đầu đường băng bất kỳ lúc nào (hoặc khi rơi xuống nước)."],
+		["R / ESC", "Tua lại / Menu", "Nhấn R để tua lại vài giây, nhấn nhiều lần để lùi xa hơn."],
 	]
 	for item in rows:
 		var hb := _make_row(item[0], item[2])

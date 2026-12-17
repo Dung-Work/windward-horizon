@@ -1,0 +1,45 @@
+{
+  "sources": [
+    {
+      "source": "Poly Haven",
+      "license": "CC0",
+      "url": "https://polyhaven.com/",
+      "assets": [
+        "forest_floor",
+        "aerial_ground_rock",
+        "coast_sand_01",
+        "basalt_columns",
+        "forest_ground_05",
+        "rusty_corrugated_iron",
+        "forest_ground_04",
+        "brown_mud",
+        "red_laterite_soil_stones",
+        "snow_01",
+        "kloofendal_48d_partly_cloudy",
+        "bambanani_sunset",
+        "blaubeuren_night",
+        "kloofendal_overcast"
+      ]
+    },
+    {
+      "source": "Google Fonts / Be Vietnam Pro",
+      "license": "SIL Open Font License 1.1",
+      "url": "https://fonts.google.com/specimen/Be+Vietnam+Pro",
+      "assets": [
+        "BeVietnamPro-Regular.ttf"
+      ]
+    },
+    {
+      "source": "Kenney Particle Pack",
+      "license": "CC0",
+      "url": "https://kenney.nl/assets/particle-pack",
+      "assets": "particle PNGs where downloaded"
+    }
+  ],
+  "generated": [
+    "named VFX fallback PNGs",
+    "UI icons",
+    "OGG placeholder audio where no source file was supplied"
+  ],
+  "note": "Model files are supplied by the user in WindwardHorizon_AllModels_GLB.zip. Internet sources are recorded here; Sketchfab model licenses/attributions remain in the supplied model manifest and are not changed."
+}

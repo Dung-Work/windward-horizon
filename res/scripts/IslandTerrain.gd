@@ -49,7 +49,6 @@ func _ready() -> void:
 		_build_chunk(Rect2(c - ext, ext * 2.0), 5.0, "TerrainIslet%d" % i)
 
 	_plant_trees()
-	_plant_grass()
 	_build_runway_details()
 	_build_buildings_details()
 
