@@ -2,5 +2,4 @@
 .godot/
 /android/
 
-# Local runtime output
-logs/
+# Runtime logs are tracked
