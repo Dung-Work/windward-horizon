@@ -113,7 +113,11 @@ var _cam_fwd := Vector3(0, 0, -1)
 var _cam_snap: bool = true
 var _cam_yaw: float = 0.0
 var _cam_pitch: float = 0.0
+var _cam_yaw_target: float = 0.0
+var _cam_pitch_target: float = 0.0
 var _cam_orbit_timer: float = 0.0
+var _mouse_dx: float = 0.0
+var _mouse_dy: float = 0.0
 var _reset_requested: bool = false
 var _agl_query: PhysicsRayQueryParameters3D
 var _cam_query: PhysicsRayQueryParameters3D
@@ -123,6 +127,8 @@ var _impact_speed: float = 0.0
 
 func _ready() -> void:
 	_camera = get_node_or_null(chase_camera_path) as Camera3D
+	if _camera != null:
+		_camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	_ocean = get_node_or_null(ocean_path)
 	_model = get_node_or_null("Model")
 	_left_trail = get_node_or_null("LeftTrail") as MeshInstance3D
@@ -148,15 +154,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif mb.button_index == MOUSE_BUTTON_WHEEL_DOWN and mb.pressed:
 			camera_distance = clampf(camera_distance + 1.2, 6.0, 40.0)
 	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not get_tree().paused:
+		# Gom chuyển động chuột trong input; _process áp dụng mượt theo thời gian frame.
 		var mm := event as InputEventMouseMotion
-		var ysign: float = -1.0 if invert_mouse_y else 1.0
-		_cam_yaw = wrapf(_cam_yaw - mm.relative.x * mouse_sensitivity, -PI, PI)
-		_cam_pitch = clampf(_cam_pitch + mm.relative.y * mouse_sensitivity * ysign, -0.7, 1.3)
+		_mouse_dx += mm.relative.x
+		_mouse_dy += mm.relative.y
 		_cam_orbit_timer = 2.5
 	elif event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_C:
 			_cam_yaw = 0.0
 			_cam_pitch = 0.0
+			_cam_yaw_target = 0.0
+			_cam_pitch_target = 0.0
 			_cam_orbit_timer = 0.0
 		elif event.keycode == KEY_T:
 			assist_enabled = not assist_enabled
@@ -197,6 +205,7 @@ func _rewind(state: PhysicsDirectBodyState3D) -> void:
 	state.transform = h[0]
 	state.linear_velocity = h[1]
 	state.angular_velocity = Vector3.ZERO
+	reset_physics_interpolation()
 	throttle = h[2]
 	flap_level = h[3]
 
@@ -451,6 +460,8 @@ func _respawn_to_runway(state: PhysicsDirectBodyState3D) -> void:
 	state.transform = Transform3D(Basis(), spawn_position)
 	state.linear_velocity = Vector3.ZERO
 	state.angular_velocity = Vector3.ZERO
+	# Đặt lại nội suy ngay sau khi teleport để không bị trượt/giật một frame.
+	reset_physics_interpolation()
 	throttle = 0.0
 	flap_level = 0
 	is_stalling = false
@@ -468,6 +479,12 @@ func _respawn_to_runway(state: PhysicsDirectBodyState3D) -> void:
 	_flip_timer = 0.0
 	_ground_timer = 0.3
 	_cam_snap = true
+	_cam_yaw = 0.0
+	_cam_pitch = 0.0
+	_cam_yaw_target = 0.0
+	_cam_pitch_target = 0.0
+	_mouse_dx = 0.0
+	_mouse_dy = 0.0
 	_left_pts.clear()
 	_left_sides.clear()
 	_right_pts.clear()
@@ -475,21 +492,38 @@ func _respawn_to_runway(state: PhysicsDirectBodyState3D) -> void:
 
 
 func _process(delta: float) -> void:
+	_update_mouse_look(delta)
 	_update_engine(delta)
-	if _cam_orbit_timer > 0.0:
-		_cam_orbit_timer -= delta
-	else:
-		_cam_yaw = lerp_angle(_cam_yaw, 0.0, clampf(2.4 * delta, 0.0, 1.0))
-		_cam_pitch = lerpf(_cam_pitch, 0.0, clampf(2.4 * delta, 0.0, 1.0))
 	_update_camera(delta)
 	_update_trails(delta)
 	if _model != null:
 		_model.update_prop(engine_rpm, delta)
 
 
+## Gộp chuột đã gom trong input, làm mượt góc quay và tự trả camera về sau đuôi.
+func _update_mouse_look(delta: float) -> void:
+	if absf(_mouse_dx) + absf(_mouse_dy) > 0.001:
+		var ysign: float = -1.0 if invert_mouse_y else 1.0
+		_cam_yaw_target = wrapf(_cam_yaw_target - _mouse_dx * mouse_sensitivity, -PI, PI)
+		_cam_pitch_target = clampf(_cam_pitch_target + _mouse_dy * mouse_sensitivity * ysign, -0.7, 1.3)
+		_mouse_dx = 0.0
+		_mouse_dy = 0.0
+	if _cam_orbit_timer > 0.0:
+		_cam_orbit_timer -= delta
+	else:
+		var recenter: float = 1.0 - exp(-2.4 * delta)
+		_cam_yaw_target = lerp_angle(_cam_yaw_target, 0.0, recenter)
+		_cam_pitch_target = lerpf(_cam_pitch_target, 0.0, recenter)
+	# Lọc mượt, không phụ thuộc trực tiếp vào delta dao động của từng frame.
+	var k: float = 1.0 - exp(-22.0 * delta)
+	_cam_yaw = lerp_angle(_cam_yaw, _cam_yaw_target, k)
+	_cam_pitch = lerpf(_cam_pitch, _cam_pitch_target, k)
+
+
 ## RPM có quán tính; cánh quạt cố định bước: bay nhanh/bổ nhào thì RPM tăng ("windmill")
 func _update_engine(delta: float) -> void:
-	var fwd_speed: float = maxf(-(global_transform.basis.inverse() * linear_velocity).z, 0.0)
+	var xtf: Transform3D = get_global_transform_interpolated()
+	var fwd_speed: float = maxf(-(xtf.basis.inverse() * linear_velocity).z, 0.0)
 	var target: float = 0.0
 	if engine_running:
 		var thr_curve: float = pow(throttle, 0.85)
@@ -506,7 +540,9 @@ func _update_camera(delta: float) -> void:
 	if _camera == null or not is_instance_valid(_camera):
 		return
 
-	var nose: Vector3 = -global_transform.basis.z
+	# Đọc transform ĐÃ NỘI SUY của RigidBody (60 Hz) trong _process để camera không rung.
+	var xtf: Transform3D = get_global_transform_interpolated()
+	var nose: Vector3 = -xtf.basis.z
 	var target_fwd: Vector3 = nose
 	if current_speed > 8.0:
 		target_fwd = nose.lerp(linear_velocity / current_speed, 0.35).normalized()
@@ -517,14 +553,14 @@ func _update_camera(delta: float) -> void:
 
 	var up_hint: Vector3 = Vector3.UP
 	if absf(_cam_fwd.y) > 0.96:
-		up_hint = global_transform.basis.y
+		up_hint = xtf.basis.y
 	var cam_basis: Basis = Basis.looking_at(_cam_fwd, up_hint)
 	var orbit: Basis = Basis.from_euler(Vector3(-(_cam_pitch + 0.12), _cam_yaw, 0.0))
 	var dist: float = camera_distance + throttle * 2.0
 	var offset: Vector3 = cam_basis * (orbit * Vector3(0.0, 0.0, dist))
 	offset.y += camera_height
 
-	var pivot: Vector3 = global_position + Vector3.UP * 0.8
+	var pivot: Vector3 = xtf.origin + Vector3.UP * 0.8
 	var desired: Vector3 = pivot + offset
 
 	# Không cho camera chui xuống đất / nước
@@ -547,7 +583,7 @@ func _update_camera(delta: float) -> void:
 	if _camera.global_position.distance_to(look_target) > 0.5:
 		var cam_up: Vector3 = Vector3.UP
 		if absf((look_target - _camera.global_position).normalized().dot(cam_up)) > 0.985:
-			cam_up = global_transform.basis.y
+			cam_up = xtf.basis.y
 		_camera.look_at(look_target, cam_up)
 
 	var speed_t: float = clampf((current_speed - 50.0) / 90.0, 0.0, 1.0)
@@ -573,7 +609,7 @@ func _update_trails(delta: float) -> void:
 			_rebuild_trail(_left_trail, _left_pts, _left_sides)
 			_rebuild_trail(_right_trail, _right_pts, _right_sides)
 		return
-	var tf: Transform3D = global_transform
+	var tf: Transform3D = get_global_transform_interpolated()
 	_push(_left_pts, _left_sides, tf * WINGTIP_LEFT, tf.basis.x)
 	_push(_right_pts, _right_sides, tf * WINGTIP_RIGHT, tf.basis.x)
 	_rebuild_trail(_left_trail, _left_pts, _left_sides)

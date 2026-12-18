@@ -6,8 +6,8 @@ uniform sampler2D noise_b : repeat_enable, filter_linear_mipmap;
 
 uniform vec3 sand_color : source_color = vec3(0.86, 0.77, 0.55);
 uniform vec3 wet_sand_color : source_color = vec3(0.55, 0.47, 0.32);
-uniform vec3 grass_a : source_color = vec3(0.17, 0.40, 0.11);
-uniform vec3 grass_b : source_color = vec3(0.33, 0.52, 0.16);
+uniform vec3 grass_a : source_color = vec3(0.22, 0.32, 0.09);
+uniform vec3 grass_b : source_color = vec3(0.37, 0.45, 0.16);
 uniform vec3 dry_grass : source_color = vec3(0.55, 0.50, 0.24);
 uniform vec3 rock_a : source_color = vec3(0.34, 0.32, 0.30);
 uniform vec3 rock_b : source_color = vec3(0.55, 0.50, 0.43);
@@ -16,10 +16,12 @@ uniform vec3 snow_color : source_color = vec3(0.93, 0.95, 0.98);
 
 varying vec3 v_wpos;
 varying vec3 v_wnormal;
+varying float v_dist;
 
 void vertex() {
 	v_wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	v_wnormal = normalize(MODEL_NORMAL_MATRIX * NORMAL);
+	v_dist = length(CAMERA_POSITION_WORLD - v_wpos);
 }
 
 void fragment() {
@@ -28,7 +30,10 @@ void fragment() {
 	float n1 = texture(noise_a, p * 0.0035).r;
 	float n2 = texture(noise_b, p * 0.022).r;
 	float n3 = texture(noise_b, p * 0.35).r;
-	float n4 = texture(noise_a, p * 1.7).r;
+	// Shader LOD: chi tiết tần số cao tắt dần khi xa camera.
+	float near_lod = 1.0 - smoothstep(450.0, 1300.0, v_dist);
+	float fine_lod = 1.0 - smoothstep(180.0, 650.0, v_dist);
+	float n4 = mix(0.5, texture(noise_a, p * 1.7).r, fine_lod);
 	float slope = 1.0 - clamp(v_wnormal.y, 0.0, 1.0);
 
 	// Cỏ: 2 tông xanh + mảng cỏ khô + đốm chi tiết
@@ -46,7 +51,10 @@ void fragment() {
 	vec3 tw = pow(abs(v_wnormal), vec3(4.0));
 	tw /= (tw.x + tw.y + tw.z + 0.0001);
 	float tri = texture(noise_b, v_wpos.zy * 0.05).r * tw.x + texture(noise_b, v_wpos.xz * 0.05).r * tw.y + texture(noise_b, v_wpos.xy * 0.05).r * tw.z;
-	float tri_fine = texture(noise_a, v_wpos.zy * 0.9).r * tw.x + texture(noise_a, v_wpos.xz * 0.9).r * tw.y + texture(noise_a, v_wpos.xy * 0.9).r * tw.z;
+	float tri_fine = 0.5;
+	if (fine_lod > 0.01) {
+		tri_fine = texture(noise_a, v_wpos.zy * 0.9).r * tw.x + texture(noise_a, v_wpos.xz * 0.9).r * tw.y + texture(noise_a, v_wpos.xy * 0.9).r * tw.z;
+	}
 	float strata = 0.5 + 0.5 * sin(h * 0.55 + tri * 5.0);
 
 	// Đá: dốc đứng hoặc rất cao

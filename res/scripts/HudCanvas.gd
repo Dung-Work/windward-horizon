@@ -26,6 +26,7 @@ var _font: Font
 var _map_tex: ImageTexture
 var _chip_style := StyleBoxFlat.new()
 var _panel_style := StyleBoxFlat.new()
+var _toast_style := StyleBoxFlat.new()
 var _blink: float = 0.0
 var _redraw_acc: float = 0.0
 var show_debug: bool = false
@@ -39,6 +40,8 @@ func _ready() -> void:
 	_font = ThemeDB.fallback_font
 	_chip_style.set_corner_radius_all(2)
 	_chip_style.set_border_width_all(1)
+	_toast_style.set_corner_radius_all(2)
+	_toast_style.border_width_left = 3
 	_panel_style.bg_color = COL_PANEL
 	_panel_style.set_corner_radius_all(2)
 	_panel_style.set_border_width_all(1)
@@ -50,7 +53,8 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F3:
 		show_debug = not show_debug
-		RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), show_debug)
+		var keep_measure: bool = show_debug or (has_node("/root/PerfMonitor") and get_node("/root/PerfMonitor").enabled)
+		RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), keep_measure)
 
 
 func _process(delta: float) -> void:
@@ -175,12 +179,9 @@ func _draw_toast_top_left() -> void:
 		return
 	var a: float = clampf((14.0 - elapsed) / 2.5, 0.0, 1.0)
 	var box := Rect2(24.0, 24.0, 326.0, 74.0)
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.04, 0.05, 0.07, 0.84 * a)
-	sb.set_corner_radius_all(2)
-	sb.border_width_left = 3
-	sb.border_color = Color(COL_ACC.r, COL_ACC.g, COL_ACC.b, a)
-	draw_style_box(sb, box)
+	_toast_style.bg_color = Color(0.04, 0.05, 0.07, 0.84 * a)
+	_toast_style.border_color = Color(COL_ACC.r, COL_ACC.g, COL_ACC.b, a)
+	draw_style_box(_toast_style, box)
 	_txt("GIỮ SHIFT ĐỂ TĂNG GA", Vector2(box.position.x + 14.0, box.position.y + 26.0), 14, Color(0.96, 0.96, 0.96, a))
 	_txt("NHẤN W ĐỂ CẤT CÁNH  ·  ESC: MENU", Vector2(box.position.x + 14.0, box.position.y + 52.0), 13, Color(0.80, 0.82, 0.85, 0.88 * a))
 

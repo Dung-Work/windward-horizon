@@ -15,6 +15,10 @@ run/main_scene="res://res/scenes/world/MainWorld.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+PerfMonitor="*res://res/scripts/PerfMonitor.gd"
+
 [display]
 
 window/size/viewport_width=1600
@@ -351,14 +355,13 @@ joypads/ignore_joypad_on_unfocused_application=true
 
 [physics]
 
-common/max_physics_steps_per_frame=4
 3d/physics_engine="Jolt Physics"
+common/physics_interpolation=true
 
 [rendering]
 
 rendering_device/driver.windows="d3d12"
 lights_and_shadows/directional_shadow/size=2048
-lights_and_shadows/multi_bounce_occlusion/enabled=true
-textures/default_filters/anisotropic_filtering_level=3
 scaling_3d/fsr_sharpness=0.6
+anti_aliasing/quality/screen_space_aa=1
 occlusion_culling/use_occlusion_culling=true

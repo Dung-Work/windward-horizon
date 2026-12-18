@@ -26,9 +26,14 @@ uniform vec3 sun_dir = vec3(0.45, 0.5, 0.74);
 uniform sampler2D normal_a : repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D normal_b : repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D foam_tex : repeat_enable, filter_linear_mipmap;
+// Chi tiết bọt từ boujie_water_shader (MIT, Chrisknyfe) — foam_2.png.
+uniform sampler2D foam_detail : repeat_enable, filter_linear_mipmap;
 uniform float ocean_time = 0.0;          // do OceanWave.gd cập nhật (dừng khi pause, khớp với CPU)
 uniform float detail_layers = 2.0;       // 1 = chỉ 1 lớp normal map
+uniform int wave_count = 8;              // vòng clipmap xa dùng ít sóng Gerstner hơn
 #ifndef OCEAN_LITE
+// Hai sampler này chỉ tồn tại trên biến thể FULL (vòng gần nhất ở preset Cao/Cực cao).
+// Vòng xa dùng biến thể LITE, không đọc screen/depth => không copy framebuffer mỗi frame.
 uniform sampler2D screen_tex : hint_screen_texture, repeat_disable, filter_linear_mipmap;
 uniform sampler2D depth_tex : hint_depth_texture, repeat_disable, filter_nearest;
 #endif
@@ -62,6 +67,9 @@ void vertex() {
 	vec3 binorm = vec3(0.0, 0.0, 1.0);
 
 	for (int i = 0; i < 8; i++) {
+		if (i >= wave_count) {
+			break;
+		}
 		float wl = WAVES[i].x;
 		float k = 6.2831853 / wl;
 		float fade = 1.0 - smoothstep(wl * 4.0, wl * 12.0, dist);   // sóng ngắn biến mất khi ở xa
@@ -151,18 +159,33 @@ void fragment() {
 	col = mix(col, scatter_color * 0.3, clamp(crest * 0.18, 0.0, 0.2) * near_f);
 
 	// --- Bọt: đỉnh sóng nhọn (Jacobian nhỏ) + bọt ven bờ ---
-	float fn1 = texture(foam_tex, p * 0.055 + vec2(0.010, 0.0) * ocean_time).r;
-	float fn2 = texture(foam_tex, p * 0.21 - vec2(0.0, 0.025) * ocean_time).r;
-	float cap = smoothstep(0.70, 0.30, v_jac) * smoothstep(0.30, 0.75, fn1 * 0.55 + fn2 * 0.65);
-	float shore = 1.0 - smoothstep(0.0, 3.0, thickness);
-	float shore_pulse = 0.5 + 0.5 * sin(thickness * 2.4 - ocean_time * 1.5 + fn1 * 5.0);
-	float shore_foam = shore * smoothstep(0.30, 0.70, fn2 * 0.7 + shore_pulse * 0.45);
-	float foam_fade = 1.0 - smoothstep(500.0, 3500.0, v_dist);
-	float foam = clamp((cap * foam_amount + shore_foam) * foam_fade, 0.0, 1.0);
+	// Bọt sóng tắt dần ở xa; vòng ngoài (LITE) không có bọt ven bờ vì không đọc depth.
+	float foam_fade = 1.0 - smoothstep(350.0, 2400.0, v_dist);
+	#ifdef OCEAN_LITE
+	foam_fade *= 1.0 - smoothstep(700.0, 1800.0, v_dist);
+	#endif
+	// Ngoài tầm bọt: bỏ luôn 4 lần đọc texture bọt (phần lớn màn hình là nước xa).
+	float fo_col = 1.0;
+	float foam = 0.0;
+	if (foam_fade > 0.001) {
+		float fn1 = texture(foam_tex, p * 0.055 + vec2(0.010, 0.0) * ocean_time).r;
+		float fn2 = texture(foam_tex, p * 0.21 - vec2(0.0, 0.025) * ocean_time).r;
+		// Lớp bọt chi tiết (alpha) cuộn ngược chiều: làm bọt đỉnh sóng và bọt ven bờ có vân sợi rõ hơn.
+		float fd1 = texture(foam_detail, p * 0.045 + vec2(0.008, 0.004) * ocean_time * wave_speed).a;
+		float fd2 = texture(foam_detail, p * 0.13 - vec2(0.013, 0.007) * ocean_time * wave_speed).a;
+		fn1 *= mix(0.60, 1.45, fd1);
+		fn2 *= mix(0.60, 1.45, fd2);
+		float cap = smoothstep(0.70, 0.30, v_jac) * smoothstep(0.30, 0.75, fn1 * 0.55 + fn2 * 0.65);
+		float shore = 1.0 - smoothstep(0.0, 3.0, thickness);
+		float shore_pulse = 0.5 + 0.5 * sin(thickness * 2.4 - ocean_time * 1.5 + fn1 * 5.0);
+		float shore_foam = shore * smoothstep(0.30, 0.70, fn2 * 0.7 + shore_pulse * 0.45);
+		fo_col = 0.86 + 0.14 * fd1;
+		foam = clamp((cap * foam_amount + shore_foam) * foam_fade, 0.0, 1.0);
+	}
 
 	// --- Phối màu cuối: nền nước phát sáng (đã trừ phần phản xạ), phần còn lại do PBR phản chiếu trời ---
 	float F = 0.02 + 0.98 * pow(1.0 - ndv, 5.0);
-	ALBEDO = foam_color * foam;
+	ALBEDO = foam_color * fo_col * foam;
 	EMISSION = col * (1.0 - F) * (1.0 - foam);
 	METALLIC = 0.0;
 	SPECULAR = 0.5 * (1.0 - foam);

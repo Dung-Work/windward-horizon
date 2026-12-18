@@ -24,16 +24,18 @@ var s: Dictionary = {
 	"mouse_sens": 1.0, "invert_mouse_y": false, "invert_pitch": false, "assist": true,
 	"cam_dist": 13.0, "fov": 72.0,
 	"show_hud": true, "hud_minimal": true, "show_minimap": true, "units": 0,
-	"preset": 2, "grass": 2, "shadows": 2, "ssao": true, "glow": true, "fog": true, "waves": 0.75,
-	"scale3d": 1.0, "upscale": 0, "msaa": 1, "ocean_q": 2, "outline": true, "vsync": true, "fullscreen": false,
+	# Mặc định Trung bình: không SSAO, không MSAA, FSR 0.85, nước OCEAN_LITE, bóng 2 splits.
+	"preset": 1, "shadows": 1, "ssao": false, "glow": true, "fog": true, "waves": 0.7,
+	"scale3d": 0.85, "upscale": 1, "msaa": 0, "ocean_q": 0, "grass": 2, "clouds": 1, "outline": false, "vsync_mode": 2, "fullscreen": false,
 	"vol_master": 0.85, "vol_engine": 0.9, "vol_wind": 0.8, "vol_amb": 0.8,
 }
 
+# [Thấp, Trung bình, Cao, Cực cao]. Không preset nào bật MSAA; khử răng cưa bằng FXAA + FSR.
 const PRESETS := [
-	{"shadows": 1, "ssao": false, "glow": false, "fog": true, "waves": 0.6, "scale3d": 0.75, "upscale": 1, "msaa": 0, "ocean_q": 0, "outline": false},
-	{"shadows": 1, "ssao": false, "glow": true, "fog": true, "waves": 0.7, "scale3d": 0.9, "upscale": 1, "msaa": 0, "ocean_q": 1, "outline": true},
-	{"shadows": 2, "ssao": true, "glow": true, "fog": true, "waves": 0.75, "scale3d": 1.0, "upscale": 0, "msaa": 1, "ocean_q": 2, "outline": true},
-	{"shadows": 2, "ssao": true, "glow": true, "fog": true, "waves": 0.85, "scale3d": 1.0, "upscale": 0, "msaa": 2, "ocean_q": 3, "outline": true},
+	{"shadows": 0, "ssao": false, "glow": false, "fog": true, "waves": 0.6, "scale3d": 0.7, "upscale": 1, "msaa": 0, "ocean_q": 0, "grass": 1, "clouds": 0, "outline": false},
+	{"shadows": 1, "ssao": false, "glow": true, "fog": true, "waves": 0.7, "scale3d": 0.85, "upscale": 1, "msaa": 0, "ocean_q": 0, "grass": 2, "clouds": 1, "outline": false},
+	{"shadows": 1, "ssao": true, "glow": true, "fog": true, "waves": 0.75, "scale3d": 1.0, "upscale": 0, "msaa": 0, "ocean_q": 2, "grass": 3, "clouds": 2, "outline": true},
+	{"shadows": 2, "ssao": true, "glow": true, "fog": true, "waves": 0.85, "scale3d": 1.0, "upscale": 0, "msaa": 0, "ocean_q": 3, "grass": 4, "clouds": 3, "outline": true},
 ]
 
 var _plane: Node
@@ -196,6 +198,9 @@ func _load() -> void:
 	for k in s.keys():
 		if cfg.has_section_key("settings", k):
 			s[k] = cfg.get_value("settings", k, s[k])
+	# Tương thích file cũ: "vsync" bool -> "vsync_mode" (bật = Thích ứng).
+	if cfg.has_section_key("settings", "vsync") and not cfg.has_section_key("settings", "vsync_mode"):
+		s["vsync_mode"] = 2 if bool(cfg.get_value("settings", "vsync", true)) else 0
 
 
 func _save() -> void:
@@ -208,9 +213,6 @@ func _save() -> void:
 # ------------------------------------------------------------------ Áp dụng cài đặt
 
 func _apply() -> void:
-	var grass := get_node_or_null("../Grass")
-	if grass != null and grass.level != int(s["grass"]):
-		grass.set_level(int(s["grass"]))
 	if _plane != null:
 		_plane.mouse_sensitivity = 0.003 * float(s["mouse_sens"])
 		_plane.invert_mouse_y = bool(s["invert_mouse_y"])
@@ -219,6 +221,12 @@ func _apply() -> void:
 		_plane.camera_distance = float(s["cam_dist"])
 		_plane.camera_fov_normal = float(s["fov"])
 		_plane.camera_fov_fast = float(s["fov"]) + 16.0
+	var grass := get_node_or_null("../Grass")
+	if grass and int(grass.level) != int(s["grass"]):
+		grass.set_level(int(s["grass"]))
+	var skyw := get_node_or_null("../SkyWeather")
+	if skyw != null:
+		skyw.apply_cloud_quality(int(s["clouds"]))
 	if _hud != null:
 		_hud.show_hud = bool(s["show_hud"])
 		_hud.hud_minimal = bool(s["hud_minimal"])
@@ -240,11 +248,11 @@ func _apply() -> void:
 			1:
 				_sun.shadow_enabled = true
 				_sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
-				_sun.directional_shadow_max_distance = 500.0
+				_sun.directional_shadow_max_distance = 380.0
 			_:
 				_sun.shadow_enabled = true
-				_sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
-				_sun.directional_shadow_max_distance = 1600.0
+				_sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+				_sun.directional_shadow_max_distance = 450.0
 	if _env != null:
 		_env.ssao_enabled = bool(s["ssao"])
 		_env.glow_enabled = bool(s["glow"])
@@ -254,7 +262,7 @@ func _apply() -> void:
 	vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if (int(s["upscale"]) == 1 and float(s["scale3d"]) < 0.999) else Viewport.SCALING_3D_MODE_BILINEAR
 	var msaa_modes := [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X, Viewport.MSAA_8X]
 	vp.msaa_3d = msaa_modes[int(s["msaa"])]
-	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if bool(s["vsync"]) else DisplayServer.VSYNC_DISABLED)
+	_apply_vsync(int(s["vsync_mode"]))
 	var want_full: bool = bool(s["fullscreen"])
 	var is_full: bool = DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
 	if want_full != is_full:
@@ -264,6 +272,33 @@ func _apply() -> void:
 
 
 # ------------------------------------------------------------------ Dựng UI chuẩn Rockstar
+
+## 0 Tắt, 1 FIFO, 2 Thích ứng (nhả V-Sync khi rớt nhẹ), 3 Mailbox + tự giới hạn theo tần số quét.
+func _apply_vsync(mode: int) -> void:
+	Engine.max_fps = 0
+	match mode:
+		0:
+			DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+		1:
+			DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)
+		2:
+			DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ADAPTIVE)
+		_:
+			DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_MAILBOX)
+			var hz: float = DisplayServer.screen_get_refresh_rate(DisplayServer.window_get_current_screen())
+			if hz <= 1.0:
+				hz = 60.0
+			Engine.max_fps = int(round(hz))
+
+
+## Tên renderer đang chạy (d3d12 / vulkan) để hiển thị trong menu.
+func _renderer_name() -> String:
+	var method: String = str(ProjectSettings.get_setting("rendering/rendering_device/driver.windows", "d3d12"))
+	var idx: int = OS.get_cmdline_args().find("--rendering-driver")
+	if idx >= 0 and idx + 1 < OS.get_cmdline_args().size():
+		method = OS.get_cmdline_args()[idx + 1]
+	return "Direct3D 12" if method.to_lower() == "d3d12" else "Vulkan"
+
 
 func _build_ui() -> void:
 	if _built:
@@ -787,12 +822,14 @@ func _build_graphics() -> void:
 		"Thuật toán phóng đại hình ảnh khi Độ phân giải 3D nhỏ hơn 1.0. AMD FSR 1.0 cho độ nét cao hơn.", true)
 	_row_stepper("Khử răng cưa (MSAA)", "msaa", ["Tắt", "2x", "4x", "8x"],
 		"Làm mịn các cạnh răng cưa trên cánh máy bay và đường băng. Mức 2x–4x cân bằng tốt giữa đẹp và FPS.", true)
-	_row_stepper("Mật độ cỏ", "grass", ["Tắt", "Thấp", "Vừa", "Cao", "Cực cao"],
-		"Số cụm cỏ và tầm nhìn cỏ quanh máy bay. Máy yếu nên chọn Thấp hoặc Tắt.", true)
 	_row_stepper("Bóng đổ", "shadows", ["Tắt", "Thấp", "Cao"],
-		"Chất lượng và tầm xa đổ bóng của ánh sáng mặt trời trên đảo và máy bay.", true)
+		"Bóng đổ dùng PSSM 2 tầng, tầm xa 380–450 m (thay vì 1600 m) để giảm tải GPU trên GTX 750 Ti.", true)
 	_row_stepper("Chất lượng nước", "ocean_q", ["Thấp", "Trung bình", "Cao", "Cực cao"],
 		"Độ chi tiết phản chiếu, bọt sóng và đổ bóng trên mặt đại dương.", true)
+	_row_stepper("Cỏ OpenGrass", "grass", ["Tắt", "Thấp", "Vừa", "Cao", "Cực cao"],
+		"Cỏ cao thảo nguyên (2.1 m) và hoa dại trên đảo chính. Mức Vừa cân bằng cho GTX 750 Ti; mức Cao/Cực cao dày hơn nhưng nặng GPU hơn.", true)
+	_row_stepper("Mây trời (Sky3D)", "clouds", ["Phẳng (nhẹ)", "4 bước", "6 bước", "8 bước"],
+		"Mây cumulus thể tích kiểu Sky3D (2 lát noise 2D). 4 bước là mức Vừa cho GTX 750 Ti; 6–8 bước đẹp hơn nhưng nặng GPU. Radiance tự đổi 32/64/128.", true)
 	_row_slider("Độ cao sóng biển", "waves", 0.2, 1.4, 0.05,
 		"Điều chỉnh biên độ nhấp nhô của sóng biển xung quanh đảo.", "%.2f", true)
 	_row_toggle("Viền toon cho máy bay", "outline",
@@ -805,8 +842,17 @@ func _build_graphics() -> void:
 		"Tạo lớp sương chân trời giúp khung cảnh rộng lớn và có chiều sâu hơn.", true)
 	_row_toggle("Toàn màn hình", "fullscreen",
 		"Chuyển đổi giữa chế độ toàn màn hình (Fullscreen) và cửa sổ.")
-	_row_toggle("V-Sync", "vsync",
-		"Đồng bộ khung hình với tần số quét màn hình để chống xé hình. (Mẹo: nhấn F3 trong game để xem FPS/GPU).")
+	_row_stepper("Đồng bộ khung hình (V-Sync)", "vsync_mode",
+		["Tắt", "Bật (FIFO)", "Thích ứng", "Mailbox + giới hạn FPS"],
+		"FIFO cứng dễ tụt 60 → 30 Hz khi một frame trễ. 'Thích ứng' tự nhả V-Sync khi rớt nhẹ; 'Mailbox' không xếp hàng frame và tự đặt Engine.max_fps bằng tần số quét màn hình.")
+	var info := _make_row("Kết xuất & Vulkan",
+		"Đang chạy: %s. Mặc định Windows là Direct3D 12. Đổi bằng tham số khởi động --rendering-driver d3d12 / vulkan, hoặc thử --rendering-method mobile / gl_compatibility. Nếu Vulkan bị khựng, kiểm tra lớp overlay đang hook vào game: OBS, Steam Overlay, NVIDIA App/GeForce Experience, Medal. Tắt overlay của chúng hoặc thử Direct3D 12. Xem tools/test_renderers.bat." % _renderer_name())
+	var badge := Label.new()
+	badge.text = _renderer_name()
+	badge.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	badge.add_theme_font_size_override("font_size", 15)
+	badge.add_theme_color_override("font_color", COL_ACCENT)
+	info.add_child(badge)
 
 
 func _build_controls() -> void:

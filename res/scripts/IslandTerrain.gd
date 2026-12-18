@@ -21,6 +21,11 @@ const PEAKS := [
 	Vector3(235.0, -190.0, 88.0), Vector3(-245.0, 70.0, 56.0), Vector3(-120.0, -470.0, 44.0),
 ]
 const PEAK_SIGMA := [95.0, 85.0, 75.0]
+# LOD cây: gom cây theo ô 220 m để frustum/occlusion culling và visibility_range hoạt động theo cụm.
+const TREE_CELL := 220.0
+const TREE_LOD_NEAR_END := 270.0   # trong 270 m: cây đầy đủ + bóng
+const TREE_LOD_FAR_BEGIN := 260.0   # chồng 10 m để không hở khi đổi LOD
+const TREE_LOD_FAR_END := 1200.0    # 260–1200 m: cây rút gọn, không bóng
 
 var _n_coast := FastNoiseLite.new()
 var _n_hill := FastNoiseLite.new()
@@ -48,9 +53,39 @@ func _ready() -> void:
 		var ext := Vector2(r.x * 1.75, r.y * 1.75)
 		_build_chunk(Rect2(c - ext, ext * 2.0), 5.0, "TerrainIslet%d" % i)
 
+	_build_occluders()
 	_plant_trees()
 	_build_runway_details()
 	_build_buildings_details()
+
+
+## Hộp che (occluder) nằm gọn bên trong các đỉnh núi lớn: mọi vật thể phía sau bị GPU bỏ qua.
+func _build_occluders() -> void:
+	for k in PEAKS.size():
+		var pk: Vector3 = PEAKS[k]
+		var s: float = PEAK_SIGMA[k]
+		var occ := OccluderInstance3D.new()
+		occ.name = "MountainOccluder%d" % k
+		var box := BoxOccluder3D.new()
+		var h: float = clampf(pk.z * 0.55, 22.0, 48.0)
+		box.size = Vector3(s * 0.85, h, s * 0.85)
+		occ.occluder = box
+		occ.position = Vector3(pk.x, FLAT_HEIGHT + h * 0.5 + 2.0, pk.y)
+		add_child(occ)
+	# Đảo đá nhỏ có đỉnh cao: một hộp che dưới sườn núi.
+	for i in range(1, _islands.size()):
+		var isl: Dictionary = _islands[i]
+		var c: Vector2 = isl["c"]
+		var r: Vector2 = isl["r"]
+		var peak: float = float(isl["peak"])
+		if peak < 40.0:
+			continue
+		var occ2 := OccluderInstance3D.new()
+		var box2 := BoxOccluder3D.new()
+		box2.size = Vector3(r.x * 0.35, peak * 0.32, r.y * 0.35)
+		occ2.occluder = box2
+		occ2.position = Vector3(c.x, peak * 0.18, c.y)
+		add_child(occ2)
 
 
 # ---------------------------------------------------------------- Hàm độ cao
@@ -245,45 +280,222 @@ func _plant_trees() -> void:
 	leaf_mat.albedo_color = Color(0.62, 0.66, 0.6)
 	leaf_mat.roughness = 0.85
 
-	var trunk := CylinderMesh.new()
-	trunk.top_radius = 0.22
-	trunk.bottom_radius = 0.4
-	trunk.height = 3.4
-	trunk.radial_segments = 6
-	trunk.rings = 1
-	var pine := CylinderMesh.new()
-	pine.top_radius = 0.0
-	pine.bottom_radius = 2.7
-	pine.height = 9.0
-	pine.radial_segments = 8
-	pine.rings = 1
-	var broad := SphereMesh.new()
-	broad.radius = 3.1
-	broad.height = 5.4
-	broad.radial_segments = 8
-	broad.rings = 4
-	var palm_trunk := CylinderMesh.new()
-	palm_trunk.top_radius = 0.16
-	palm_trunk.bottom_radius = 0.3
-	palm_trunk.height = 8.0
-	palm_trunk.radial_segments = 6
-	palm_trunk.rings = 1
-	var palm_crown := SphereMesh.new()
-	palm_crown.radius = 3.4
-	palm_crown.height = 1.5
-	palm_crown.radial_segments = 8
-	palm_crown.rings = 3
+	leaf_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	# Mesh cây đầy đủ (LOD gần, < 260 m) và bản rút gọn (LOD xa, >= 260 m, tối đa 1200 m).
+	var trunk := _tree_tube_mesh(3.6, 0.42, 0.22, 7, 0.0, 2)
+	var pine := _tree_tiers_mesh([[0.0, 5.4, 3.35], [2.1, 4.4, 2.55], [4.2, 4.2, 1.65]])
+	var broad := _tree_canopy_mesh()
+	var palm_trunk := _tree_tube_mesh(8.0, 0.34, 0.16, 7, 0.95, 5)
+	var palm_crown := _tree_fronds_mesh()
+	# LOD xa: nón đơn 6 cạnh (12 tris), 1 khối tán thấp (24 tris), thân dừa 4 cạnh × 2 đốt (16 tris), 4 tàu lá (16 tris).
+	var pine_far := _tree_tiers_mesh([[0.0, 7.2, 3.7]], 6)
+	var broad_far := _tree_canopy_low_mesh()
+	var palm_trunk_far := _tree_tube_mesh(8.0, 0.34, 0.16, 4, 0.95, 2)
+	var palm_crown_far := _tree_fronds_low_mesh()
 
-	var plain_c := PackedColorArray()
-	_add_multimesh("PineTrunks", trunk, trunk_mat, pine_t, plain_c, Vector3(0, 1.7, 0))
-	_add_multimesh("PineCrowns", pine, leaf_mat, pine_t, pine_c, Vector3(0, 7.0, 0))
-	_add_multimesh("BroadTrunks", trunk, trunk_mat, broad_t, plain_c, Vector3(0, 1.7, 0))
-	_add_multimesh("BroadCrowns", broad, leaf_mat, broad_t, broad_c, Vector3(0, 5.6, 0))
-	_add_multimesh("PalmTrunks", palm_trunk, trunk_mat, palm_t, plain_c, Vector3(0, 4.0, 0))
-	_add_multimesh("PalmCrowns", palm_crown, leaf_mat, palm_t, palm_c, Vector3(0, 8.2, 0))
+	# Gom cây theo ô không gian: mỗi ô có MultiMesh gần + xa riêng, AABB đúng theo ô.
+	var buckets := {}
+	for i in pine_t.size():
+		_bucket_add(buckets, "pine", pine_t[i], pine_c[i])
+	for i in broad_t.size():
+		_bucket_add(buckets, "broad", broad_t[i], broad_c[i])
+	for i in palm_t.size():
+		_bucket_add(buckets, "palm", palm_t[i], palm_c[i])
+
+	for key in buckets:
+		var cell: Dictionary = buckets[key]
+		var base: AABB = cell["aabb"]
+		# Đệm ngang cho tán/tàu lá, đệm cao cho thân + tán (cây cao nhất ~16 m).
+		var bounds := AABB(Vector3(base.position.x - 10.0, base.position.y - 2.0, base.position.z - 10.0), Vector3(base.size.x + 20.0, base.size.y + 22.0, base.size.z + 20.0))
+		var tag := "%d_%d" % [key.x, key.y]
+		var xf: Array = cell["pine"]
+		if not xf.is_empty():
+			_add_multimesh("PineTrunks_" + tag, trunk, trunk_mat, xf, PackedColorArray(), Vector3.ZERO, true, TREE_LOD_NEAR_END, bounds)
+			_add_multimesh("PineCrowns_" + tag, pine, leaf_mat, xf, cell["pine_c"], Vector3(0, 2.0, 0), true, TREE_LOD_NEAR_END, bounds)
+			_add_multimesh("PineFar_" + tag, pine_far, leaf_mat, xf, cell["pine_c"], Vector3.ZERO, false, TREE_LOD_FAR_END, bounds, TREE_LOD_FAR_BEGIN)
+		xf = cell["broad"]
+		if not xf.is_empty():
+			_add_multimesh("BroadTrunks_" + tag, trunk, trunk_mat, xf, PackedColorArray(), Vector3.ZERO, true, TREE_LOD_NEAR_END, bounds)
+			_add_multimesh("BroadCrowns_" + tag, broad, leaf_mat, xf, cell["broad_c"], Vector3(0, 5.8, 0), true, TREE_LOD_NEAR_END, bounds)
+			_add_multimesh("BroadFar_" + tag, broad_far, leaf_mat, xf, cell["broad_c"], Vector3.ZERO, false, TREE_LOD_FAR_END, bounds, TREE_LOD_FAR_BEGIN)
+		xf = cell["palm"]
+		if not xf.is_empty():
+			_add_multimesh("PalmTrunks_" + tag, palm_trunk, trunk_mat, xf, PackedColorArray(), Vector3.ZERO, true, TREE_LOD_NEAR_END, bounds)
+			_add_multimesh("PalmCrowns_" + tag, palm_crown, leaf_mat, xf, cell["palm_c"], Vector3(0, 8.0, 0), true, TREE_LOD_NEAR_END, bounds)
+			_add_multimesh("PalmTrunksFar_" + tag, palm_trunk_far, trunk_mat, xf, PackedColorArray(), Vector3.ZERO, false, TREE_LOD_FAR_END, bounds, TREE_LOD_FAR_BEGIN)
+			_add_multimesh("PalmCrownsFar_" + tag, palm_crown_far, leaf_mat, xf, cell["palm_c"], Vector3.ZERO, false, TREE_LOD_FAR_END, bounds, TREE_LOD_FAR_BEGIN)
 
 
-func _add_multimesh(node_name: String, mesh: Mesh, mat: Material, xf: Array[Transform3D], colors: PackedColorArray, local_offset: Vector3) -> void:
+func _bucket_add(buckets: Dictionary, species: String, t: Transform3D, col: Color) -> void:
+	var key := Vector2i(floori(t.origin.x / TREE_CELL), floori(t.origin.z / TREE_CELL))
+	if not buckets.has(key):
+		buckets[key] = {"aabb": AABB(t.origin, Vector3.ZERO), "pine": [], "pine_c": PackedColorArray(), "broad": [], "broad_c": PackedColorArray(), "palm": [], "palm_c": PackedColorArray()}
+	var cell: Dictionary = buckets[key]
+	var xf: Array = cell[species]
+	xf.append(t)
+	cell[species] = xf
+	var cols: PackedColorArray = cell[species + "_c"]
+	cols.append(col)
+	cell[species + "_c"] = cols
+	var box: AABB = cell["aabb"]
+	box = box.expand(t.origin)
+	cell["aabb"] = box
+
+
+## Thân cây: ống trụ nhiều đốt, có thể uốn cong (dừa).
+func _tree_tube_mesh(height: float, r_bot: float, r_top: float, sides: int, bend: float, rings: int) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in rings + 1:
+		var t: float = float(i) / float(rings)
+		var y: float = height * t
+		var cx: float = bend * t * t
+		var rad: float = lerpf(r_bot, r_top, t)
+		for j in sides:
+			var a: float = TAU * float(j) / float(sides)
+			st.add_vertex(Vector3(cx + cos(a) * rad, y, sin(a) * rad))
+	for i in rings:
+		for j in sides:
+			var j2: int = (j + 1) % sides
+			var l0: int = i * sides + j
+			var l1: int = i * sides + j2
+			var u0: int = (i + 1) * sides + j
+			var u1: int = (i + 1) * sides + j2
+			st.add_index(l0); st.add_index(u0); st.add_index(l1)
+			st.add_index(u0); st.add_index(u1); st.add_index(l1)
+	st.generate_normals()
+	return st.commit()
+
+
+## Tán lá kim: nhiều tầng nón chồng nhau, đỉnh nhọn (thay CylinderMesh 1 tầng).
+func _tree_tiers_mesh(tiers: Array, sides: int = 8) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var base: int = 0
+	for tier in tiers:
+		var by: float = tier[0]
+		var h: float = tier[1]
+		var rad: float = tier[2]
+		for j in sides:
+			var a: float = TAU * float(j) / float(sides)
+			var rr: float = rad * (0.9 if j % 2 == 0 else 1.06)
+			st.add_vertex(Vector3(cos(a) * rr, by, sin(a) * rr))
+		st.add_vertex(Vector3(0.0, by + h, 0.0))
+		var apex: int = base + sides
+		for j in sides:
+			var j2: int = (j + 1) % sides
+			st.add_index(base + j); st.add_index(apex); st.add_index(base + j2)
+		base += sides + 1
+	st.generate_normals()
+	return st.commit()
+
+
+func _tree_add_blob(st: SurfaceTool, base: int, c: Vector3, r: float, rings: int, segs: int) -> int:
+	st.add_vertex(c + Vector3(0, -r, 0))
+	var ring_start: int = base + 1
+	for i in range(1, rings):
+		var phi: float = -PI * 0.5 + PI * float(i) / float(rings)
+		var cy: float = sin(phi) * r
+		var cr: float = cos(phi) * r
+		for j in segs:
+			var th: float = TAU * float(j) / float(segs)
+			st.add_vertex(c + Vector3(cos(th) * cr, cy, sin(th) * cr))
+	var top_idx: int = ring_start + (rings - 1) * segs
+	st.add_vertex(c + Vector3(0, r, 0))
+	for j in segs:
+		var j2: int = (j + 1) % segs
+		st.add_index(base); st.add_index(ring_start + j); st.add_index(ring_start + j2)
+	for i in range(rings - 2):
+		for j in segs:
+			var j2: int = (j + 1) % segs
+			var l0: int = ring_start + i * segs + j
+			var l1: int = ring_start + i * segs + j2
+			var u0: int = ring_start + (i + 1) * segs + j
+			var u1: int = ring_start + (i + 1) * segs + j2
+			st.add_index(l0); st.add_index(u0); st.add_index(l1)
+			st.add_index(u0); st.add_index(u1); st.add_index(l1)
+	var top_ring: int = ring_start + (rings - 2) * segs
+	for j in segs:
+		var j2: int = (j + 1) % segs
+		st.add_index(top_idx); st.add_index(top_ring + j2); st.add_index(top_ring + j)
+	return 1 + (rings - 1) * segs + 1
+
+
+## Tán lá rộng: 3 khối cầu lệch nhau tạo dáng tán tự nhiên.
+func _tree_canopy_mesh() -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var base: int = 0
+	for b in [[Vector3(0.0, 0.4, 0.0), 3.0], [Vector3(1.85, -0.35, 0.45), 2.0], [Vector3(-1.55, -0.35, -0.75), 2.15]]:
+		base += _tree_add_blob(st, base, b[0], float(b[1]), 4, 7)
+	st.generate_normals()
+	return st.commit()
+
+
+## Tán dừa: 7 tàu lá dài cong xuống, hai mặt để nhìn từ dưới.
+func _tree_fronds_mesh() -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var fronds := 7
+	for f in fronds:
+		var a: float = TAU * float(f) / float(fronds) + 0.3
+		var dir := Vector3(cos(a), 0.0, sin(a))
+		var side := Vector3(-sin(a), 0.0, cos(a))
+		var pts := [Vector3.ZERO, dir * 1.35 + Vector3.UP * 0.4, dir * 2.75 - Vector3.UP * 0.2, dir * 3.9 - Vector3.UP * 1.4]
+		var widths := [0.26, 0.62, 0.42, 0.04]
+		var base: int = f * 8
+		for k in 4:
+			var w: float = widths[k]
+			st.add_vertex(pts[k] - side * w)
+			st.add_vertex(pts[k] + side * w)
+		for k in 3:
+			var l0: int = base + k * 2
+			var r0: int = l0 + 1
+			var l1: int = l0 + 2
+			var r1: int = l0 + 3
+			st.add_index(l0); st.add_index(r0); st.add_index(l1)
+			st.add_index(r0); st.add_index(r1); st.add_index(l1)
+	st.generate_normals()
+	return st.commit()
+
+
+## Tán rộng LOD xa: 1 khối cầu thấp, 6 cạnh (24 tam giác).
+func _tree_canopy_low_mesh() -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	_tree_add_blob(st, 0, Vector3(0.0, 4.0, 0.0), 3.8, 3, 6)
+	st.generate_normals()
+	return st.commit()
+
+
+## Tán dừa LOD xa: 4 tàu lá, mỗi tàu 2 đoạn (16 tam giác).
+func _tree_fronds_low_mesh() -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var base_y := Vector3(0.0, 8.0, 0.0)
+	var widths := [0.30, 0.80, 0.08]
+	for f in 4:
+		var a: float = TAU * float(f) / 4.0 + 0.5
+		var dir := Vector3(cos(a), 0.0, sin(a))
+		var side := Vector3(-sin(a), 0.0, cos(a))
+		var pts := [base_y, base_y + dir * 1.9 + Vector3.UP * 0.5, base_y + dir * 3.7 - Vector3.UP * 1.1]
+		var base: int = f * 6
+		for k in 3:
+			var w: float = widths[k]
+			st.add_vertex(pts[k] - side * w)
+			st.add_vertex(pts[k] + side * w)
+		for k in 2:
+			var l0: int = base + k * 2
+			var r0: int = l0 + 1
+			var l1: int = l0 + 2
+			var r1: int = l0 + 3
+			st.add_index(l0); st.add_index(r0); st.add_index(l1)
+			st.add_index(r0); st.add_index(r1); st.add_index(l1)
+	st.generate_normals()
+	return st.commit()
+
+
+func _add_multimesh(node_name: String, mesh: Mesh, mat: Material, xf: Array, colors: PackedColorArray, local_offset: Vector3, shadow: bool = true, view_end: float = 0.0, custom_box: AABB = AABB(), view_begin: float = 0.0) -> void:
 	if xf.is_empty():
 		return
 	var mm := MultiMesh.new()
@@ -301,92 +513,17 @@ func _add_multimesh(node_name: String, mesh: Mesh, mat: Material, xf: Array[Tran
 	mmi.name = node_name
 	mmi.multimesh = mm
 	mmi.material_override = mat
+	if not shadow:
+		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if view_end > 0.0:
+		mmi.visibility_range_end = view_end
+	if view_begin > 0.0:
+		mmi.visibility_range_begin = view_begin
+	if custom_box.size.x > 0.0:
+		mmi.custom_aabb = custom_box
 	add_child(mmi)
 
 
-
-# ---------------------------------------------------------------- Cỏ (bụi lay theo gió, chia ô để cắt theo khoảng cách)
-
-func _make_tuft_mesh() -> ArrayMesh:
-	var verts := PackedVector3Array()
-	var uvs := PackedVector2Array()
-	var norms := PackedVector3Array()
-	var blades: int = 5
-	for b in blades:
-		var ang: float = TAU * float(b) / float(blades) + 0.4
-		var dirv := Vector3(cos(ang), 0.0, sin(ang))
-		var side := Vector3(-dirv.z, 0.0, dirv.x)
-		var hgt: float = 0.55 + 0.25 * float(b % 3)
-		var lean: float = 0.18 + 0.06 * float(b % 2)
-		var base: Vector3 = dirv * 0.10
-		verts.append(base - side * 0.07)
-		verts.append(base + side * 0.07)
-		verts.append(base + dirv * lean + Vector3(0.0, hgt, 0.0))
-		uvs.append(Vector2(0.0, 0.0))
-		uvs.append(Vector2(1.0, 0.0))
-		uvs.append(Vector2(0.5, 1.0))
-		for k in 3:
-			norms.append(Vector3.UP)
-	var arrays: Array = []
-	arrays.resize(Mesh.ARRAY_MAX)
-	arrays[Mesh.ARRAY_VERTEX] = verts
-	arrays[Mesh.ARRAY_NORMAL] = norms
-	arrays[Mesh.ARRAY_TEX_UV] = uvs
-	var m := ArrayMesh.new()
-	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	return m
-
-
-func _plant_grass() -> void:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 4242
-	var mesh: ArrayMesh = _make_tuft_mesh()
-	var mat := ShaderMaterial.new()
-	mat.shader = preload("res://res/assets/shaders/grass.gdshader")
-
-	var cell: float = 140.0
-	var bucket_t: Dictionary = {}
-	var bucket_c: Dictionary = {}
-	var main: Dictionary = _islands[0]
-	var c: Vector2 = main["c"]
-	var r: Vector2 = main["r"]
-	for a in 30000:
-		var x: float = c.x + rng.randf_range(-0.9, 0.9) * r.x
-		var z: float = c.y + rng.randf_range(-0.9, 0.9) * r.y
-		if absf(x) < 23.0 and z > RUNWAY_Z_MIN - 12.0 and z < RUNWAY_Z_MAX + 12.0:
-			continue   # không mọc cỏ trên nhựa đường
-		var h: float = _height(x, z)
-		if h < 3.7 or h > 34.0:
-			continue
-		var sc: float = rng.randf_range(0.8, 1.7)
-		var tint: float = rng.randf_range(0.82, 1.18)
-		var b := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(sc, sc * rng.randf_range(0.85, 1.4), sc))
-		var key := Vector2i(floori(x / cell), floori(z / cell))
-		if not bucket_t.has(key):
-			var ta: Array[Transform3D] = []
-			bucket_t[key] = ta
-			bucket_c[key] = []
-		(bucket_t[key] as Array[Transform3D]).append(Transform3D(b, Vector3(x, h - 0.05, z)))
-		(bucket_c[key] as Array).append(Color(tint, tint * rng.randf_range(0.95, 1.1), tint * 0.9))
-
-	for key in bucket_t.keys():
-		var xf: Array[Transform3D] = bucket_t[key]
-		var cols: Array = bucket_c[key]
-		var mm := MultiMesh.new()
-		mm.transform_format = MultiMesh.TRANSFORM_3D
-		mm.use_colors = true
-		mm.mesh = mesh
-		mm.instance_count = xf.size()
-		for i in xf.size():
-			mm.set_instance_transform(i, xf[i])
-			mm.set_instance_color(i, cols[i])
-		var mmi := MultiMeshInstance3D.new()
-		mmi.name = "Grass_%d_%d" % [key.x, key.y]
-		mmi.multimesh = mm
-		mmi.material_override = mat
-		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		mmi.visibility_range_end = 300.0
-		add_child(mmi)
 
 # ---------------------------------------------------------------- Đường băng, đèn, nhà
 
@@ -423,9 +560,9 @@ func _build_runway_details() -> void:
 	for sx in [-16.0, -8.0, 8.0, 16.0]:
 		xf_green.append(Transform3D(Basis(), Vector3(sx, 4.3, 286.0)))
 		xf_red.append(Transform3D(Basis(), Vector3(sx, 4.3, -446.0)))
-	_add_multimesh("RunwayLamps", lamp, lamp_mat, xf_lamp, PackedColorArray(), Vector3.ZERO)
-	_add_multimesh("ThresholdGreen", lamp, green_mat, xf_green, PackedColorArray(), Vector3.ZERO)
-	_add_multimesh("ThresholdRed", lamp, red_mat, xf_red, PackedColorArray(), Vector3.ZERO)
+	_add_multimesh("RunwayLamps", lamp, lamp_mat, xf_lamp, PackedColorArray(), Vector3.ZERO, false)
+	_add_multimesh("ThresholdGreen", lamp, green_mat, xf_green, PackedColorArray(), Vector3.ZERO, false)
+	_add_multimesh("ThresholdRed", lamp, red_mat, xf_red, PackedColorArray(), Vector3.ZERO, false)
 
 	# Vạch mép đường băng
 	var edge := BoxMesh.new()
@@ -434,7 +571,7 @@ func _build_runway_details() -> void:
 		Transform3D(Basis(), Vector3(-17.0, 4.1, -80.0)),
 		Transform3D(Basis(), Vector3(17.0, 4.1, -80.0)),
 	]
-	_add_multimesh("RunwayEdges", edge, white_mat, xf_edge, PackedColorArray(), Vector3.ZERO)
+	_add_multimesh("RunwayEdges", edge, white_mat, xf_edge, PackedColorArray(), Vector3.ZERO, false)
 
 
 func _build_buildings_details() -> void:
