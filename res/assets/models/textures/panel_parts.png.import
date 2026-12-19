@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bpq21ho7bt1nr"
 path.s3tc="res://.godot/imported/panel_parts.png-f5d92906c758cf75370825a2457c31aa.s3tc.ctex"
+path.etc2="res://.godot/imported/panel_parts.png-f5d92906c758cf75370825a2457c31aa.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://res/assets/models/textures/panel_parts.png"
-dest_files=["res://.godot/imported/panel_parts.png-f5d92906c758cf75370825a2457c31aa.s3tc.ctex"]
+dest_files=["res://.godot/imported/panel_parts.png-f5d92906c758cf75370825a2457c31aa.s3tc.ctex", "res://.godot/imported/panel_parts.png-f5d92906c758cf75370825a2457c31aa.etc2.ctex"]
 
 [params]
 

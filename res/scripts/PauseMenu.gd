@@ -27,6 +27,7 @@ var s: Dictionary = {
 	# Mặc định Trung bình: không SSAO, không MSAA, FSR 2.2 0.78, nước 1 lưới tròn, bóng 2 splits 240 m.
 	"preset": 1, "shadows": 1, "ssao": false, "glow": true, "fog": true, "waves": 0.7,
 	"scale3d": 0.78, "upscale": 2, "msaa": 0, "ocean_q": 1, "grass": 2, "clouds": 1, "outline": false, "vsync_mode": 2, "fullscreen": false,
+	"touch_mode": 0,
 	"vol_master": 0.85, "vol_engine": 0.9, "vol_wind": 0.8, "vol_amb": 0.8,
 }
 
@@ -47,6 +48,7 @@ var _root: Control
 var _built: bool = false
 var _audio: Node
 var _applied_ocean_q: int = -1
+var _mobile: Node = null
 
 # UI structure
 var _tab_idx: int = 0
@@ -85,10 +87,17 @@ func _late_init() -> void:
 	var we := get_node_or_null(env_path) as WorldEnvironment
 	if we != null:
 		_env = we.environment
+	var mc_script := load("res://res/scripts/MobileControls.gd")
+	if mc_script != null:
+		_mobile = mc_script.new()
+		_mobile.name = "MobileControls"
+		_mobile.pause_menu = self
+		get_parent().add_child(_mobile)
 	_build_ui()
 	_root.visible = false
 	_apply()
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if _mobile == null or not _mobile.is_touch_active():
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -117,10 +126,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			_select_tab(next_tab)
 			get_viewport().set_input_as_handled()
 	elif event is InputEventMouseButton and event.pressed and _root != null and not _root.visible:
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		if _mobile == null or not _mobile.is_touch_active():
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 func open_menu() -> void:
+	if _mobile != null:
+		_mobile.set_menu_open(true)
 	_root.visible = true
 	_root.modulate.a = 0.0
 	get_tree().paused = true
@@ -137,7 +149,10 @@ func close_menu() -> void:
 	_play_sfx(_sfx_tab, -10.0)
 	_root.visible = false
 	get_tree().paused = false
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if _mobile != null:
+		_mobile.set_menu_open(false)
+	if _mobile == null or not _mobile.is_touch_active():
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 # ------------------------------------------------------------------ Âm thanh UI (Procedural WAV)
@@ -213,6 +228,8 @@ func _save() -> void:
 # ------------------------------------------------------------------ Áp dụng cài đặt
 
 func _apply() -> void:
+	if _mobile != null:
+		_mobile.set_touch_mode(int(s["touch_mode"]))
 	if _plane != null:
 		_plane.mouse_sensitivity = 0.003 * float(s["mouse_sens"])
 		_plane.invert_mouse_y = bool(s["invert_mouse_y"])
@@ -862,6 +879,8 @@ func _build_graphics() -> void:
 
 
 func _build_controls() -> void:
+	_row_stepper("Nút cảm ứng (Mobile)", "touch_mode", ["Tự động", "Bật", "Tắt"],
+		"Tự động: hiện nút khi chạy trên điện thoại hoặc khi chạm màn hình, tự ẩn khi bấm bàn phím vật lý. Chọn Bật để hiện cả trên PC khi test.")
 	var rows: Array = [
 		["Shift / Ctrl", "Tăng / giảm ga", "Giữ Shift để đẩy công suất động cơ lên 100% khi cất cánh; giữ Ctrl để giảm ga khi tiếp đất."],
 		["W / S (hoặc ↑ ↓)", "Ngóc mũi / chúc mũi", "Điều khiển độ cao mũi máy bay (có thể đảo chiều trong tab Gameplay)."],

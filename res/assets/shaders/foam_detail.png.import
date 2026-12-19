@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bkj4v1cifcd8a"
 path.s3tc="res://.godot/imported/foam_detail.png-ee7ab46b03861f4f5adb9f0faf5dfd87.s3tc.ctex"
+path.etc2="res://.godot/imported/foam_detail.png-ee7ab46b03861f4f5adb9f0faf5dfd87.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://res/assets/shaders/foam_detail.png"
-dest_files=["res://.godot/imported/foam_detail.png-ee7ab46b03861f4f5adb9f0faf5dfd87.s3tc.ctex"]
+dest_files=["res://.godot/imported/foam_detail.png-ee7ab46b03861f4f5adb9f0faf5dfd87.s3tc.ctex", "res://.godot/imported/foam_detail.png-ee7ab46b03861f4f5adb9f0faf5dfd87.etc2.ctex"]
 
 [params]
 

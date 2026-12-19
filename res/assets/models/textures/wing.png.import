@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://d23yphkkcnypy"
 path.s3tc="res://.godot/imported/wing.png-8548b27d8375af640b6763011f29a19d.s3tc.ctex"
+path.etc2="res://.godot/imported/wing.png-8548b27d8375af640b6763011f29a19d.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://res/assets/models/textures/wing.png"
-dest_files=["res://.godot/imported/wing.png-8548b27d8375af640b6763011f29a19d.s3tc.ctex"]
+dest_files=["res://.godot/imported/wing.png-8548b27d8375af640b6763011f29a19d.s3tc.ctex", "res://.godot/imported/wing.png-8548b27d8375af640b6763011f29a19d.etc2.ctex"]
 
 [params]
 
