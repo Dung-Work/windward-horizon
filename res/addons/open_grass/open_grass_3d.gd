@@ -5,9 +5,8 @@ extends Node3D
 
 const MAX_BODIES := 16
 ## Heights of each ring of vertices per LOD (the tip is added); the upper ones carry the arch and the seed plume.
-const PROFILES: Array[PackedFloat32Array] = [[0.0, 0.38, 0.7, 0.86], [0.0, 0.7, 0.86], [0.0, 0.8], [0.0]]
-const LOD_FRACTIONS: Array[float] = [1.0, 0.7, 0.5, 0.35, 0.25, 0.17, 0.12, 0.08, 0.05]
-const LOD_PROFILE: Array[int] = [0, 0, 1, 1, 2, 2, 2, 3, 3]
+const PROFILES: Array[PackedFloat32Array] = [[0.0, 0.55], [0.0], [0.0], [0.0], [0.0]]
+const LOD_FRACTIONS: Array[float] = [1.0, 0.45, 0.18, 0.06]
 const SHADER := preload("grass.gdshader")
 
 ## Applies a whole grass type (overwrites the Field and Look values below).
@@ -73,7 +72,7 @@ var preset := "custom": set = _set_preset
 @export var terrain_rect := Rect2(-128, -128, 256, 256): set = _set_terrain_rect
 @export var height_scale := 1.0: set = _set_height_scale
 ## Does not draw the tiles hidden behind hills and ridges of the heightmap. Gains nothing on flat ground.
-@export var horizon_culling := true: set = _set_horizon_culling
+@export var horizon_culling := false: set = _set_horizon_culling
 ## Experimental, off: also collapses single blades behind hills in the shader. It saves no vertex work, and measured slower (see docs/HORIZON.md).
 @export var blade_horizon_culling := false
 
@@ -93,14 +92,16 @@ var _ground_size := Vector2i.ZERO
 var _tile_tops := {} # world tile (Vector2i) -> highest a blade can reach there
 var _tops_pending := true
 var _cull_dirty := true
+var tile_culler: Callable = Callable()
+var use_species_mix := false
+var data_tex: Texture2D = null
+var altitude_fade := 1.0
+var sun_dir := Vector3(0.45, 0.72, 0.52)
+var sun_color := Color(1.0, 0.96, 0.88)
+var ambient_color := Color(0.32, 0.40, 0.46)
 var _cull_trusted := false
 var _culled := 0
 var _horizon_texture: ImageTexture
-# Tối ưu (Windward Horizon): tránh cấp phát và gửi shader param mỗi frame khi không cần.
-var _use_horizon := -1
-var _body_data := PackedVector4Array()
-var _body_n := -1
-var _lod_at := Vector3.INF # vị trí camera lần chọn LOD gần nhất
 
 func _set_radius(v: Variant) -> void: radius = v; _dirty = true
 func _set_density(v: Variant) -> void: density = v; _dirty = true
@@ -228,8 +229,6 @@ func _process(delta: float) -> void:
 	if c != _center:
 		_center = c
 		_place(c)
-	if p.distance_squared_to(_lod_at) > 2.25:
-		_assign_lods(p)
 	_update_horizon(p)
 	_material.set_shader_parameter(&"focus", p)
 	_push_bodies(p)
@@ -269,7 +268,7 @@ func _camera() -> Camera3D:
 	return get_viewport().get_camera_3d()
 
 func _keep(d: float) -> float:
-	return 1.0 if d <= full_density_distance else pow(full_density_distance / d, 1.3)
+	return 1.0 if d <= full_density_distance else pow(full_density_distance / d, 0.75)
 
 func _rebuild() -> void:
 	_dirty = false
@@ -299,7 +298,7 @@ func _rebuild() -> void:
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.use_custom_data = true
-		mm.mesh = _blade_mesh(PROFILES[mini(LOD_PROFILE[l] + lod_bias, PROFILES.size() - 1)])
+		mm.mesh = _blade_mesh(PROFILES[mini(l + lod_bias, PROFILES.size() - 1)])
 		mm.instance_count = maxi(1, int(full * LOD_FRACTIONS[l]))
 		for i in mm.instance_count:
 			mm.set_instance_transform(i, Transform3D(Basis(), Vector3(points[i].x, 0, points[i].y)))
@@ -334,7 +333,10 @@ func _push_look() -> void:
 			[&"height_scale", height_scale], [&"base_height", global_position.y],
 			[&"density_mask", mask], [&"use_mask", mask != null],
 			[&"mask_rect", Vector4(mask_rect.position.x, mask_rect.position.y, mask_rect.size.x, mask_rect.size.y)],
-			[&"trail_map", _trails.texture], [&"trail_any", _trails.texture], [&"use_trails", trails], [&"trail_size", trail_size]]:
+			[&"trail_map", _trails.texture], [&"trail_any", _trails.texture], [&"use_trails", trails], [&"trail_size", trail_size], [&"use_species_mix", use_species_mix],
+			[&"data_tex", data_tex], [&"use_data_tex", data_tex != null],
+			[&"altitude_fade", altitude_fade],
+			[&"sun_dir", sun_dir], [&"sun_color", sun_color], [&"ambient_color", ambient_color]]:
 		_material.set_shader_parameter(kv[0], kv[1])
 	if _center.x != 1 << 30:
 		_place(_center) # the tiles' bounds follow the blade height
@@ -348,42 +350,31 @@ func _place(center: Vector2i) -> void:
 	for i in _tiles.size():
 		var t := _tiles[i]
 		var c := center + _cells[i]
+		var t_low := low
+		var t_high := high
+		if tile_culler.is_valid():
+			var info: Vector3 = tile_culler.call(c.x, c.y)
+			if info.x < 0.5:
+				t.visible = false
+				continue
+			t_low = info.y - 1.5
+			t_high = info.z + blade_height * 1.6 + 1.5
+		t.visible = true
 		t.global_position = Vector3(c.x * tile_size, 0, c.y * tile_size)
-		if t.multimesh == null:
-			t.multimesh = _meshes[_meshes.size() - 1]
-		t.custom_aabb = AABB(Vector3(-2, low, -2), Vector3(tile_size + 4, high - low, tile_size + 4))
-	_tops_pending = true
-	_cull_dirty = true
-	_lod_at = Vector3.INF
-
-# Chọn số lá cho từng ô theo khoảng cách THẬT tới camera (kể cả độ cao), để GPU không phải chạy shader cho lá chắc chắn bị ẩn.
-func _assign_lods(p: Vector3) -> void:
-	_lod_at = p
-	var ground := _ground(p.x, p.z) if _load_ground() else _base_y()
-	var dy := maxf(p.y - ground - blade_height * 1.5, 0.0)
-	for i in _tiles.size():
-		var c := _center + _cells[i]
-		var dx := maxf(maxf(c.x * tile_size - p.x, p.x - (c.x + 1) * tile_size), 0.0)
-		var dz := maxf(maxf(c.y * tile_size - p.z, p.z - (c.y + 1) * tile_size), 0.0)
-		var gap := maxf(Vector3(dx, dy, dz).length() - 2.5, 0.0)
+		# closest the camera can get to this tile while it stays in the centre tile
+		var gap := Vector2(maxi(absi(_cells[i].x) - 1, 0), maxi(absi(_cells[i].y) - 1, 0)).length() * tile_size
 		var need := _keep(gap)
 		var lod := 0
 		while lod + 1 < LOD_FRACTIONS.size() and LOD_FRACTIONS[lod + 1] >= need:
 			lod += 1
-		if _tiles[i].multimesh != _meshes[lod]:
-			_tiles[i].multimesh = _meshes[lod]
-		_tiles[i].layers = 1 if gap < radius else 0
-
-func _set_use_horizon(on: bool) -> void:
-	var v := 1 if on else 0
-	if v != _use_horizon:
-		_use_horizon = v
-		_material.set_shader_parameter(&"use_horizon", on)
-
+		t.multimesh = _meshes[lod]
+		t.custom_aabb = AABB(Vector3(-2, t_low, -2), Vector3(tile_size + 4, maxf(t_high - t_low, 4.0), tile_size + 4))
+	_tops_pending = true
+	_cull_dirty = true
 
 func _update_horizon(p: Vector3) -> void:
 	if not horizon_culling or not _load_ground():
-		_set_use_horizon(false)
+		_material.set_shader_parameter(&"use_horizon", false)
 		if _culled > 0 or _cull_dirty:
 			_show_all()
 		return
@@ -413,7 +404,7 @@ func _update_horizon(p: Vector3) -> void:
 			budget -= 1
 			_cull_dirty = true
 	var trusted := _horizon.trusts(p)
-	_set_use_horizon(trusted and blade_horizon_culling)
+	_material.set_shader_parameter(&"use_horizon", trusted and blade_horizon_culling)
 	if trusted != _cull_trusted:
 		_cull_trusted = trusted
 		_cull_dirty = true
@@ -494,27 +485,38 @@ func _compute_top(c: Vector2i) -> float:
 
 # a strip ending in a point; the shader builds the shape from UV (side, height)
 func _blade_mesh(rings: PackedFloat32Array) -> ArrayMesh:
+	# Cụm 3 lá xoay lệch 120° trong 1 mesh duy nhất: giảm 3× instance mà nhìn từ trên máy bay vẫn kín & dày!
 	var verts := PackedVector3Array()
 	var uvs := PackedVector2Array()
+	var uv2s := PackedVector2Array()
 	var normals := PackedVector3Array()
 	var index := PackedInt32Array()
 	var segments := rings.size()
-	for t in rings:
-		for side in 2:
-			uvs.append(Vector2(side, t))
-	uvs.append(Vector2(0.5, 1.0))
-	for uv in uvs:
-		verts.append(Vector3(uv.x - 0.5, uv.y, 0))
-		normals.append(Vector3.BACK)
-	for s in segments - 1:
-		var a := s * 2
-		index.append_array([a, a + 2, a + 1, a + 1, a + 2, a + 3])
-	var last := (segments - 1) * 2
-	index.append_array([last, last + 2, last + 1])
+	var blade_count := 3
+	var v_per_blade := segments * 2 + 1
+	for b in blade_count:
+		var base_v := b * v_per_blade
+		var b_tag := float(b) / float(blade_count)
+		for t in rings:
+			for side in 2:
+				uvs.append(Vector2(side, t))
+				uv2s.append(Vector2(b_tag, 0.0))
+				verts.append(Vector3(float(side) - 0.5, t, 0.0))
+				normals.append(Vector3.UP)
+		uvs.append(Vector2(0.5, 1.0))
+		uv2s.append(Vector2(b_tag, 0.0))
+		verts.append(Vector3(0.0, 1.0, 0.0))
+		normals.append(Vector3.UP)
+		for s in segments - 1:
+			var a := base_v + s * 2
+			index.append_array([a, a + 2, a + 1, a + 1, a + 2, a + 3])
+		var last := base_v + (segments - 1) * 2
+		index.append_array([last, last + 2, last + 1])
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = verts
 	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_TEX_UV2] = uv2s
 	arrays[Mesh.ARRAY_NORMAL] = normals
 	arrays[Mesh.ARRAY_INDEX] = index
 	var mesh := ArrayMesh.new()
@@ -523,22 +525,27 @@ func _blade_mesh(rings: PackedFloat32Array) -> ArrayMesh:
 
 func _push_bodies(focus: Vector3) -> void:
 	var bodies := get_tree().get_nodes_in_group(&"open_grass_body")
-	if bodies.is_empty():
-		if _body_n != 0:
-			_body_n = 0
-			_material.set_shader_parameter(&"body_count", 0)
-		return
 	if bodies.size() > MAX_BODIES:
 		bodies.sort_custom(func(a: Node3D, b: Node3D) -> bool:
 			return a.global_position.distance_squared_to(focus) < b.global_position.distance_squared_to(focus))
-	if _body_data.size() != MAX_BODIES:
-		_body_data.resize(MAX_BODIES)
+	var data := PackedVector4Array()
+	data.resize(MAX_BODIES)
 	var n := mini(bodies.size(), MAX_BODIES)
 	for i in n:
 		var b := bodies[i] as OpenGrassBody3D
 		var p := b.global_position
-		_body_data[i] = Vector4(p.x, p.y, p.z, b.radius)
-	_material.set_shader_parameter(&"bodies", _body_data)
-	if n != _body_n:
-		_body_n = n
-		_material.set_shader_parameter(&"body_count", n)
+		data[i] = Vector4(p.x, p.y, p.z, b.radius)
+	_material.set_shader_parameter(&"bodies", data)
+	_material.set_shader_parameter(&"body_count", n)
+
+
+func set_runtime_lighting(p_alt_fade: float, p_sun_dir: Vector3, p_sun_col: Color, p_amb_col: Color) -> void:
+	altitude_fade = p_alt_fade
+	sun_dir = p_sun_dir
+	sun_color = p_sun_col
+	ambient_color = p_amb_col
+	if _material != null:
+		_material.set_shader_parameter(&"altitude_fade", altitude_fade)
+		_material.set_shader_parameter(&"sun_dir", sun_dir)
+		_material.set_shader_parameter(&"sun_color", sun_color)
+		_material.set_shader_parameter(&"ambient_color", ambient_color)

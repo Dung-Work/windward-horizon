@@ -52,6 +52,10 @@ glow_enabled = true
 glow_intensity = 0.7
 glow_bloom = 0.04
 glow_hdr_threshold = 1.1
+glow_levels/4 = 0.0
+glow_levels/5 = 0.0
+glow_levels/6 = 0.0
+glow_levels/7 = 0.0
 fog_enabled = true
 fog_light_color = Color(0.66, 0.79, 0.92, 1)
 fog_sun_scatter = 0.25
@@ -65,22 +69,6 @@ adjustment_saturation = 1.12
 [sub_resource type="PhysicsMaterial" id="PhysMat_runway"]
 friction = 0.015
 rough = true
-
-[sub_resource type="StandardMaterial3D" id="Mat_asphalt"]
-albedo_color = Color(0.16, 0.17, 0.19, 1)
-roughness = 0.85
-
-[sub_resource type="BoxMesh" id="Box_runway"]
-size = Vector3(36, 0.12, 740)
-
-[sub_resource type="StandardMaterial3D" id="Mat_stripe"]
-albedo_color = Color(0.95, 0.95, 0.92, 1)
-
-[sub_resource type="BoxMesh" id="Box_stripe"]
-size = Vector3(1.2, 0.04, 40)
-
-[sub_resource type="BoxMesh" id="Box_threshold"]
-size = Vector3(28, 0.04, 6)
 
 [sub_resource type="PhysicsMaterial" id="PhysMat_plane"]
 friction = 0.015
@@ -107,11 +95,14 @@ light_color = Color(1, 0.93, 0.8, 1)
 light_energy = 1.35
 light_angular_distance = 0.4
 shadow_enabled = true
-shadow_blur = 1.2
+shadow_blur = 1.0
+shadow_normal_bias = 1.5
 directional_shadow_mode = 1
-directional_shadow_split_1 = 0.12
+directional_shadow_split_1 = 0.14
 directional_shadow_split_2 = 0.3
-directional_shadow_max_distance = 420.0
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 240.0
+directional_shadow_fade_start = 0.9
 
 [node name="Ocean" type="Node3D" parent="." unique_id=578001685]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
@@ -121,66 +112,16 @@ script = ExtResource("1_ocean")
 physics_material_override = SubResource("PhysMat_runway")
 script = ExtResource("7_island")
 
-[node name="Runway" type="MeshInstance3D" parent="Island" unique_id=1581588462]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.02, -80)
-material_override = SubResource("Mat_asphalt")
-mesh = SubResource("Box_runway")
-
-[node name="CenterStripe1" type="MeshInstance3D" parent="Island" unique_id=839297240]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.09, 220)
-material_override = SubResource("Mat_stripe")
-mesh = SubResource("Box_stripe")
-
-[node name="CenterStripe2" type="MeshInstance3D" parent="Island" unique_id=68836404]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.09, 120)
-material_override = SubResource("Mat_stripe")
-mesh = SubResource("Box_stripe")
-
-[node name="CenterStripe3" type="MeshInstance3D" parent="Island" unique_id=221305974]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.09, 20)
-material_override = SubResource("Mat_stripe")
-mesh = SubResource("Box_stripe")
-
-[node name="CenterStripe4" type="MeshInstance3D" parent="Island" unique_id=1716234187]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.09, -80)
-material_override = SubResource("Mat_stripe")
-mesh = SubResource("Box_stripe")
-
-[node name="CenterStripe5" type="MeshInstance3D" parent="Island" unique_id=1897425974]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.09, -180)
-material_override = SubResource("Mat_stripe")
-mesh = SubResource("Box_stripe")
-
-[node name="CenterStripe6" type="MeshInstance3D" parent="Island" unique_id=1491754775]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.09, -280)
-material_override = SubResource("Mat_stripe")
-mesh = SubResource("Box_stripe")
-
-[node name="CenterStripe7" type="MeshInstance3D" parent="Island" unique_id=59681872]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.09, -380)
-material_override = SubResource("Mat_stripe")
-mesh = SubResource("Box_stripe")
-
-[node name="ThresholdStart" type="MeshInstance3D" parent="Island" unique_id=324847005]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.09, 280)
-material_override = SubResource("Mat_stripe")
-mesh = SubResource("Box_threshold")
-
-[node name="ThresholdEnd" type="MeshInstance3D" parent="Island" unique_id=796406847]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.09, -440)
-material_override = SubResource("Mat_stripe")
-mesh = SubResource("Box_threshold")
-
 [node name="ChaseCamera" type="Camera3D" parent="." unique_id=419379247]
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 252)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 270.75, 32.7, 87.75)
 current = true
 fov = 72.0
 near = 0.4
 far = 30000.0
 
 [node name="PlayerPlane" type="RigidBody3D" parent="." unique_id=142109390]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.4, 240)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 256.75, 28.9, 87.75)
 mass = 350.0
 physics_material_override = SubResource("PhysMat_plane")
 contact_monitor = true

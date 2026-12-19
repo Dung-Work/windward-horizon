@@ -302,6 +302,10 @@ func _classify_bottleneck(dt_avg_ms: float, proc_ms: float, phys_ms: float, rcpu
 	if dt_avg_ms <= target_ms * 1.08 and busiest < target_ms * 0.72:
 		return "CAP/VSYNC"
 
+	# Khi GPU quá tải, main thread có thể bị chờ (proc bị đội lên gần bằng dt). Vì vậy nhận diện GPU
+	# bằng chính thời gian GPU đo được so với frame time và render CPU, không so trực tiếp với proc.
+	if rgpu_ms > 0.05 and rgpu_ms >= dt_avg_ms * 0.45 and rgpu_ms >= rcpu_ms * 2.0 and rgpu_ms >= phys_ms * 1.5:
+		return "GPU"
 	if rgpu_ms > 0.05 and rgpu_ms >= rcpu_ms * 1.15 and rgpu_ms >= proc_ms * 1.15 and rgpu_ms >= phys_ms * 1.15:
 		return "GPU"
 	if rcpu_ms >= proc_ms * 1.15 and rcpu_ms >= phys_ms * 1.15 and rcpu_ms >= total_known * 0.35:

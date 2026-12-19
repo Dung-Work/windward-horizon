@@ -24,17 +24,17 @@ var s: Dictionary = {
 	"mouse_sens": 1.0, "invert_mouse_y": false, "invert_pitch": false, "assist": true,
 	"cam_dist": 13.0, "fov": 72.0,
 	"show_hud": true, "hud_minimal": true, "show_minimap": true, "units": 0,
-	# Mặc định Trung bình: không SSAO, không MSAA, FSR 0.85, nước OCEAN_LITE, bóng 2 splits.
+	# Mặc định Trung bình: không SSAO, không MSAA, FSR 2.2 0.78, nước 1 lưới tròn, bóng 2 splits 240 m.
 	"preset": 1, "shadows": 1, "ssao": false, "glow": true, "fog": true, "waves": 0.7,
-	"scale3d": 0.85, "upscale": 1, "msaa": 0, "ocean_q": 0, "grass": 2, "clouds": 1, "outline": false, "vsync_mode": 2, "fullscreen": false,
+	"scale3d": 0.78, "upscale": 2, "msaa": 0, "ocean_q": 1, "grass": 2, "clouds": 1, "outline": false, "vsync_mode": 2, "fullscreen": false,
 	"vol_master": 0.85, "vol_engine": 0.9, "vol_wind": 0.8, "vol_amb": 0.8,
 }
 
-# [Thấp, Trung bình, Cao, Cực cao]. Không preset nào bật MSAA; khử răng cưa bằng FXAA + FSR.
+# [Thấp, Trung bình, Cao, Cực cao]. Không preset nào bật MSAA: FSR 2.2 (temporal) đã khử răng cưa và tiết kiệm ~40% pixel GPU.
 const PRESETS := [
-	{"shadows": 0, "ssao": false, "glow": false, "fog": true, "waves": 0.6, "scale3d": 0.7, "upscale": 1, "msaa": 0, "ocean_q": 0, "grass": 1, "clouds": 0, "outline": false},
-	{"shadows": 1, "ssao": false, "glow": true, "fog": true, "waves": 0.7, "scale3d": 0.85, "upscale": 1, "msaa": 0, "ocean_q": 0, "grass": 2, "clouds": 1, "outline": false},
-	{"shadows": 1, "ssao": true, "glow": true, "fog": true, "waves": 0.75, "scale3d": 1.0, "upscale": 0, "msaa": 0, "ocean_q": 2, "grass": 3, "clouds": 2, "outline": true},
+	{"shadows": 0, "ssao": false, "glow": false, "fog": true, "waves": 0.6, "scale3d": 0.65, "upscale": 2, "msaa": 0, "ocean_q": 0, "grass": 1, "clouds": 0, "outline": false},
+	{"shadows": 1, "ssao": false, "glow": true, "fog": true, "waves": 0.7, "scale3d": 0.78, "upscale": 2, "msaa": 0, "ocean_q": 1, "grass": 2, "clouds": 1, "outline": false},
+	{"shadows": 1, "ssao": true, "glow": true, "fog": true, "waves": 0.75, "scale3d": 0.87, "upscale": 2, "msaa": 0, "ocean_q": 2, "grass": 3, "clouds": 2, "outline": true},
 	{"shadows": 2, "ssao": true, "glow": true, "fog": true, "waves": 0.85, "scale3d": 1.0, "upscale": 0, "msaa": 0, "ocean_q": 3, "grass": 4, "clouds": 3, "outline": true},
 ]
 
@@ -248,18 +248,24 @@ func _apply() -> void:
 			1:
 				_sun.shadow_enabled = true
 				_sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
-				_sun.directional_shadow_max_distance = 380.0
+				_sun.directional_shadow_max_distance = 240.0
 			_:
 				_sun.shadow_enabled = true
 				_sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
-				_sun.directional_shadow_max_distance = 450.0
+				_sun.directional_shadow_max_distance = 320.0
 	if _env != null:
 		_env.ssao_enabled = bool(s["ssao"])
 		_env.glow_enabled = bool(s["glow"])
 		_env.fog_enabled = bool(s["fog"])
 	var vp := get_viewport()
 	vp.scaling_3d_scale = float(s["scale3d"])
-	vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if (int(s["upscale"]) == 1 and float(s["scale3d"]) < 0.999) else Viewport.SCALING_3D_MODE_BILINEAR
+	var use_scale: bool = float(s["scale3d"]) < 0.999
+	if not use_scale or int(s["upscale"]) == 0:
+		vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
+	elif int(s["upscale"]) == 1:
+		vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR
+	else:
+		vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2
 	var msaa_modes := [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X, Viewport.MSAA_8X]
 	vp.msaa_3d = msaa_modes[int(s["msaa"])]
 	_apply_vsync(int(s["vsync_mode"]))
@@ -818,18 +824,18 @@ func _build_graphics() -> void:
 				_save())
 	_row_slider("Độ phân giải 3D", "scale3d", 0.5, 1.0, 0.05,
 		"Tỷ lệ render thế giới 3D. Giảm xuống 0.75–0.85 để tăng FPS đáng kể mà vẫn giữ giao diện 2D sắc nét.", "%.2f", true)
-	_row_stepper("Upscaler (khi < 1.0)", "upscale", ["Bilinear", "AMD FSR 1.0"],
-		"Thuật toán phóng đại hình ảnh khi Độ phân giải 3D nhỏ hơn 1.0. AMD FSR 1.0 cho độ nét cao hơn.", true)
+	_row_stepper("Upscaler (khi < 1.0)", "upscale", ["Bilinear", "AMD FSR 1.0", "AMD FSR 2.2"],
+		"Thuật toán phóng đại khi Độ phân giải 3D nhỏ hơn 1.0. AMD FSR 2.2 (temporal) nét gần như native ở 0.78 và khử răng cưa luôn — rẻ nhất cho GPU yếu.", true)
 	_row_stepper("Khử răng cưa (MSAA)", "msaa", ["Tắt", "2x", "4x", "8x"],
 		"Làm mịn các cạnh răng cưa trên cánh máy bay và đường băng. Mức 2x–4x cân bằng tốt giữa đẹp và FPS.", true)
 	_row_stepper("Bóng đổ", "shadows", ["Tắt", "Thấp", "Cao"],
-		"Bóng đổ dùng PSSM 2 tầng, tầm xa 380–450 m (thay vì 1600 m) để giảm tải GPU trên GTX 750 Ti.", true)
+		"Bóng đổ PSSM 2 tầng, tầm xa 240–320 m, chỉ cây gần đổ bóng — giảm mạnh tải GPU trên GTX 750 Ti.", true)
 	_row_stepper("Chất lượng nước", "ocean_q", ["Thấp", "Trung bình", "Cao", "Cực cao"],
 		"Độ chi tiết phản chiếu, bọt sóng và đổ bóng trên mặt đại dương.", true)
 	_row_stepper("Cỏ OpenGrass", "grass", ["Tắt", "Thấp", "Vừa", "Cao", "Cực cao"],
 		"Cỏ cao thảo nguyên (2.1 m) và hoa dại trên đảo chính. Mức Vừa cân bằng cho GTX 750 Ti; mức Cao/Cực cao dày hơn nhưng nặng GPU hơn.", true)
-	_row_stepper("Mây trời (Sky3D)", "clouds", ["Phẳng (nhẹ)", "4 bước", "6 bước", "8 bước"],
-		"Mây cumulus thể tích kiểu Sky3D (2 lát noise 2D). 4 bước là mức Vừa cho GTX 750 Ti; 6–8 bước đẹp hơn nhưng nặng GPU. Radiance tự đổi 32/64/128.", true)
+	_row_stepper("Mây trời (Sky3D)", "clouds", ["Phẳng (nhẹ)", "3 bước", "5 bước", "8 bước"],
+		"Mây cumulus kiểu Sky3D (2 lát noise 2D). 3 bước là mức Vừa; 5–8 bước đẹp hơn nhưng nặng GPU. Radiance 32/32/64/128 và chỉ vẽ lại 2 giây/lần.", true)
 	_row_slider("Độ cao sóng biển", "waves", 0.2, 1.4, 0.05,
 		"Điều chỉnh biên độ nhấp nhô của sóng biển xung quanh đảo.", "%.2f", true)
 	_row_toggle("Viền toon cho máy bay", "outline",

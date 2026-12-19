@@ -1,0 +1,29 @@
+=================================================================
+WINDWARD HORIZON - PERFORMANCE LOG MONITOR
+=================================================================
+Start time   : 2026-12-19 00:21:01
+Log file     : D:/Games/windward-horizon/logs/perf_2026-12-19_00-21-01.log
+Project      : Windward Horizon
+Mode         : Editor / Debug
+Godot        : 4.8-stable (official)
+OS           : Windows 10.0.19045
+CPU          : Intel(R) Xeon(R) CPU E5-2680 v2 @ 2.80GHz (20 threads)
+RAM          : 31.9 GB total (36.7 GB available)
+GPU          : NVIDIA GeForce GTX 750 Ti (NVIDIA)
+Renderer     : forward_plus / d3d12
+Window       : 1052x592 (viewport 1600x900) | Refresh: 60.0 Hz
+V-Sync       : Enabled (FIFO) | Engine.max_fps: 0
+Physics      : Jolt Physics | ticks/s: 60
+Sample every : 1.0 s | Spike alert >= 50.0 ms | Warmup: 2.5 s
+=================================================================
+COLUMNS:
+  [TIME] fps | dt_avg/max ms | proc ms | phys ms | rCPU ms | rGPU ms | audio ms | dc/obj/trisK | vram/tex/ram MB | nodes/orph | physObj/pairs | BOTTLENECK
+-----------------------------------------------------------------
+! [   0.0s] SPIKE/WARMUP frame=145.5ms (6.9 FPS) | proc=0.00 phys=0.00 rCPU=0.00 rGPU=0.00 dc=0
+[   0.9s] fps= 29 | dt=18.2/145.5ms | proc=16.73 | phys=0.04 | rCPU=0.10 | rGPU=0.01 | aud=0.000 | dc=0 obj=0 tri=0k | vram=76 tex=5 ram=124MB | node=60 orph=0 | pObj=0 pPair=0 | CPU_SCRIPT
+[   1.9s] fps= 60 | dt=16.7/16.8ms | proc=16.74 | phys=0.04 | rCPU=0.11 | rGPU=0.01 | aud=0.000 | dc=0 obj=0 tri=0k | vram=76 tex=5 ram=124MB | node=60 orph=0 | pObj=0 pPair=0 | CPU_SCRIPT
+[   2.9s] fps= 60 | dt=16.7/31.2ms | proc=16.62 | phys=0.43 | rCPU=0.10 | rGPU=0.01 | aud=0.000 | dc=0 obj=0 tri=0k | vram=76 tex=5 ram=124MB | node=60 orph=0 | pObj=0 pPair=0 | CPU_SCRIPT
+[   3.9s] fps= 60 | dt=16.7/17.5ms | proc=16.83 | phys=0.06 | rCPU=0.05 | rGPU=0.01 | aud=0.000 | dc=0 obj=0 tri=0k | vram=76 tex=5 ram=124MB | node=60 orph=0 | pObj=0 pPair=0 | CPU_SCRIPT
+[   4.9s] fps= 60 | dt=16.7/16.7ms | proc=17.04 | phys=0.05 | rCPU=0.07 | rGPU=0.01 | aud=0.000 | dc=0 obj=0 tri=0k | vram=76 tex=5 ram=124MB | node=60 orph=0 | pObj=0 pPair=0 | CPU_SCRIPT
+[   5.9s] fps= 60 | dt=16.7/16.7ms | proc=16.80 | phys=0.09 | rCPU=0.10 | rGPU=0.01 | aud=0.000 | dc=0 obj=0 tri=0k | vram=76 tex=5 ram=124MB | node=60 orph=0 | pObj=0 pPair=0 | CPU_SCRIPT
+[   6.9s] fps= 60 | dt=16.7/16.7ms | proc=17.09 | phys=0.14 | rCPU=0.10 | rGPU=0.01 | aud=0.000 | dc=0 obj=0 tri=0k | vram=76 tex=5 ram=124MB | node=60 orph=0 | pObj=0 pPair=0 | CPU_SCRIPT

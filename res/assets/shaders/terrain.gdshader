@@ -1,6 +1,7 @@
 shader_type spatial;
 
-// Địa hình đảo: màu theo độ cao + độ dốc + nhiễu chi tiết (cát, cỏ, đá, đáy biển)
+// Địa hình đảo: màu theo độ cao + độ dốc + nhiễu chi tiết (cát, cỏ, đá, đáy biển).
+// Tối ưu: đường xa (v_dist > 900 m) chỉ đọc 2 texture; các lớp nhiễu/triplanar chi tiết tự tắt theo khoảng cách.
 uniform sampler2D noise_a : repeat_enable, filter_linear_mipmap;
 uniform sampler2D noise_b : repeat_enable, filter_linear_mipmap;
 
@@ -29,12 +30,21 @@ void fragment() {
 	float h = v_wpos.y;
 	float n1 = texture(noise_a, p * 0.0035).r;
 	float n2 = texture(noise_b, p * 0.022).r;
-	float n3 = texture(noise_b, p * 0.35).r;
 	// Shader LOD: chi tiết tần số cao tắt dần khi xa camera.
-	float near_lod = 1.0 - smoothstep(450.0, 1300.0, v_dist);
-	float fine_lod = 1.0 - smoothstep(180.0, 650.0, v_dist);
-	float n4 = mix(0.5, texture(noise_a, p * 1.7).r, fine_lod);
+	float near_lod = 1.0 - smoothstep(360.0, 900.0, v_dist);
+	float fine_lod = 1.0 - smoothstep(140.0, 420.0, v_dist);
 	float slope = 1.0 - clamp(v_wnormal.y, 0.0, 1.0);
+
+	// Lớp trung bình (tần số 0.35) chỉ đọc khi còn gần.
+	float n3 = 0.5;
+	if (near_lod > 0.001) {
+		n3 = texture(noise_b, p * 0.35).r;
+	}
+	// Lớp siêu chi tiết chỉ đọc khi thật gần.
+	float n4 = 0.5;
+	if (fine_lod > 0.01) {
+		n4 = texture(noise_a, p * 1.7).r;
+	}
 
 	// Cỏ: 2 tông xanh + mảng cỏ khô + đốm chi tiết
 	vec3 grass = mix(grass_a, grass_b, smoothstep(0.30, 0.70, n2));
@@ -47,13 +57,16 @@ void fragment() {
 	vec3 sand = mix(sand_color, wet_sand_color, 1.0 - smoothstep(-0.8, 0.9, h));
 	sand *= 0.90 + 0.20 * n4;
 
-	// Chiếu triplanar để vách đá dựng đứng không bị kéo giãn + vân địa tầng
-	vec3 tw = pow(abs(v_wnormal), vec3(4.0));
-	tw /= (tw.x + tw.y + tw.z + 0.0001);
-	float tri = texture(noise_b, v_wpos.zy * 0.05).r * tw.x + texture(noise_b, v_wpos.xz * 0.05).r * tw.y + texture(noise_b, v_wpos.xy * 0.05).r * tw.z;
+	// Chiếu triplanar chỉ gần camera (vách đá dựng đứng không bị kéo giãn + vân địa tầng)
+	float tri = 0.5;
 	float tri_fine = 0.5;
-	if (fine_lod > 0.01) {
-		tri_fine = texture(noise_a, v_wpos.zy * 0.9).r * tw.x + texture(noise_a, v_wpos.xz * 0.9).r * tw.y + texture(noise_a, v_wpos.xy * 0.9).r * tw.z;
+	if (near_lod > 0.001) {
+		vec3 tw = pow(abs(v_wnormal), vec3(4.0));
+		tw /= (tw.x + tw.y + tw.z + 0.0001);
+		tri = texture(noise_b, v_wpos.zy * 0.05).r * tw.x + texture(noise_b, v_wpos.xz * 0.05).r * tw.y + texture(noise_b, v_wpos.xy * 0.05).r * tw.z;
+		if (fine_lod > 0.01) {
+			tri_fine = texture(noise_a, v_wpos.zy * 0.9).r * tw.x + texture(noise_a, v_wpos.xz * 0.9).r * tw.y + texture(noise_a, v_wpos.xy * 0.9).r * tw.z;
+		}
 	}
 	float strata = 0.5 + 0.5 * sin(h * 0.55 + tri * 5.0);
 

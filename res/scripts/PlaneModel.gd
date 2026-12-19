@@ -88,7 +88,9 @@ func _build_body() -> void:
 		g["uv"] = guv
 		g["idx"] = gi
 
-	var mesh := ArrayMesh.new()
+	# Mesh LOD của Godot: gom surface vào ImporterMesh rồi để engine tự sinh LOD theo ngưỡng pixel của project.
+	var imp := ImporterMesh.new()
+	var si := 0
 	for key in order:
 		var g: Dictionary = groups[key]
 		var arrays: Array = []
@@ -97,8 +99,10 @@ func _build_body() -> void:
 		arrays[Mesh.ARRAY_NORMAL] = g["n"]
 		arrays[Mesh.ARRAY_TEX_UV] = g["uv"]
 		arrays[Mesh.ARRAY_INDEX] = g["idx"]
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-		mesh.surface_set_material(mesh.get_surface_count() - 1, _make_material(g["mat"]))
+		imp.add_surface(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, _make_material(g["mat"]), "surf_%d" % si)
+		si += 1
+	imp.generate_lods(60.0, 25.0, [])
+	var mesh: ArrayMesh = imp.get_mesh()
 
 	_body = MeshInstance3D.new()
 	_body.name = "Body"

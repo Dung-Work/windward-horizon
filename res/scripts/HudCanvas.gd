@@ -9,7 +9,8 @@ const COL_AMBER := Color(0.96, 0.65, 0.14, 1.0)
 const COL_THROTTLE := Color(0.88, 0.28, 0.22, 0.95)
 const COL_BG := Color(0.04, 0.05, 0.07, 0.78)
 const COL_PANEL := Color(0.04, 0.05, 0.07, 0.84)
-const MAP_RECT := Rect2(-1500.0, -1100.0, 3000.0, 3000.0)
+var _map_rect := Rect2(-300.0, -250.0, 600.0, 500.0)
+var _runway_seg := PackedVector2Array([Vector2(-180.0, 54.0), Vector2(180.0, 54.0)])
 const MAP_RES := 250
 
 var plane: RigidBody3D
@@ -191,28 +192,29 @@ func _draw_toast_top_left() -> void:
 func _draw_minimap_rockstar(rect: Rect2, heading: float) -> void:
 	# Viền đen sắc nét kiểu GTA V
 	draw_rect(rect.grow(3.0), Color(0.03, 0.04, 0.06, 0.92))
-	var range_m: float = 1100.0
+	var range_m: float = 420.0
 	var p: Vector3 = plane.global_position
 	var win := Rect2(p.x - range_m, p.z - range_m * (rect.size.y / rect.size.x), range_m * 2.0, range_m * 2.0 * (rect.size.y / rect.size.x))
 	draw_rect(rect, Color(0.04, 0.11, 0.22))
 	if _map_tex != null:
-		var vis: Rect2 = win.intersection(MAP_RECT)
+		var vis: Rect2 = win.intersection(_map_rect)
 		if vis.size.x > 1.0 and vis.size.y > 1.0:
 			var kx: float = rect.size.x / win.size.x
 			var ky: float = rect.size.y / win.size.y
 			var dst := Rect2(rect.position + Vector2((vis.position.x - win.position.x) * kx, (vis.position.y - win.position.y) * ky), Vector2(vis.size.x * kx, vis.size.y * ky))
-			var sx: float = float(MAP_RES) / MAP_RECT.size.x
-			var sy: float = float(MAP_RES) / MAP_RECT.size.y
-			var src := Rect2((vis.position - MAP_RECT.position) * Vector2(sx, sy), vis.size * Vector2(sx, sy))
+			var sx: float = float(MAP_RES) / _map_rect.size.x
+			var sy: float = float(MAP_RES) / _map_rect.size.y
+			var src := Rect2((vis.position - _map_rect.position) * Vector2(sx, sy), vis.size * Vector2(sx, sy))
 			draw_texture_rect_region(_map_tex, dst, src)
 	# Đường băng
-	var kx2: float = rect.size.x / win.size.x
-	var ky2: float = rect.size.y / win.size.y
-	var rw0: Vector2 = rect.position + Vector2((0.0 - win.position.x) * kx2, (-470.0 - win.position.y) * ky2)
-	var rw1: Vector2 = rect.position + Vector2((0.0 - win.position.x) * kx2, (310.0 - win.position.y) * ky2)
-	if rect.has_point(rw0) and rect.has_point(rw1):
-		draw_line(rw0, rw1, Color(0.10, 0.10, 0.12), 4.0)
-		draw_line(rw0, rw1, Color(0.95, 0.95, 0.95), 1.5)
+	if _runway_seg.size() >= 2:
+		var kx2: float = rect.size.x / win.size.x
+		var ky2: float = rect.size.y / win.size.y
+		var rw0: Vector2 = rect.position + Vector2((_runway_seg[0].x - win.position.x) * kx2, (_runway_seg[0].y - win.position.y) * ky2)
+		var rw1: Vector2 = rect.position + Vector2((_runway_seg[1].x - win.position.x) * kx2, (_runway_seg[1].y - win.position.y) * ky2)
+		if rect.has_point(rw0) and rect.has_point(rw1):
+			draw_line(rw0, rw1, Color(0.10, 0.10, 0.12), 4.0)
+			draw_line(rw0, rw1, Color(0.95, 0.95, 0.95), 1.5)
 	draw_rect(rect, Color(1, 1, 1, 0.22), false, 1.0)
 	# Icon máy bay
 	var cpos: Vector2 = rect.get_center()
@@ -298,7 +300,7 @@ func _draw_minimal_telemetry(sz: Vector2, speed: float, alt: float, agl: float) 
 
 	# 3. Các tag trạng thái gọn bên dưới
 	var pills: Array = [
-		["FLAPS " + ["OFF", "½", "FULL"][plane.flap_level], plane.flap_level > 0, COL_ACC],
+		["LÙI (F)" if plane.reverse_gear else "TỚI (F)", plane.reverse_gear, COL_ACC],
 		["ASSIST", plane.assist_enabled, COL_ACC],
 	]
 	if plane.is_air_braking:
@@ -438,7 +440,7 @@ func _draw_status(c: Vector2) -> void:
 	var h: float = 26.0
 	var gap: float = 8.0
 	var items: Array = [
-		["FLAPS " + ["OFF", "½", "FULL"][plane.flap_level], plane.flap_level > 0, COL_ACC],
+		["LÙI (F)" if plane.reverse_gear else "TỚI (F)", plane.reverse_gear, COL_ACC],
 		["PHANH", plane.is_air_braking, COL_WARN],
 		["ASSIST", plane.assist_enabled, COL_ACC],
 	]
@@ -498,49 +500,40 @@ func _draw_rpm(c: Vector2, r: float) -> void:
 
 # ------------------------------------------------------------------ Cảnh báo & bản đồ
 
-func _draw_warnings(sz: Vector2, vs: float) -> void:
-	var msg: String = ""
-	var col: Color = COL_WARN
-	if plane.is_spinning:
-		msg = "SPIN! THẢ PHÍM - ĐẠP LÁI NGƯỢC HƯỚNG XOAY"
-	elif plane.is_stalling:
-		msg = "STALL - CHÚC MŨI & TĂNG GA"
-	elif plane.g_force > 6.0:
-		msg = "G QUÁ CAO"
-		col = COL_ACC
-	elif plane.current_speed > 112.0:
-		msg = "QUÁ TỐC ĐỘ"
-		col = COL_ACC
-	if plane.wrecked:
-		msg = ""
-	if msg != "" and fmod(_blink, 0.7) < 0.45:
-		_txt(msg, Vector2(0.0, 128.0), 28, col, HORIZONTAL_ALIGNMENT_CENTER, sz.x)
+func _draw_warnings(_sz: Vector2, _vs: float) -> void:
+	# Đã tắt toàn bộ cảnh báo bay (G cao, chúi mũi, stall, spin, quá tốc độ) theo yêu cầu.
+	pass
 
 
 func _build_map() -> void:
+	if terrain != null and terrain.has_method("get_map_rect"):
+		_map_rect = terrain.get_map_rect()
+	if terrain != null and terrain.has_method("get_runway_segment"):
+		_runway_seg = terrain.get_runway_segment()
 	var img := Image.create(MAP_RES, MAP_RES, false, Image.FORMAT_RGBA8)
-	var step := Vector2(MAP_RECT.size.x / float(MAP_RES), MAP_RECT.size.y / float(MAP_RES))
+	var step := Vector2(_map_rect.size.x / float(MAP_RES), _map_rect.size.y / float(MAP_RES))
 	for j in MAP_RES:
 		for i in MAP_RES:
-			var x: float = MAP_RECT.position.x + (float(i) + 0.5) * step.x
-			var z: float = MAP_RECT.position.y + (float(j) + 0.5) * step.y
+			var x: float = _map_rect.position.x + (float(i) + 0.5) * step.x
+			var z: float = _map_rect.position.y + (float(j) + 0.5) * step.y
 			var h: float = terrain._height(x, z)
 			img.set_pixel(i, j, _map_color(h))
 	_map_tex = ImageTexture.create_from_image(img)
 
 
+## Màu bản đồ cho đảo mới (mực nước biển = 0 m, cát tới ~8 m, đất tới ~36 m, đá tới ~53 m).
 func _map_color(h: float) -> Color:
-	if h < -22.0:
+	if h < -14.0:
 		return Color(0.03, 0.10, 0.22)
-	if h < -1.0:
-		return Color(0.03, 0.10, 0.22).lerp(Color(0.16, 0.58, 0.68), smoothstep(-22.0, -1.0, h))
-	if h < 2.2:
-		return Color(0.88, 0.80, 0.58)
-	if h < 28.0:
-		return Color(0.20, 0.46, 0.16).lerp(Color(0.42, 0.55, 0.22), smoothstep(4.0, 28.0, h))
-	if h < 60.0:
-		return Color(0.42, 0.55, 0.22).lerp(Color(0.48, 0.42, 0.34), smoothstep(28.0, 60.0, h))
-	return Color(0.48, 0.42, 0.34).lerp(Color(0.95, 0.96, 1.0), smoothstep(60.0, 95.0, h))
+	if h < 0.5:
+		return Color(0.03, 0.10, 0.22).lerp(Color(0.16, 0.58, 0.68), smoothstep(-14.0, 0.5, h))
+	if h < 8.0:
+		return Color(0.16, 0.58, 0.68).lerp(Color(0.88, 0.80, 0.58), smoothstep(0.5, 3.0, h))
+	if h < 36.0:
+		return Color(0.20, 0.46, 0.16).lerp(Color(0.42, 0.55, 0.22), smoothstep(8.0, 36.0, h))
+	if h < 53.0:
+		return Color(0.42, 0.55, 0.22).lerp(Color(0.48, 0.42, 0.34), smoothstep(36.0, 53.0, h))
+	return Color(0.48, 0.42, 0.34)
 
 
 func _reset_key_text() -> String:

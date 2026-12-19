@@ -1,0 +1,108 @@
+=================================================================
+WINDWARD HORIZON - PERFORMANCE LOG MONITOR
+=================================================================
+Start time   : 2026-12-18 23:53:48
+Log file     : D:/Games/windward-horizon/logs/perf_2026-12-18_23-53-48.log
+Project      : Windward Horizon
+Mode         : Editor / Debug
+Godot        : 4.8-stable (official)
+OS           : Windows 10.0.19045
+CPU          : Intel(R) Xeon(R) CPU E5-2680 v2 @ 2.80GHz (20 threads)
+RAM          : 31.9 GB total (36.7 GB available)
+GPU          : NVIDIA GeForce GTX 750 Ti (NVIDIA)
+Renderer     : forward_plus / d3d12
+Window       : 1052x592 (viewport 1600x900) | Refresh: 60.0 Hz
+V-Sync       : Enabled (FIFO) | Engine.max_fps: 0
+Physics      : Jolt Physics | ticks/s: 60
+Sample every : 1.0 s | Spike alert >= 50.0 ms | Warmup: 2.5 s
+=================================================================
+COLUMNS:
+  [TIME] fps | dt_avg/max ms | proc ms | phys ms | rCPU ms | rGPU ms | audio ms | dc/obj/trisK | vram/tex/ram MB | nodes/orph | physObj/pairs | BOTTLENECK
+-----------------------------------------------------------------
+! [   1.9s] SPIKE/WARMUP frame=138.5ms (7.2 FPS) | proc=0.00 phys=0.00 rCPU=0.00 rGPU=0.00 dc=0
+! [   4.2s] SPIKE frame=131.3ms (7.6 FPS) | proc=2373.02 phys=220.11 rCPU=0.00 rGPU=0.00 dc=237
+! [   4.3s] SPIKE frame=51.8ms (19.3 FPS) | proc=12.52 phys=0.68 rCPU=3.66 rGPU=49.47 dc=255
+! [   4.4s] SPIKE frame=55.0ms (18.2 FPS) | proc=12.52 phys=0.68 rCPU=2.11 rGPU=49.16 dc=258
+[   5.0s] fps=  1 | dt=28.7/138.5ms | proc=12.52 | phys=0.68 | rCPU=0.95 | rGPU=9.49 | aud=0.053 | dc=304 obj=463 tri=481k | vram=307 tex=115 ram=214MB | node=439 orph=0 | pObj=0 pPair=0 | CPU_SCRIPT
+[   6.0s] fps= 40 | dt=16.7/17.0ms | proc=53.46 | phys=0.75 | rCPU=1.17 | rGPU=9.83 | aud=0.074 | dc=265 obj=424 tri=386k | vram=307 tex=115 ram=214MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+! [   6.5s] SPIKE frame=52.2ms (19.1 FPS) | proc=16.43 phys=0.70 rCPU=1.12 rGPU=9.67 dc=298
+[   7.0s] fps= 60 | dt=17.0/52.2ms | proc=16.43 | phys=0.70 | rCPU=2.45 | rGPU=8.93 | aud=0.081 | dc=297 obj=800 tri=356k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[   8.0s] fps= 59 | dt=16.7/40.6ms | proc=19.07 | phys=32.29 | rCPU=1.14 | rGPU=9.88 | aud=0.085 | dc=262 obj=421 tri=353k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | PHYSICS
+[   9.0s] fps= 60 | dt=16.7/17.0ms | proc=16.70 | phys=0.95 | rCPU=1.11 | rGPU=9.45 | aud=0.075 | dc=266 obj=425 tri=390k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  10.0s] fps= 60 | dt=16.7/17.0ms | proc=16.23 | phys=0.71 | rCPU=1.91 | rGPU=10.13 | aud=0.084 | dc=264 obj=422 tri=414k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  11.0s] fps= 60 | dt=16.7/16.9ms | proc=16.31 | phys=0.64 | rCPU=1.33 | rGPU=12.71 | aud=0.087 | dc=367 obj=527 tri=753k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  12.0s] fps= 60 | dt=16.7/17.9ms | proc=16.32 | phys=0.57 | rCPU=1.42 | rGPU=11.94 | aud=0.094 | dc=409 obj=570 tri=657k | vram=347 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  13.0s] fps= 60 | dt=16.7/21.2ms | proc=16.32 | phys=0.68 | rCPU=1.40 | rGPU=10.68 | aud=0.089 | dc=395 obj=556 tri=638k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  14.0s] fps= 60 | dt=16.7/17.0ms | proc=16.70 | phys=9.28 | rCPU=1.31 | rGPU=12.81 | aud=0.088 | dc=394 obj=554 tri=717k | vram=347 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | CPU_SCRIPT
+[  15.0s] fps= 60 | dt=16.7/17.0ms | proc=16.30 | phys=0.81 | rCPU=1.37 | rGPU=13.85 | aud=0.083 | dc=413 obj=572 tri=831k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  16.0s] fps= 60 | dt=16.7/17.8ms | proc=16.36 | phys=0.63 | rCPU=1.34 | rGPU=13.98 | aud=0.088 | dc=384 obj=540 tri=825k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  17.0s] fps= 60 | dt=16.7/16.9ms | proc=16.34 | phys=0.62 | rCPU=1.24 | rGPU=13.68 | aud=0.084 | dc=385 obj=548 tri=919k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  18.0s] fps= 60 | dt=16.7/16.9ms | proc=16.32 | phys=0.57 | rCPU=1.19 | rGPU=12.75 | aud=0.078 | dc=359 obj=519 tri=791k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  19.0s] fps= 60 | dt=16.7/16.9ms | proc=16.37 | phys=0.61 | rCPU=1.28 | rGPU=13.12 | aud=0.073 | dc=367 obj=526 tri=870k | vram=347 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  20.0s] fps= 60 | dt=16.7/17.5ms | proc=16.37 | phys=0.64 | rCPU=1.28 | rGPU=13.15 | aud=0.086 | dc=364 obj=446 tri=888k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  21.0s] fps= 60 | dt=16.7/17.2ms | proc=16.74 | phys=0.81 | rCPU=1.34 | rGPU=12.74 | aud=0.078 | dc=393 obj=479 tri=808k | vram=347 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  22.0s] fps= 60 | dt=16.7/16.9ms | proc=16.47 | phys=0.61 | rCPU=1.22 | rGPU=13.05 | aud=0.078 | dc=382 obj=470 tri=846k | vram=347 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  23.0s] fps= 60 | dt=16.7/17.0ms | proc=16.37 | phys=0.53 | rCPU=1.22 | rGPU=13.81 | aud=0.073 | dc=397 obj=485 tri=991k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  24.0s] fps= 60 | dt=16.7/17.7ms | proc=16.35 | phys=0.61 | rCPU=2.29 | rGPU=12.35 | aud=0.075 | dc=371 obj=459 tri=820k | vram=347 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  25.0s] fps= 60 | dt=16.7/17.0ms | proc=16.35 | phys=0.59 | rCPU=1.23 | rGPU=12.27 | aud=0.080 | dc=351 obj=440 tri=847k | vram=347 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  26.0s] fps= 59 | dt=16.7/20.7ms | proc=16.32 | phys=0.54 | rCPU=1.32 | rGPU=10.56 | aud=0.085 | dc=379 obj=813 tri=801k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  27.0s] fps= 60 | dt=16.7/16.9ms | proc=16.63 | phys=5.29 | rCPU=1.32 | rGPU=10.69 | aud=0.085 | dc=379 obj=813 tri=801k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  28.0s] fps= 60 | dt=16.7/17.9ms | proc=16.76 | phys=0.02 | rCPU=1.32 | rGPU=10.67 | aud=0.085 | dc=379 obj=813 tri=801k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  29.0s] fps= 60 | dt=16.7/16.9ms | proc=17.70 | phys=0.03 | rCPU=1.27 | rGPU=10.65 | aud=0.085 | dc=379 obj=813 tri=801k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  30.0s] fps= 60 | dt=16.7/24.6ms | proc=16.76 | phys=0.03 | rCPU=1.19 | rGPU=11.52 | aud=0.085 | dc=347 obj=437 tri=851k | vram=347 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  31.0s] fps= 60 | dt=16.7/17.0ms | proc=17.37 | phys=0.57 | rCPU=1.32 | rGPU=12.89 | aud=0.081 | dc=421 obj=507 tri=996k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  32.0s] fps= 60 | dt=16.7/17.1ms | proc=16.32 | phys=0.54 | rCPU=1.30 | rGPU=12.61 | aud=0.080 | dc=459 obj=545 tri=994k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  33.0s] fps= 60 | dt=16.7/17.0ms | proc=16.34 | phys=0.58 | rCPU=1.37 | rGPU=12.09 | aud=0.081 | dc=422 obj=510 tri=890k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  34.0s] fps= 60 | dt=16.7/17.6ms | proc=16.30 | phys=0.70 | rCPU=1.31 | rGPU=12.67 | aud=0.082 | dc=408 obj=493 tri=957k | vram=347 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  35.0s] fps= 60 | dt=16.7/17.0ms | proc=16.32 | phys=0.79 | rCPU=1.39 | rGPU=13.17 | aud=0.073 | dc=434 obj=519 tri=986k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  36.0s] fps= 60 | dt=16.7/17.0ms | proc=16.31 | phys=0.68 | rCPU=1.38 | rGPU=13.61 | aud=0.079 | dc=437 obj=522 tri=961k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  37.0s] fps= 60 | dt=16.7/17.2ms | proc=16.37 | phys=0.74 | rCPU=1.46 | rGPU=13.99 | aud=0.085 | dc=461 obj=552 tri=1062k | vram=347 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  38.0s] fps= 60 | dt=16.7/17.0ms | proc=16.45 | phys=0.57 | rCPU=2.72 | rGPU=14.09 | aud=0.082 | dc=468 obj=555 tri=1111k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  39.0s] fps= 60 | dt=16.7/17.7ms | proc=16.39 | phys=0.60 | rCPU=2.57 | rGPU=14.35 | aud=0.084 | dc=474 obj=564 tri=1114k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  40.0s] fps= 60 | dt=16.7/17.2ms | proc=16.39 | phys=0.92 | rCPU=1.28 | rGPU=13.70 | aud=0.071 | dc=431 obj=518 tri=1088k | vram=347 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  41.0s] fps= 60 | dt=16.7/17.0ms | proc=16.60 | phys=0.57 | rCPU=1.34 | rGPU=13.69 | aud=0.070 | dc=442 obj=529 tri=1157k | vram=347 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  42.0s] fps= 60 | dt=16.7/17.2ms | proc=16.39 | phys=0.52 | rCPU=1.38 | rGPU=13.53 | aud=0.073 | dc=428 obj=515 tri=984k | vram=347 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  43.0s] fps= 60 | dt=16.7/17.6ms | proc=16.66 | phys=0.61 | rCPU=1.35 | rGPU=13.31 | aud=0.081 | dc=410 obj=499 tri=910k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  44.0s] fps= 60 | dt=16.7/29.7ms | proc=16.34 | phys=0.67 | rCPU=1.24 | rGPU=12.35 | aud=0.079 | dc=393 obj=480 tri=808k | vram=347 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  45.0s] fps= 60 | dt=16.7/16.9ms | proc=28.89 | phys=0.57 | rCPU=1.29 | rGPU=11.76 | aud=0.084 | dc=370 obj=460 tri=714k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  46.0s] fps= 59 | dt=16.7/17.0ms | proc=16.30 | phys=0.54 | rCPU=1.23 | rGPU=10.91 | aud=0.081 | dc=373 obj=459 tri=667k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  47.0s] fps= 60 | dt=16.7/17.6ms | proc=16.32 | phys=0.58 | rCPU=1.23 | rGPU=11.36 | aud=0.080 | dc=386 obj=472 tri=715k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  48.0s] fps= 60 | dt=16.7/16.9ms | proc=16.33 | phys=0.59 | rCPU=1.19 | rGPU=9.68 | aud=0.082 | dc=353 obj=439 tri=540k | vram=347 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  49.0s] fps= 60 | dt=16.7/16.9ms | proc=16.37 | phys=0.61 | rCPU=1.14 | rGPU=10.51 | aud=0.083 | dc=281 obj=367 tri=479k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  50.0s] fps= 60 | dt=16.7/16.9ms | proc=16.30 | phys=0.53 | rCPU=1.15 | rGPU=10.74 | aud=0.079 | dc=327 obj=413 tri=516k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  51.0s] fps= 60 | dt=16.7/17.9ms | proc=16.37 | phys=0.49 | rCPU=1.19 | rGPU=11.59 | aud=0.086 | dc=334 obj=422 tri=567k | vram=347 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  52.0s] fps= 60 | dt=16.7/17.0ms | proc=16.42 | phys=0.60 | rCPU=1.16 | rGPU=13.05 | aud=0.090 | dc=345 obj=431 tri=568k | vram=347 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  53.0s] fps= 60 | dt=16.7/17.1ms | proc=16.33 | phys=0.58 | rCPU=1.25 | rGPU=13.94 | aud=0.096 | dc=370 obj=455 tri=581k | vram=347 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  54.0s] fps= 60 | dt=16.7/16.9ms | proc=16.32 | phys=0.75 | rCPU=1.18 | rGPU=13.00 | aud=0.091 | dc=356 obj=441 tri=518k | vram=347 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  55.0s] fps= 60 | dt=16.7/17.8ms | proc=16.35 | phys=0.55 | rCPU=1.21 | rGPU=14.15 | aud=0.089 | dc=364 obj=446 tri=569k | vram=347 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  56.0s] fps= 60 | dt=16.7/17.0ms | proc=16.39 | phys=0.53 | rCPU=1.32 | rGPU=12.90 | aud=0.085 | dc=329 obj=415 tri=549k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  57.0s] fps= 60 | dt=16.7/17.0ms | proc=16.33 | phys=0.62 | rCPU=1.10 | rGPU=12.26 | aud=0.089 | dc=297 obj=383 tri=469k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  58.0s] fps= 60 | dt=16.7/32.1ms | proc=16.31 | phys=0.59 | rCPU=1.10 | rGPU=9.21 | aud=0.084 | dc=235 obj=317 tri=171k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  59.0s] fps= 60 | dt=16.7/17.5ms | proc=31.21 | phys=0.67 | rCPU=1.27 | rGPU=9.13 | aud=0.086 | dc=258 obj=340 tri=149k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  60.0s] fps= 60 | dt=16.7/17.4ms | proc=16.29 | phys=0.64 | rCPU=1.11 | rGPU=9.11 | aud=0.096 | dc=241 obj=323 tri=139k | vram=347 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  61.0s] fps= 60 | dt=16.7/27.4ms | proc=16.69 | phys=0.64 | rCPU=1.11 | rGPU=9.39 | aud=0.083 | dc=257 obj=345 tri=125k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  62.0s] fps= 60 | dt=16.7/17.2ms | proc=26.63 | phys=0.69 | rCPU=1.14 | rGPU=8.43 | aud=0.075 | dc=259 obj=341 tri=129k | vram=347 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  63.0s] fps= 60 | dt=16.7/17.8ms | proc=16.36 | phys=0.58 | rCPU=1.07 | rGPU=9.18 | aud=0.076 | dc=268 obj=354 tri=133k | vram=347 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  64.0s] fps= 60 | dt=16.7/17.0ms | proc=16.38 | phys=0.63 | rCPU=1.19 | rGPU=8.62 | aud=0.083 | dc=318 obj=404 tri=182k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  65.0s] fps= 60 | dt=16.7/20.7ms | proc=16.35 | phys=0.49 | rCPU=1.19 | rGPU=10.03 | aud=0.085 | dc=314 obj=402 tri=169k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  66.0s] fps= 60 | dt=16.7/17.2ms | proc=20.21 | phys=0.60 | rCPU=2.40 | rGPU=9.25 | aud=0.087 | dc=320 obj=404 tri=179k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  67.0s] fps= 59 | dt=16.7/17.0ms | proc=16.34 | phys=0.58 | rCPU=1.19 | rGPU=10.59 | aud=0.081 | dc=309 obj=399 tri=171k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  68.0s] fps= 60 | dt=16.7/17.7ms | proc=16.35 | phys=0.52 | rCPU=1.23 | rGPU=10.35 | aud=0.084 | dc=335 obj=419 tri=194k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  69.0s] fps= 60 | dt=16.7/26.5ms | proc=16.38 | phys=0.53 | rCPU=2.41 | rGPU=10.49 | aud=0.071 | dc=328 obj=414 tri=208k | vram=347 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  70.0s] fps= 60 | dt=16.7/19.0ms | proc=26.02 | phys=0.66 | rCPU=1.21 | rGPU=12.61 | aud=0.069 | dc=436 obj=520 tri=726k | vram=347 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  71.0s] fps= 60 | dt=16.7/17.1ms | proc=18.44 | phys=0.59 | rCPU=1.32 | rGPU=13.31 | aud=0.075 | dc=426 obj=514 tri=815k | vram=347 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  72.0s] fps= 60 | dt=16.7/17.8ms | proc=16.38 | phys=0.51 | rCPU=1.42 | rGPU=12.28 | aud=0.083 | dc=436 obj=526 tri=741k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  73.0s] fps= 60 | dt=16.7/16.9ms | proc=16.36 | phys=0.69 | rCPU=1.38 | rGPU=11.59 | aud=0.085 | dc=403 obj=494 tri=636k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  74.0s] fps= 60 | dt=16.7/33.2ms | proc=16.32 | phys=0.62 | rCPU=2.52 | rGPU=10.51 | aud=0.084 | dc=390 obj=481 tri=568k | vram=347 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  75.0s] fps= 60 | dt=16.7/17.0ms | proc=32.38 | phys=0.54 | rCPU=1.23 | rGPU=11.04 | aud=0.087 | dc=379 obj=473 tri=562k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  76.0s] fps= 60 | dt=16.7/17.6ms | proc=16.28 | phys=0.57 | rCPU=1.35 | rGPU=11.19 | aud=0.086 | dc=373 obj=464 tri=592k | vram=347 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  77.0s] fps= 60 | dt=16.7/17.0ms | proc=16.33 | phys=0.68 | rCPU=1.23 | rGPU=11.19 | aud=0.073 | dc=364 obj=455 tri=575k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  78.0s] fps= 60 | dt=16.7/17.0ms | proc=16.38 | phys=0.59 | rCPU=2.17 | rGPU=12.50 | aud=0.073 | dc=383 obj=471 tri=732k | vram=347 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  79.0s] fps= 60 | dt=16.7/16.9ms | proc=16.31 | phys=0.55 | rCPU=1.21 | rGPU=12.64 | aud=0.068 | dc=367 obj=458 tri=732k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  80.0s] fps= 60 | dt=16.7/17.5ms | proc=16.35 | phys=0.61 | rCPU=1.27 | rGPU=10.98 | aud=0.068 | dc=354 obj=444 tri=700k | vram=347 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  81.0s] fps= 60 | dt=16.7/17.4ms | proc=16.86 | phys=0.66 | rCPU=1.25 | rGPU=9.16 | aud=0.086 | dc=283 obj=374 tri=265k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  82.0s] fps= 60 | dt=16.7/17.0ms | proc=16.51 | phys=0.51 | rCPU=1.80 | rGPU=12.36 | aud=0.085 | dc=366 obj=450 tri=817k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  83.0s] fps= 60 | dt=16.7/17.1ms | proc=16.39 | phys=0.62 | rCPU=2.06 | rGPU=12.48 | aud=0.101 | dc=342 obj=428 tri=764k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  84.0s] fps= 60 | dt=16.7/18.0ms | proc=16.79 | phys=1.03 | rCPU=1.22 | rGPU=13.30 | aud=0.090 | dc=385 obj=469 tri=953k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  85.0s] fps= 60 | dt=16.7/17.1ms | proc=16.23 | phys=0.79 | rCPU=1.38 | rGPU=13.19 | aud=0.078 | dc=345 obj=429 tri=775k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | GPU
+[  86.0s] fps= 59 | dt=16.7/21.0ms | proc=16.36 | phys=8.83 | rCPU=1.27 | rGPU=11.98 | aud=0.077 | dc=385 obj=798 tri=782k | vram=346 tex=116 ram=219MB | node=439 orph=0 | pObj=0 pPair=0 | CPU_SCRIPT

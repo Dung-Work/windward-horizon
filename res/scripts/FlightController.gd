@@ -26,20 +26,20 @@ signal water_impact(impact_speed: float)
 @export_group("Controls & Handling")
 @export var assist_enabled: bool = true
 @export var invert_pitch: bool = false
-@export var pitch_rate_max: float = 1.0
-@export var roll_rate_max: float = 1.8
-@export var yaw_rate_max: float = 0.55
+@export var pitch_rate_max: float = 1.75
+@export var roll_rate_max: float = 2.65
+@export var yaw_rate_max: float = 1.05
 @export var max_g: float = 6.0
 @export var full_control_speed: float = 42.0
 @export var rotate_speed: float = 26.0
-@export var control_responsiveness: float = 6.0
+@export var control_responsiveness: float = 10.5
 @export var weathervane_strength: float = 1.8
-@export var wing_level_gain: float = 1.3
+@export var wing_level_gain: float = 0.65
 @export var trim_gain: float = 3.0
 @export var stall_nose_drop: float = 1.0
 @export var enable_spin: bool = true
 @export var spin_torque: float = 2.0
-@export var ground_yaw_rate: float = 0.9
+@export var ground_yaw_rate: float = 1.35
 @export var brake_decel: float = 14.0
 
 @export_group("Engine")
@@ -65,7 +65,9 @@ signal water_impact(impact_speed: float)
 @export var trail_width: float = 0.22
 @export var water_level: float = -1.0
 @export var hull_half_height: float = 1.1
-@export var spawn_position: Vector3 = Vector3(0.0, 5.4, 240.0)
+@export var spawn_position: Vector3 = Vector3(256.75, 28.9, 87.75)
+## Hướng máy bay lúc hồi sinh (radian, quay quanh trục Y). PI/2: mũi hướng -X, dọc đường băng mới.
+@export var spawn_yaw: float = PI * 0.5
 
 const WINGTIP_LEFT := Vector3(-5.6, 0.62, -0.1)
 const WINGTIP_RIGHT := Vector3(5.6, 0.62, -0.1)
@@ -78,7 +80,8 @@ var agl: float = 0.0
 var aoa_deg: float = 0.0
 var g_force: float = 1.0
 var bank_angle_deg: float = 0.0
-var flap_level: int = 0 # 0: OFF, 1: HALF, 2: FULL
+var flap_level: int = 0 # giữ để tương thích dữ liệu cũ
+var reverse_gear: bool = false # F: chuyển đổi chế độ Tới / Lùi khi taxi
 var is_air_braking: bool = false
 var is_stalling: bool = false
 var is_spinning: bool = false
@@ -144,7 +147,7 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("flaps_toggle"):
-		flap_level = (flap_level + 1) % 3
+		reverse_gear = not reverse_gear
 	elif event.is_action_pressed("reset_plane"):
 		_rewind_requested = true
 	elif event is InputEventMouseButton:
@@ -158,7 +161,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		var mm := event as InputEventMouseMotion
 		_mouse_dx += mm.relative.x
 		_mouse_dy += mm.relative.y
-		_cam_orbit_timer = 2.5
+		_cam_orbit_timer = 4.5
 	elif event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_C:
 			_cam_yaw = 0.0
@@ -187,38 +190,75 @@ func water_surface_at(p: Vector3) -> float:
 ## Làm mượt phím: tiến tới mục tiêu chậm, về 0 nhanh hơn => cảm giác analog.
 func _smooth_axis(cur: float, target: float, dt: float) -> float:
 	var returning: bool = absf(target) < absf(cur) or signf(target) != signf(cur)
-	var rate: float = 7.0 if returning else 3.6
+	var rate: float = 11.0 if returning else 7.8
 	return move_toward(cur, target, rate * dt)
 
 
-## Tua lại kiểu Forza: ghi trạng thái mỗi 0,25 s (giữ 60 s), nhấn R lùi 5 s
+## Tua lại mượt có đường cong (tối đa 5 điểm lưu — tự thêm mới & xóa cũ nhất để không tốn RAM/CPU).
+const MAX_REWIND_POINTS := 5
+const REWIND_INTERVAL := 3.0
+const REWIND_DURATION := 0.55
+
 var _history: Array = []
 var _record_t := 0.0
+var _rewind_active := false
+var _rewind_t := 0.0
+var _rewind_from_tf := Transform3D.IDENTITY
+var _rewind_to_tf := Transform3D.IDENTITY
+var _rewind_target_vel := Vector3.ZERO
+var _rewind_target_thr := 0.0
 
-func _rewind(state: PhysicsDirectBodyState3D) -> void:
+func _start_rewind(state: PhysicsDirectBodyState3D) -> void:
 	if _history.is_empty():
 		_respawn_to_runway(state)
 		return
-	_history.resize(maxi(_history.size() - 20, 1))
-	var h: Array = _history.back()
-	_respawn_to_runway(state)
-	state.transform = h[0]
-	state.linear_velocity = h[1]
+	var h: Array = _history.pop_back()
+	_rewind_active = true
+	_rewind_t = 0.0
+	_rewind_from_tf = state.transform
+	_rewind_to_tf = h[0]
+	_rewind_target_vel = h[1]
+	_rewind_target_thr = h[2]
+	wrecked = false
+	wreck_reason = ""
+	wreck_time = 0.0
+	submerge = 0.0
+	engine_running = true
+	state.linear_velocity = Vector3.ZERO
 	state.angular_velocity = Vector3.ZERO
-	reset_physics_interpolation()
-	throttle = h[2]
-	flap_level = h[3]
 
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
+	if _rewind_active:
+		_rewind_t += state.step / REWIND_DURATION
+		var u: float = clampf(_rewind_t, 0.0, 1.0)
+		# Đường cong easeInOutCubic + nhấc vòng cung nhẹ để cảm giác tua mượt mà, không giật teleport.
+		var curve: float = 4.0 * u * u * u if u < 0.5 else 1.0 - pow(-2.0 * u + 2.0, 3.0) * 0.5
+		var pos: Vector3 = _rewind_from_tf.origin.lerp(_rewind_to_tf.origin, curve)
+		pos.y += sin(u * PI) * 2.4
+		var q0: Quaternion = _rewind_from_tf.basis.orthonormalized().get_rotation_quaternion()
+		var q1: Quaternion = _rewind_to_tf.basis.orthonormalized().get_rotation_quaternion()
+		state.transform = Transform3D(Basis(q0.slerp(q1, curve)), pos)
+		state.linear_velocity = Vector3.ZERO
+		state.angular_velocity = Vector3.ZERO
+		if u >= 1.0:
+			_rewind_active = false
+			state.transform = _rewind_to_tf
+			state.linear_velocity = _rewind_target_vel
+			throttle = _rewind_target_thr
+			_pitch_in = 0.0
+			_roll_in = 0.0
+			_yaw_in = 0.0
+			reset_physics_interpolation()
+		return
 	if _rewind_requested:
 		_rewind_requested = false
-		_rewind(state)
+		_start_rewind(state)
 		return
 	_record_t += state.step
-	if _record_t >= 0.25 and not wrecked and submerge <= 0.0:
+	if _record_t >= REWIND_INTERVAL and not wrecked and submerge <= 0.0:
 		_record_t = 0.0
 		_history.append([state.transform, state.linear_velocity, throttle, flap_level])
-		if _history.size() > 240:
+		if _history.size() > MAX_REWIND_POINTS:
 			_history.pop_front()
 	if _reset_requested:
 		_reset_requested = false
@@ -356,8 +396,11 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		var side: float = clampf(v_local.x / speed, -0.6, 0.6)
 		state.apply_central_force(-right * (q * side_force_coeff * side))
 
+	if not on_ground and reverse_gear:
+		reverse_gear = false
 	var thrust_k: float = lerpf(1.0, 0.35, clampf(forward_speed / 130.0, 0.0, 1.0))
-	state.apply_central_force(forward * (throttle * max_thrust * thrust_k))
+	var dir_sign: float = -0.55 if (on_ground and reverse_gear) else 1.0
+	state.apply_central_force(forward * (throttle * max_thrust * thrust_k * dir_sign))
 
 	if on_ground:
 		var lateral: float = v_local.x
@@ -369,7 +412,7 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	# --- 6. Điều khiển xoay ---
 	var eff: float = clampf(speed / full_control_speed, 0.2, 1.0)
 	var pitch_rate: float = minf(pitch_rate_max, max_g * 9.81 / maxf(speed, 25.0))
-	var pitch_cmd: float = _pitch_in * pitch_rate * eff * (1.0 if _pitch_in > 0.0 else 0.75)
+	var pitch_cmd: float = _pitch_in * pitch_rate * eff * (1.0 if _pitch_in > 0.0 else 0.95)
 	var roll_cmd: float = _roll_in * roll_rate_max * (0.4 + 0.6 * eff)
 	var yaw_cmd: float = _yaw_in * yaw_rate_max * eff
 	var world_turn: float = 0.0
@@ -457,13 +500,15 @@ func _compute_agl(state: PhysicsDirectBodyState3D, origin: Vector3, surf_y: floa
 
 
 func _respawn_to_runway(state: PhysicsDirectBodyState3D) -> void:
-	state.transform = Transform3D(Basis(), spawn_position)
+	state.transform = Transform3D(Basis(Vector3.UP, spawn_yaw), spawn_position)
 	state.linear_velocity = Vector3.ZERO
 	state.angular_velocity = Vector3.ZERO
 	# Đặt lại nội suy ngay sau khi teleport để không bị trượt/giật một frame.
 	reset_physics_interpolation()
 	throttle = 0.0
 	flap_level = 0
+	reverse_gear = false
+	_rewind_active = false
 	is_stalling = false
 	is_spinning = false
 	wrecked = false
@@ -569,8 +614,9 @@ func _update_camera(delta: float) -> void:
 	_cam_query.to = desired
 	var hit: Dictionary = space.intersect_ray(_cam_query)
 	if not hit.is_empty():
-		desired = (hit["position"] as Vector3) + (hit["normal"] as Vector3) * 1.2
-	desired.y = maxf(desired.y, water_surface_at(desired) + 1.6)
+		var safe_pos: Vector3 = (hit["position"] as Vector3) + (hit["normal"] as Vector3) * 1.4
+		desired = desired.lerp(safe_pos, 0.85)
+	desired.y = maxf(desired.y, water_surface_at(desired) + 1.8)
 
 	if _cam_snap:
 		_camera.global_position = desired
@@ -578,8 +624,9 @@ func _update_camera(delta: float) -> void:
 		var pred: Vector3 = _camera.global_position + linear_velocity * delta
 		_camera.global_position = pred.lerp(desired, 1.0 - exp(-camera_follow_speed * delta))
 
-	var look_scale: float = clampf(1.0 - absf(_cam_yaw) / 1.5, 0.0, 1.0)
-	var look_target: Vector3 = pivot + _cam_fwd * (camera_look_ahead * look_scale)
+	# Giữ tâm nhìn ổn định quanh máy bay khi xoay camera / zoom xa (không bị giật góc ở biên 1.5 rad).
+	var look_scale: float = 1.0 - smoothstep(0.15, 1.2, absf(_cam_yaw))
+	var look_target: Vector3 = pivot + _cam_fwd * (camera_look_ahead * 0.45 * look_scale)
 	if _camera.global_position.distance_to(look_target) > 0.5:
 		var cam_up: Vector3 = Vector3.UP
 		if absf((look_target - _camera.global_position).normalized().dot(cam_up)) > 0.985:

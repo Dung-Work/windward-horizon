@@ -44,6 +44,8 @@ var _rain: GPUParticles3D
 var _label: Label
 var _snd := {}
 var _drift := 0.0
+var _drift_tick := 0.0
+var _sky_sent := {}
 var _thunder_in := -1.0
 var _plane: RigidBody3D
 var _ocean: Node
@@ -55,9 +57,12 @@ const LERP_KEYS := [0, 1, 2, 3, 4, 6]
 
 const COMBO_WINDOW := 4.0
 const COMBO_MAX := 20
-# Chất lượng mây (theo Sky3D): 0 phẳng, 1 = 4 bước, 2 = 6 bước, 3 = 8 bước; radiance 32–128.
-const CLOUD_STEPS := [0, 4, 6, 8]
-const CLOUD_RADIANCE := [Sky.RADIANCE_SIZE_32, Sky.RADIANCE_SIZE_64, Sky.RADIANCE_SIZE_128, Sky.RADIANCE_SIZE_128]
+# Chất lượng mây (theo Sky3D): 0 phẳng, 1 = 3 bước, 2 = 5 bước, 3 = 8 bước; radiance 32–128.
+# Radiance nhỏ hơn + ít bước hơn => bầu trời/TGX môi trường rẻ hơn nhiều trên GPU yếu.
+const CLOUD_STEPS := [0, 3, 5, 8]
+const CLOUD_RADIANCE := [Sky.RADIANCE_SIZE_32, Sky.RADIANCE_SIZE_32, Sky.RADIANCE_SIZE_64, Sky.RADIANCE_SIZE_128]
+const SKY_TICK := 2.0        # giây: gom thay đổi bầu trời/ánh sáng thành từng đợt (mỗi lần đổi làm TGX radiance vẽ lại)
+const DRIFT_TICK := 6.0
 
 
 ## Áp chất lượng mây từ menu: bước raymarch cumulus và kích thước radiance cubemap.
@@ -70,6 +75,24 @@ func apply_cloud_quality(q: int) -> void:
 	var sm := _env.sky.sky_material as ShaderMaterial
 	if sm != null:
 		sm.set_shader_parameter("cloud_steps", int(CLOUD_STEPS[q]))
+
+
+## Chỉ đẩy tham số sky khi giá trị thực sự đổi: mọi lần set_shader_parameter trên sky đều làm TGX radiance vẽ lại.
+func _sky_set(sky: ShaderMaterial, key: String, v: Variant) -> void:
+	if sky == null:
+		return
+	var cur: Variant = _sky_sent.get(key)
+	var changed: bool = cur == null
+	if not changed:
+		if v is Color:
+			changed = not (cur as Color).is_equal_approx(v)
+		elif v is float:
+			changed = absf(float(cur) - float(v)) > 0.0005
+		else:
+			changed = cur != v
+	if changed:
+		_sky_sent[key] = v
+		sky.set_shader_parameter(key, v)
 
 
 func _ready() -> void:
@@ -283,10 +306,13 @@ func _process(delta: float) -> void:
 	var fog := float(_now[1])
 	_env.fog_density = fog
 	_env.fog_light_color = horizon.lerp(Color(.45, .48, .55) * clampf(_sun.light_energy, .15, 1.0), 1.0 - dim)
+	_drift_tick -= delta
+	if _drift_tick <= 0.0:
+		_drift_tick = DRIFT_TICK
+		_drift += DRIFT_TICK * (0.0004 + float(_now[2]) * 0.0002)
 	_tick -= delta
 	if _tick <= 0.0:
-		_tick = 0.3
-		_drift += 0.3 * (0.0008 + float(_now[2]) * 0.0004)
+		_tick = SKY_TICK
 		var sky := _env.sky.sky_material as ShaderMaterial
 		var top: Color = a[1].lerp(b[1], k)
 		var gray := Color(.22, .25, .32) * clampf(lerpf(a[4], b[4], k), .2, 1.0)
@@ -294,9 +320,9 @@ func _process(delta: float) -> void:
 		horizon = horizon.lerp(gray * 1.6, 1.0 - dim)
 		var day := clampf(lerpf(a[4], b[4], k), .12, 1.0)
 		for pair in [["top_color", top], ["mid_color", top.lerp(horizon, .5)], ["horizon_color", horizon], ["ground_color", horizon * .5], ["cloud_cover", _now[0]], ["cloud_lit", Color(1, .98, .95) * day * maxf(dim, 0.55)], ["cloud_shadow", Color(.52, .6, .72) * day * maxf(dim, 0.55)], ["sun_disc_energy", (1.2 if _night() else 6.0) * (1.0 - overcast)], ["aurora", (1.0 if weather == "Cực quang" else 0.35) * (1.0 - overcast) if _night() else 0.0], ["overcast", overcast], ["drift", _drift]]:
-			sky.set_shader_parameter(pair[0], pair[1])
+			_sky_set(sky, pair[0], pair[1])
 		# Mây cumulus Sky3D: độ che phủ theo thời tiết (trời quang ~0.4, bão ~0.98).
-		sky.set_shader_parameter("cumulus_coverage", clampf(float(_now[0]), 0.0, 1.0))
+		_sky_set(sky, "cumulus_coverage", clampf(float(_now[0]), 0.0, 1.0))
 		if _ocean != null:
 			_ocean.set_wave_scale(_now[3])
 		if _grass != null:
